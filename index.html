@@ -180,6 +180,7 @@
 
   <footer>
     <button id="mp3" title="Renders the whole piece and saves it as an MP3">Export MP3</button>
+    <button id="video" title="Plays the whole piece from the start and records it as a video (takes as long as the piece)">Export Video</button>
     <span id="status"></span>
     <span class="keys"><kbd>Space</kbd> play · <kbd>N</kbd> new piece · <kbd>H</kbd> melody · <kbd>G</kbd> rhythm · <kbd>F</kbd> fill in</span>
   </footer>
@@ -1424,6 +1425,7 @@ function parseCode(str) {
   return e;
 }
 function loadEntry(entry, keepPos) {
+  if (REC.on) { flash('Recording a video — wait for it to finish (or press Stop).'); return; }
   ENTRY = entry; song = buildSong(entry); FILL.cur = null;
   if (PLAY.G) PLAY.G.setSong(song);
   if (!keepPos) { PLAY.step = 0; if (PLAY.on) { PLAY.t = PLAY.ctx.currentTime + .05; PLAY.queue = []; resetFx(); } }
@@ -1433,7 +1435,7 @@ function loadEntry(entry, keepPos) {
   }
   renderAll();
 }
-function pushEntry(entry, keepPos) { HIST.splice(HI + 1); HIST.push(entry); if (HIST.length > 60) HIST.shift(); HI = HIST.length - 1; loadEntry(entry, keepPos); }
+function pushEntry(entry, keepPos) { if (REC.on) { flash('Recording a video — wait for it to finish (or press Stop).'); return; } HIST.splice(HI + 1); HIST.push(entry); if (HIST.length > 60) HIST.shift(); HI = HIST.length - 1; loadEntry(entry, keepPos); }
 function pickStyle() { const sv = $('style').value; if (sv !== 'any') return sv; let r = Math.random() * Object.values(STYLE_PICK).reduce((a, b) => a + b, 0); for (const k in STYLE_PICK) { r -= STYLE_PICK[k]; if (r <= 0) return k; } return 'shaabi'; }
 function newSong() {
   const style = pickStyle(), kv = $('key').value;
@@ -1473,13 +1475,14 @@ function stopPlay() {
   PLAY.queue = [];
   $('play').textContent = '▶ Play'; $('play').classList.remove('on');
   updateNow(PLAY.step);
+  if (REC.on) finishVideo();
 }
 function scheduler() {
   const ctx = PLAY.ctx, G = PLAY.G; if (!G) return;
   while (PLAY.on && PLAY.t < ctx.currentTime + .14) {
     const s = song, gs = PLAY.step;
     if (gs >= s.totalSteps) {
-      if ($('endless').checked) { newSong(); continue; }
+      if ($('endless').checked && !REC.on) { newSong(); continue; }
       if (!PLAY.stopAt) PLAY.stopAt = PLAY.t + 3;
       if (ctx.currentTime > PLAY.stopAt) { PLAY.step = 0; stopPlay(); }
       return;
@@ -1491,13 +1494,14 @@ function scheduler() {
     if (F && gs >= F.to) FILL.cur = null;
     PLAY.queue.push({ s: gs, t: PLAY.t });
     PLAY.t += sd; PLAY.step++;
-    if ($('loopSec').checked) {
+    if ($('loopSec').checked && !REC.on) {
       const sec = secAt(gs);
       if (PLAY.step >= (sec.start + sec.bars) * s.spb) { PLAY.step = sec.start * s.spb; FILL.cur = null; }
     }
   }
 }
 function jumpTo(gs) {
+  if (REC.on) return;
   PLAY.step = gs; FILL.cur = null;
   if (PLAY.on) { PLAY.t = PLAY.ctx.currentTime + .05; PLAY.queue = []; resetFx(); }
   updateNow(gs);
@@ -1577,6 +1581,124 @@ function fillIn() {
   let t = t0;
   for (let gs = F.from; gs <= F.to; gs++) { const sd = stepSd(song, Math.min(gs, song.totalSteps - 1)); for (const e of F.ev[gs] || []) playEvent(G, e, t, sd); t += sd; }
   flash('Fill in: ' + F.label);
+}
+
+/* =====================================================================
+   VIDEO EXPORT — plays the piece from the top and records a 1280×720
+   picture of the studio in action together with the live audio
+   ===================================================================== */
+const REC = { on: false, rec: null, chunks: [], cv: null, timer: null, dest: null, mime: '', roll: null, onDone: null };
+const VID_W = 1280, VID_H = 720;
+const SEC_COL = { taqsim: ['#10201E', '#7AEDE1'], intro: ['#1D2513', '#C5D68C'], A: ['#3A4A12', '#E6F6B4'], B: ['#0D4541', '#BDF5EE'], lazma: ['#243326', '#CFE6C6'],
+  drums: ['#4C5E07', '#F2FFC2'], C: ['#11615C', '#D8FFFA'], finale: ['#5E7D00', '#F6FFE3'] };
+const REC_LOCK = ['newSong', 'newHook', 'newGroove', 'prev', 'next', 'style', 'key', 'bpm', 'mp3'];
+function startVideo() {
+  if (typeof MediaRecorder === 'undefined') { flash('This browser cannot record video.'); return; }
+  const mime = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(t => MediaRecorder.isTypeSupported(t));
+  if (!mime) { flash('This browser cannot record video.'); return; }
+  if (PLAY.on) stopPlay();
+  PLAY.step = 0; FILL.cur = null;
+  REC.cv = document.createElement('canvas'); REC.cv.width = VID_W; REC.cv.height = VID_H; REC.roll = null;
+  drawVideoFrame();
+  const ctx = ensureCtx();
+  REC.dest = ctx.createMediaStreamDestination();
+  const stream = REC.cv.captureStream(30);
+  stream.addTrack(REC.dest.stream.getAudioTracks()[0]);
+  REC.mime = mime; REC.chunks = [];
+  REC.rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8000000, audioBitsPerSecond: 256000 });
+  REC.rec.ondataavailable = e => { if (e.data && e.data.size) REC.chunks.push(e.data); };
+  REC.rec.onstop = () => {
+    const blob = new Blob(REC.chunks, { type: mime.split(';')[0] }), name = fileBase() + (mime.startsWith('video/mp4') ? '.mp4' : '.webm');
+    if (REC.onDone) REC.onDone(blob, name); else download(blob, name);
+    setStatus('Video exported: ' + name);
+  };
+  REC.on = true;
+  REC.rec.start(1000);
+  startPlay();
+  PLAY.G.out.connect(REC.dest);
+  REC.timer = setInterval(drawVideoFrame, 1000 / 30);
+  $('video').textContent = '■ Recording…'; $('video').classList.add('btn-new');
+  for (const id of REC_LOCK) $(id).disabled = true;
+  setStatus('Recording the piece in real time — keep this window visible. Stop ends the video early. Fill in works and is recorded too.');
+}
+function finishVideo() {
+  REC.on = false; clearInterval(REC.timer);
+  drawVideoFrame();
+  setTimeout(() => { try { REC.rec.stop(); } catch (e) { } }, 250);
+  $('video').textContent = 'Export Video'; $('video').classList.remove('btn-new');
+  for (const id of REC_LOCK) $(id).disabled = false;
+  $('prev').disabled = HI <= 0; $('next').disabled = HI >= HIST.length - 1;
+  setStatus('Finishing the video file…');
+}
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function fitText(g, t, w) { if (g.measureText(t).width <= w) return t; while (t.length > 1 && g.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; }
+function drawVideoFrame() {
+  const g = REC.cv.getContext('2d'), W = VID_W, H = VID_H, S = STYLES[song.style], spb = song.spb;
+  const gs = Math.max(0, Math.min(PLAY.on ? currentStep() : PLAY.step, song.totalSteps - 1));
+  const bar = Math.floor(gs / spb), si = song.secOfBar[bar], sec = song.sections[si], c = song.gch[gs];
+  const bg = g.createRadialGradient(W / 2, -160, 50, W / 2, -160, 900); bg.addColorStop(0, '#1B2612'); bg.addColorStop(1, '#0A0E08');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  // logo: the eight-pointed star
+  g.save(); g.translate(58, 52);
+  g.fillStyle = '#40E0D0'; g.fillRect(-17, -17, 34, 34);
+  g.rotate(Math.PI / 4); g.globalAlpha = .92; g.fillStyle = '#7FFF00'; g.fillRect(-17, -17, 34, 34); g.globalAlpha = 1; g.rotate(-Math.PI / 4);
+  g.fillStyle = '#0A0E08'; g.beginPath(); g.arc(0, 0, 9, 0, Math.PI * 2); g.fill(); g.fillStyle = '#8EAB12'; g.beginPath(); g.arc(0, 0, 4, 0, Math.PI * 2); g.fill(); g.restore();
+  g.textBaseline = 'alphabetic';
+  g.font = '800 28px Segoe UI, sans-serif'; g.fillStyle = '#EEF5E6'; g.fillText('Maqam Groove', 98, 50);
+  const tw = g.measureText('Maqam Groove ').width; g.fillStyle = '#7FFF00'; g.fillText('Studio', 98 + tw, 50);
+  g.font = '600 16px Segoe UI, sans-serif'; g.fillStyle = '#A9C92A';
+  g.fillText(`${S.name}  ·  ${maqName(song.maq, song)} on ${noteName(song.key)}  ·  ${song.I.name}  ·  ${song.bpm} BPM`, 98, 74);
+  g.textAlign = 'right'; g.font = '15px Consolas, monospace'; g.fillStyle = '#40E0D0'; g.fillText(codeOf(ENTRY), W - 32, 48);
+  g.font = '600 15px Consolas, monospace'; g.fillStyle = '#98A688';
+  g.fillText(`${fmtTime(songSecs(song, 0, gs))} / ${fmtTime(songSecs(song, 0, song.totalSteps))}`, W - 32, 72); g.textAlign = 'left';
+  // section map
+  const mx = 32, mw = W - 64, my = 96, mh = 46, gap = 3, tot = song.totalBars;
+  let x = mx; const usable = mw - gap * (song.sections.length - 1);
+  song.sections.forEach((s2, i) => {
+    const w = usable * s2.bars / tot, [bgc, fg] = SEC_COL[s2.type];
+    g.fillStyle = bgc; rrect(g, x, my, w, mh, 6); g.fill();
+    const prog = i < si ? 1 : i > si ? 0 : (gs - s2.start * spb) / (s2.bars * spb);
+    if (prog > 0) { g.save(); rrect(g, x, my, w, mh, 6); g.clip(); g.fillStyle = 'rgba(255,255,255,.13)'; g.fillRect(x, my, w * prog, mh); g.restore(); }
+    if (i === si) { g.strokeStyle = '#fff'; g.lineWidth = 1.5; rrect(g, x + .75, my + .75, w - 1.5, mh - 1.5, 6); g.stroke(); }
+    g.fillStyle = fg; g.font = '700 12px Segoe UI, sans-serif'; g.fillText(fitText(g, s2.name, w - 12), x + 7, my + 20);
+    g.globalAlpha = .7; g.font = '11px Segoe UI, sans-serif'; g.fillText(fitText(g, s2.bars + ' bars', w - 12), x + 7, my + 36); g.globalAlpha = 1;
+    x += w + gap;
+  });
+  // now panel
+  const py = 160, ph = 400;
+  g.fillStyle = '#161E11'; rrect(g, 32, py, 240, ph, 12); g.fill(); g.strokeStyle = '#263220'; g.lineWidth = 1; rrect(g, 32.5, py + .5, 239, ph - 1, 12); g.stroke();
+  g.font = '700 11px Segoe UI, sans-serif'; g.fillStyle = '#657158'; g.fillText('SECTION', 52, py + 32); g.fillText('MAQAM', 52, py + 92); g.fillText('CHORD', 52, py + 150);
+  g.font = '700 22px Segoe UI, sans-serif'; g.fillStyle = '#A9C92A'; g.fillText(fitText(g, sec.name, 200), 52, py + 62);
+  g.font = '700 20px Segoe UI, sans-serif'; g.fillStyle = '#40E0D0'; g.fillText(fitText(g, `${maqName(sec.maq, song)} on ${noteName(sec.tonic)}`, 200), 52, py + 120);
+  g.font = '800 48px Segoe UI, sans-serif'; g.fillStyle = '#fff'; g.fillText(fitText(g, c.name, 205), 50, py + 202);
+  let nx = null; for (let k = gs + 1; k < song.totalSteps; k++) if (song.gch[k] !== c && song.gch[k].name !== c.name) { nx = song.gch[k]; break; }
+  if (nx) { g.font = '15px Segoe UI, sans-serif'; g.fillStyle = '#98A688'; g.fillText('next', 52, py + 232); g.font = '700 15px Segoe UI, sans-serif'; g.fillStyle = '#7FFF00'; g.fillText(nx.name, 88, py + 232); }
+  // beat pulse, one dot per beat group of the rhythm
+  const groups = song.I.groups, pos = gs % spb; let acc = 0, cur = 0; groups.forEach((gg, k) => { if (pos >= acc) cur = k; acc += gg; });
+  groups.forEach((gg, k) => { g.fillStyle = k === cur ? (k === 0 ? '#7FFF00' : '#40E0D0') : '#263220'; g.beginPath(); g.arc(60 + k * 26, py + 284, gg > 4 ? 10 : 8, 0, Math.PI * 2); g.fill(); });
+  g.font = '14px Consolas, monospace'; g.fillStyle = '#98A688'; g.fillText(`bar ${bar + 1} / ${song.totalBars}`, 52, py + ph - 24);
+  // piano roll
+  const rx = 288, rw = W - 32 - rx;
+  const winStart = sec.start + Math.floor((bar - sec.start) / 8) * 8, winBars = Math.min(8, sec.start + sec.bars - winStart), rk = winStart + ':' + winBars;
+  if (!REC.roll || REC.roll.key !== rk) REC.roll = { key: rk, img: renderRollImage(winStart, winBars, rw, ph, 1) };
+  g.save(); rrect(g, rx, py, rw, ph, 12); g.clip(); g.drawImage(REC.roll.img, rx, py);
+  const px = rx + (gs - winStart * spb + .5) / (winBars * spb) * rw;
+  g.fillStyle = 'rgba(64,224,208,.14)'; g.fillRect(px - 18, py, 18, ph); g.fillStyle = 'rgba(64,224,208,.95)'; g.fillRect(px - 1, py, 2, ph); g.restore();
+  g.strokeStyle = '#263220'; rrect(g, rx + .5, py + .5, rw - 1, ph - 1, 12); g.stroke();
+  // mixer
+  const sy = 576, sh = 112, n = TRACKS.length, sg = 10, swd = (W - 64 - sg * (n - 1)) / n, G = PLAY.G, buf = new Float32Array(256);
+  TRACKS.forEach((tr, i) => {
+    const sx = 32 + i * (swd + sg);
+    g.fillStyle = '#0C120A'; rrect(g, sx, sy, swd, sh, 10); g.fill(); g.strokeStyle = '#263220'; rrect(g, sx + .5, sy + .5, swd - 1, sh - 1, 10); g.stroke();
+    g.font = '700 11px Segoe UI, sans-serif'; g.fillStyle = '#98A688'; g.fillText(TRACK_LABEL[tr].toUpperCase(), sx + 12, sy + 22);
+    if (MUTE[tr]) { g.fillStyle = '#7FFF00'; g.textAlign = 'right'; g.fillText('MUTE', sx + swd - 12, sy + 22); g.textAlign = 'left'; }
+    const pk = PATCH_KEY[tr], label = pk ? PATCHES[tr][song.patches[pk]] : song.S.percName;
+    g.font = '600 13px Segoe UI, sans-serif'; g.fillStyle = pk ? '#40E0D0' : '#98A688'; g.fillText(fitText(g, label, swd - 24), sx + 12, sy + 46);
+    let peak = 0; if (G && PLAY.on && !MUTE[tr]) { G.ch[tr].meter.getFloatTimeDomainData(buf); for (const v of buf) peak = Math.max(peak, Math.abs(v)); }
+    const lvl = Math.min(1, peak * 1.4), segs = 14, segW = (swd - 24 - (segs - 1) * 3) / segs;
+    for (let k = 0; k < segs; k++) { const on = k / segs < lvl; g.fillStyle = on ? (k > 11 ? '#7FFF00' : k > 8 ? '#40E0D0' : '#8EAB12') : '#1B2414'; g.fillRect(sx + 12 + k * (segW + 3), sy + 64, segW, 14); }
+    g.fillStyle = '#263220'; g.fillRect(sx + 12, sy + 94, swd - 24, 3); g.fillStyle = '#7FFF00'; g.fillRect(sx + 12, sy + 94, (swd - 24) * Math.min(1, MIX[tr] / 1.2), 3);
+  });
 }
 
 /* =====================================================================
@@ -1814,6 +1936,7 @@ function init() {
   $('prev').onclick = () => { if (HI > 0) { HI--; loadEntry(HIST[HI], false); } };
   $('next').onclick = () => { if (HI < HIST.length - 1) { HI++; loadEntry(HIST[HI], false); } };
   $('mp3').onclick = exportMp3;
+  $('video').onclick = () => REC.on ? stopPlay() : startVideo();
   $('code').onkeydown = ev => {
     if (ev.key !== 'Enter') return;
     const e = parseCode(ev.target.value);
