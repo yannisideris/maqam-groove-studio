@@ -516,6 +516,21 @@ const IQA = {
     clap: ['..C...C...C...C.'],
     riq: ['J.j.J.j.J.j.J.j.']
   },
+  samai: {
+    name: 'Sama’i Thaqil (10/8)', spb:20, groups:[6,4,4,6], lilt:.012,
+    dar:['D.....T...D.D.T.....'], bass:['R-------------------'],
+    comp:['x.........x.........'], clap:['....................'],riq:['J.....J...j.j.J...j.']
+  },
+  wahda: {
+    name:'Wahda (4/4)', spb:16,groups:[4,4,4,4],lilt:.02,
+    dar:['D.....T.....T...'], bass:['R---------------'],
+    comp:['x.......x.......'],clap:['................'],riq:['J.....J.....J...']
+  },
+  arabesk: {
+    name:'Arabesk (4/4)', spb:16,groups:[4,4,4,4],lilt:.016,
+    dar:['D...s.k.D..Ts...'], bass:['R-----..R----.A.'],
+    comp:['x.x...x.x.x...x.'],clap:['................'],riq:['....J.......J...']
+  },
   shalakho: {
     name: 'Shalakho (6/8)', spb: 12, groups: [6, 6], lilt: .02,
     dar: ['D..TT.D.TT.T', 'D.kTT.D.TTkT'],
@@ -556,8 +571,8 @@ const STYLES = {
     }
   },
   balkan: {
-    name: 'Greek / Balkan Panigiri', desc: 'tsifteteli, 9/8 & 7/8 — fiery clarinet, Korg lead, claps & orch hits',
-    iqa: { tsifteteli: 4, karsilama: 2.5, kalamatianos: 1.5, rachenitsa: 1 },
+    name: 'Balkan Panigiri', desc: 'tsifteteli, 9/8 & 7/8 — fiery clarinet, Korg lead, claps & orch hits',
+    iqa: { tsifteteli: 4, karsilama: 2.5, rachenitsa: 1 },
     maq: { hijaz: 4, nikriz: 2.5, nahawand: 2.5, kurd: 2, hijazkar: 1 },
     bpm: [100, 128], swing: [.01, .04], phraseMode: 'balkan',
     forms: { party: 3, belly: 2, short: 1 }, taqsim: .22, taqsimInst: { lead: 4, pluck: 1 },
@@ -571,7 +586,7 @@ const STYLES = {
     subs: {
       panigiri: { w: 3.5, S: { iqa: { tsifteteli: 4 }, bpm: [98, 114], orchHit: .8, leadP: ['clarinet', 'korgLead', 'accordion'] } },
       karsilama: { w: 2, S: { iqa: { karsilama: 4 }, bpm: [110, 130], orchHit: .55, leadP: ['clarinet', 'accordion', 'zurna'] } },
-      oddBalkan: { w: 2, S: { iqa: { kalamatianos: 2, rachenitsa: 2 }, bpm: [116, 136], orchHit: .45, leadP: ['clarinet', 'accordion', 'korgLead'], kit: ['davul', 'electroDarbuka'] } }
+      oddBalkan: { w: 2, S: { iqa: { rachenitsa: 2 }, bpm: [116, 136], orchHit: .45, leadP: ['clarinet', 'accordion', 'korgLead'], kit: ['davul', 'electroDarbuka'] } }
     }
   },
   shaabi: {
@@ -643,18 +658,21 @@ const STYLES = {
     }
   },
   takht: {
-    name: 'Cabaret Takht Ensemble', desc: 'oud, kanun, ney & Egyptian violins — classic Oriental night',
-    iqa: { maqsoum: 2.5, baladi: 2, tsifteteli: 2, malfuf: 1 },
-    maq: { bayati: 3, rast: 2.5, hijaz: 2.5, nahawand: 2, saba: 2, kurd: 1 },
-    bpm: [88, 110], swing: [.02, .05], phraseMode: 'classic',
-    forms: { suite: 3, belly: 2 }, taqsim: .8, taqsimInst: { pluck: 2, lead: 2.5, strings: 1.5 },
-    drumSolo: .4, mod: .75, accel: .35, ending: 'accel',
-    lazma: .95, het: .78, unison: .68, harm: 'drone', riff: .1, brassHits: .15, orchHit: .15, electroLayer: 0, kanunSweep: .85,
-    rhyShift: .75, rhyMap: { intro: ['malfuf', 'maqsoum'], A: ['maqsoum', 'baladi'], B: ['baladi', 'tsifteteli'], finale: ['malfuf', 'maqsoum'] },
-    perc: { claps: .2, riq: 1, zills: .45 }, percName: 'Riq & Zills',
-    depth: .92, mix: { rev: 1.15, dly: .5 },
-    kit: ['darbuka', 'tabla'], bassP: ['fretless'], rhythmP: ['oud', 'accordion'],
-    stringsP: ['egypt'], pluckP: ['kanun', 'oud'], leadP: ['ney', 'violin', 'clarinet', 'accordion']
+    name: 'Traditional Takht / Turkish Arabesk', desc: 'Oud, qanun, ney & riqq · Turkish strings & bağlama',
+    maq:{bayati:3,rast:2.5,hijaz:2.5,nahawand:2,saba:2,kurd:1},
+    phraseMode:'classic', swing:[0,.018], forms:{suite:1},
+    taqsim:.78, taqsimInst:{lead:2,pluck:2,strings:1}, drumSolo:0,mod:.8,accel:false,ending:'ritard',
+    lazma:0,het:0,unison:0,harm:'drone',riff:0,brassHits:0,orchHit:0,electroLayer:0,kanunSweep:0,
+    rhyShift:0,perc:{claps:0,riq:1,zills:0},percName:'Riqq',depth:.92,mix:{rev:1.04,dly:.29},
+    kit:['tabla'], bassP:['fretless'], rhythmP:['oud'],
+    subs:{
+      ensemble:{w:1.2,S:{iqa:{samai:3.3,wahda:2},bpm:[82,99],
+        stringsP:['violin'],pluckP:['kanun'],leadP:['ney']}},
+      arabesk:{w:1,S:{iqa:{arabesk:1},bpm:[80,96],harm:'chords',taqsim:.46,
+        taqsimInst:{lead:2,pluck:3},maq:{hijaz:3,nahawand:3,kurd:2,bayati:2,nikriz:1,hijazkar:1},
+        kit:['darbuka'],stringsP:['silver','egypt','synth'],pluckP:['saz'],leadP:['clarinet','violin','duduk'],
+        percName:'Def',mix:{rev:1.13,dly:.55}}}
+    }
   }
 };
 const STYLE_IDS = Object.keys(STYLES);
@@ -669,7 +687,7 @@ const PATCHES = {
   drums: { electroDarbuka: 'Electro + Darbuka', darbuka: 'Darbuka', tabla: 'Tabla Baladi', davul: 'Davul' },
   bass: { korgBass: 'Korg Synth Bass', sub: 'Club Sub Bass', fretless: 'Fretless Bass' },
   rhythm: { brass: 'Oriental Brass', org: 'Korg Org Keys', accordion: 'Accordion Comp', synth: 'Dance Stabs', oud: 'Oud Comp' },
-  strings: { egypt: 'Arabic Strings', synth: 'Synth Strings' },
+  strings: { egypt: 'Arabic Strings', synth: 'Synth Strings', silver: 'Silver Strings', violin: 'Solo Violin' },
   pluck: { kanun: 'Kanun', saz: 'Electro-Saz', oud: 'Oud' },
   lead: { korgLead: 'Korg Oriental Lead', mijwiz: 'Mijwiz / Shaabi Org', clarinet: 'Balkan Clarinet', accordion: 'Panigiri Accordion', zurna: 'Zurna / Mizmar', violin: 'Arabic Violin', kemenche: 'Pontic Lyra (4ths)', ney: 'Ney / Kawala', duduk: 'Duduk' }
 };
@@ -693,12 +711,355 @@ const ORN = {
    FORM & PLANNER (with per-section Mejance / Oriental rhythm shifts!)
    ===================================================================== */
 const SEC_NAME = { taqsim: 'Taqsim', intro: 'Intro', A: 'Theme A', B: 'Theme B', lazma: 'Strings Break', drums: 'Drum Solo', C: 'Modulation', finale: 'Finale' };
-const FORMS = {
-  belly: [['taqsim', 6], ['intro', 4], ['A', 8], ['B', 8], ['lazma', 4], ['A', 8], ['drums', 8], ['C', 8], ['finale', 8]],
-  party: [['intro', 4], ['A', 8], ['A', 8], ['B', 8], ['drums', 8], ['C', 8], ['A', 8], ['finale', 8]],
-  short: [['intro', 4], ['A', 8], ['B', 8], ['drums', 4], ['C', 8], ['finale', 8]],
-  suite: [['taqsim', 6], ['intro', 4], ['A', 8], ['B', 8], ['lazma', 4], ['C', 8], ['drums', 8], ['finale', 8]]
-};
+// Choose a musical route, then score each return independently. Lengths are
+// in phrase units (one or two bars). Keep the original seed's modulation,
+// meter, patches and solo draws independent of these decisions.
+// Chamber takht and orchestral arabesk share the UI, not a backing track.
+// The refrain is a return to the same four units, with the players rotating.
+function recital(P,free,mod){
+  const r=new Rng(hashStr(P.seed+'|recital')), route=[];
+  const add=(...x)=>route.push(x);
+  if(P.sub==='ensemble'){
+    if(free)add('taqsim',r.pick([4,6]),'');
+    add('A',4,'refrain');
+    add('B',r.pick([4,8]),r.pick(['oud','qanun']));
+    add('lazma',4,'refrain');
+    if(mod)add('C',8,'traveller');
+    else add('B',8,'traveller','D');
+    add('A',4,'refrain');
+    if(mod)add('B',4,'exchange','D');
+    if(P.spb===16 || !free)add('B',P.spb===16&&(!mod||!free)?8:4,'exchange','reprise');
+    if(!mod && P.spb===16)add('lazma',4,'refrain');
+    add('finale',4,'refrain');
+  }else{
+    if(free && r.chance(.38))add('taqsim',4,'');
+    add('intro',4,'overture');
+    add('A',8,'verse');
+    add('B',8,'chorus');
+    if(free && route[0][0]!=='taqsim')add('taqsim',4,'');
+    if(mod)add('C',8,'traveller');
+    add('lazma',4,'overture');
+    if(!mod||r.chance(.4))add('B',4,'verse','D');
+    add('A',4,'verse');
+    add('finale',!mod&&!free?8:r.pick([4,8]),'chorus');
+  }
+  return route;
+}
+
+// One melodic line, voiced differently by each player. On the qanun or
+// oud, double selected onsets and allow the bow or breath to sustain.
+function playRecital(E,P,sec,theme,r){
+  const chamber=P.sub==='ensemble', U=theme.U, count=sec.bars/P.mb;
+  const by={lead:[],strings:[],pluck:[],rhythm:[]};
+  const add=(tr,src,vel=1)=>src.forEach(x=>by[tr].push({...x,v:x.v*vel}));
+  for(let u=0;u<count;u++){
+    const g=theme.notes.filter(x=>x.u===u);
+    if(!g.length)continue;
+    const tail=g.slice(-Math.min(3,Math.max(1,Math.floor(g.length*.45))));
+    const spine=g.filter((x,i)=>!i||i===g.length-1||x.d>=2.6);
+    if(chamber){
+      const refrain=sec.voice==='refrain';
+      const winds=sec.type==='A'&&sec.n===1?'lead':'strings';
+      if(refrain){
+        const tr=u%2? (winds==='lead'?'strings':'lead'):winds;
+        add(tr,g,.94);
+        add(tr==='lead'?'strings':'lead',u%2?tail:spine,.55);
+        add('pluck',u%2?spine:tail,.78);
+        add('rhythm',spine,.78);
+      }else{
+        const layout=sec.voice==='oud'?['rhythm','rhythm','pluck','lead']:
+          sec.voice==='qanun'?['pluck','pluck','strings','lead']:
+          sec.voice==='traveller'?['lead','lead','strings','pluck']:
+          ['rhythm','strings','pluck','lead'];
+        const player=layout[(u+(u>=4?2:0))%4];
+        add(player,g,player==='rhythm'?1.23:player==='pluck'?1.1:1);
+        // On a sustained note, another musician catches the last part
+        // of the line and turns it back towards the next entrance.
+        if(player==='rhythm' || player==='pluck'){
+          const landing=g.at(-1), end=(u+1)*U, next=theme.notes.find(x=>x.u>u);
+          const target=next?.deg??0, space=end-landing.s;
+          if(space>=3.9 && !(u%2) && !landing.fixed){
+            const tr=player==='rhythm'?'pluck':'strings';
+            const dir=Math.sign(target-landing.deg)||-1;
+            const degrees=[landing.deg,landing.deg+dir,
+              Math.abs(target-landing.deg)>=2?landing.deg+2*dir:landing.deg];
+            add(tr,degrees.map((deg,k)=>({s:end-3+k,d:.92,deg,u,v:k===1?.54:.69})));
+          }else if(player==='rhythm' && !landing.fixed && landing.d>=1.8)
+            add('strings',[landing],.48);
+        }
+        if(u%2)add(player==='rhythm'?'pluck':'rhythm',tail,.85);
+        else if(player!=='rhythm')add('rhythm',g.slice(0,1),.85);
+        if(u%4===3)add('strings',player==='strings'?[]:tail,.64);
+      }
+    }else{
+      const chorus=sec.voice==='chorus', intro=sec.voice==='overture';
+      const saz=sec.voice==='verse'?u%4===0||u%4===1:u%4===2;
+      if(intro||chorus){
+        add('strings',g,1.03);
+        add('pluck',u%2?tail:spine,.85);
+        if(chorus && u%2)add('lead',g,.68);
+      }else{
+        const tr=saz?'pluck':'lead';
+        if(saz && !(u%2)){
+          const gs=sec.start*P.spb+u*U, chord=P.gch[gs];
+          E(gs,{tr:'strings',ms:voicing(chord,52),d:Math.min(chord.len,U)-1.2,v:.39,swell:true});
+        }
+        if(u%2===1 && g.length>=4){
+          const cut=g.length-tail.length;
+          add(tr,g.slice(0,cut),saz?1.12:1);
+          add('strings',tail,1);
+        }else{
+          add(tr,g,saz?1.12:1);
+          if(u%4===2)add('pluck',tail,.71);
+        }
+      }
+    }
+  }
+  for(const [tr,notes] of Object.entries(by)){
+    if(!notes.length)continue;
+    const bow=tr==='strings', wind=tr==='lead', pick=tr==='pluck';
+    const oct=tr==='rhythm'?-12:pick?OCT.pluck[P.patches.pluck]:0;
+    const out=(s,e)=>{
+      if(!chamber && bow && e.gl!=null)e.glT=Math.min(.135,e.d*baseSd(P)*.45);
+      E(s,e);
+    };
+    emitLine(out,P,sec,notes,{tr,oct,rng:r,glide:wind||bow,legato:wind||bow,
+      trem:pick?(chamber?.65:.72):0,orn:wind?ORN[P.patches.lead]:bow?{scoop:chamber?.22:.52,flick:.12}:null});
+  }
+}
+
+function recitalBar(E,P,sec,b,gs,g,r){
+  const n=P.spb, chamber=P.sub==='ensemble', entry=sec.type==='intro';
+  const last=b===sec.bars-1, full=sec.voice==='chorus'||sec.type==='C';
+  const put=(s,e)=>E(gs+s,e), chord=P.gch[gs], root=bassOf(chord.pc);
+  const drum=(s,i,v)=>put(s,{tr:'drums',i,v});
+  const ring=(s,v)=>put(s,{tr:'perc',i:'jing',v});
+  const lift=(P.grooveVar+Math.floor(b/2))%3;
+  if(chamber){
+    // Leave the opening response bare. Keep the 10/8 accents even when
+    // the riqq decorates the closing three eighths.
+    if(P.sections[0]===sec && !b)return;
+    const samai=n===20;
+    const pattern=samai?[[0,1],[6,0],[10,1],[12,1],[14,0]]:
+      [[0,1],[6,0],[12,0]];
+    const light=sec.voice==='oud'||sec.voice==='qanun';
+    for(const [s,low] of pattern){
+      const v=(low?.74:.63)*(light?.83:1);
+      drum(s,low?'doum':'tek',v);
+      if(!low||!light)ring(s,v*1.07);
+      if(!low && lift===1 && s>=2)drum(s-1,'ka',.32);
+    }
+    if(lift===2 && !light){
+      for(const s of (samai?[3,8,13,16]:[3,7,10]))ring(s,.42);
+    }
+    if(!light && b%2){
+      const notes=samai?[4,9,16,18]:[4,9,14];
+      for(const s of notes)if(r.chance(.73))ring(s,.33);
+    }
+    if(last && r.chance(.68)){
+      drum(n-2,'ka',.35);drum(n-1,'tek',.46);
+    }
+    if(!light && b%2===0)put(0,{tr:'bass',m:root,d:n*.63,v:.23,drone:true});
+    return;
+  }
+  // Turkish arabesk: a bass line and plucked broken chords support the
+  // voice. The low hand and a soft backbeat arrive after the overture.
+  if(entry&&b<2)return;
+  const bass=full?['R----.5.R--..OA.','R--..O..R---.5A.','R----.A.R---..O.'][lift]:
+    ['R-----..R----.A.','R---..5.R----...','R-----..R---..O.'][lift];
+  for(let j=0;j<n;){
+    const c=P.gch[gs+j], len=c.len;
+    emitBass((s,e)=>E(s,{...e,v:e.v*(full?.81:.7)}),gs+j,bass.slice(j,j+len),c,
+      P.gch[Math.min(P.totalSteps-1,gs+j+len)],sec,len);
+    const notes=voicing(c,49);
+    for(let i=0;i<len;i+=2){
+      if(!full && i%4===0 && i!==0)continue;
+      const idx=[0,1,2,1,0,2,1,2][i/2]%notes.length;
+      put(j+i,{tr:'rhythm',m:notes[idx],d:1.75,v:i%4?.48:.64});
+    }
+    j+=len;
+  }
+  drum(0,'doum',.84);drum(8,'doum',.68);
+  for(const s of [4,12]){drum(s,'slap',full?.68:.49);ring(s,.53);}
+  if(lift===1)drum(7,'ka',.4);
+  if(lift===2){ring(3,.34);ring(11,.41);}
+  if(full){drum(6,'ka',.47);drum(11,'tek',.43);ring(2,.35);ring(10,.33);}
+  if(last){drum(14,'tek',.56);drum(15,'ka',.44);}
+}
+function recitalClose(E,P,sec,gs){
+  const n=P.spb, a=lineAnchor(P,sec), chamber=P.sub==='ensemble';
+  const approach=MAQAMS[sec.maq].cad[hashStr(P.seed+'|end')%MAQAMS[sec.maq].cad.length].slice(-4);
+  const land=n===20?10:8;
+  approach.forEach((deg,j)=>{
+    const last=j===approach.length-1;
+    const s=last?land:Math.floor(j*land/(approach.length-1));
+    const m=realizeDeg(deg,sec.maq,a,true);
+    const d=last?n-land-1:land/(approach.length-1)*.92;
+    E(gs+s,{tr:'strings',m,d,v:.86,tailSteps:last?2:0});
+    E(gs+s,{tr:'pluck',m:m+OCT.pluck[P.patches.pluck],d,v:.84});
+    if(last||chamber)E(gs+s,{tr:'lead',m,d,v:.76});
+    if(last){
+      E(gs+s,{tr:'rhythm',m:a-12,d,v:.88});
+      E(gs+s,{tr:'drums',i:'doum',v:.7});
+      E(gs+s,{tr:'perc',i:'jing',v:.55});
+      if(!chamber)E(gs+s,{tr:'bass',m:bassOf(sec.tonic),d,v:.69});
+    }
+  });
+}
+
+
+function orchestrate(P,free,solo,mod){
+  const r=new Rng(hashStr(P.style+'|'+P.seed+'|route'));
+  const st=P.style, sub=P.sub, compact=P.formId==='short', a=[];
+  const lyric=st==='takht'||sub==='sensual';
+  const stringChance={bellydance:.42,shaabi:.23,balkan:.24,takht:.29,anatolian:.1,bandari:.14,pontic:sub==='armenian'?.19:0};
+  const intro=r.chance(stringChance[st])?'bows':
+    st==='takht'?r.pick(['soloist','duet','tutti']):
+    st==='anatolian'?r.pick(['riff','riff','soloist']):
+    st==='bandari'?r.pick(['riff','drums','dance']):
+    sub==='pontic'?r.pick(['dance','dance','drums']):
+    sub==='mejance'?r.pick(['fanfare','fanfare','drums']):
+    P.manele?r.pick(['dance','duet','drums']):r.pick(['dance','dance','drums','duet']);
+  const add=(type,len,voice='')=>a.push([type,len,voice]);
+  const subject=(len=8,voice='')=>add('A',len,voice);
+  const verse=(len=8,voice='')=>add('B',len,voice);
+  const rit=(len=4)=>add('lazma',len,'bows');
+  const drift=()=>add('taqsim',r.pick([4,6,6]));
+  const soloist=()=>add('drums',compact?4:r.pick([4,8]));
+  const change=()=>add('C',8);
+  const upFront=free && intro!=='bows' && (lyric||r.chance(.62));
+  if(upFront)drift();
+  const direct=['dance','duet','soloist'].includes(intro) && r.chance(.38);
+  if(!direct)add('intro',intro==='fanfare'||intro==='drums'||intro==='bows'?4:r.pick([2,4]),intro);
+  const response=free&&!upFront;
+  const firstVoice=direct?intro:intro==='bows'?'dance':intro==='drums' && sub!=='pontic' && r.chance(.34)?'bows':'';
+  const after=()=>{if(response)drift();};
+  if(st==='bandari'){
+    subject(8,firstVoice);
+    after();
+    if(!compact && r.chance(.5))rit();
+    verse(8,r.pick(['exchange','tutti','duet','']));
+    if(mod)change();
+    if(solo)soloist();
+    subject(4,r.pick(['dance','tutti']));
+  }else if(st==='takht'){
+    // A recurring collective sentence separates the soloists' answers.
+    subject(4,firstVoice||'tutti');
+    after();
+    verse(r.pick([4,8]),'exchange');
+    rit();
+    if(mod)change();
+    if(!compact)verse(4,'soloist');
+    if(solo)soloist();
+    subject(4,'duet');
+  }else if(sub==='pontic'||sub==='armenian'){
+    subject(8,firstVoice);
+    if(!compact && r.chance(.5))subject(4,'dance');
+    after();
+    verse(8,sub==='armenian'?r.pick(['exchange','','dance']):'dance');
+    if(solo)soloist();
+    if(mod)change();
+    if(!compact||r.chance(.6))subject(r.pick([4,8]),'dance');
+  }else if(st==='bellydance'||st==='shaabi'){
+    if(response && sub==='mejance')drift();
+    subject(8,firstVoice);
+    if(!compact && r.chance(.52))rit();
+    if(response && sub!=='mejance')drift();
+    const early=solo && r.chance(.42);
+    if(early)soloist();
+    verse(8,r.pick(['','exchange','duet','']));
+    if(r.chance(.38))subject(4,'tutti');
+    if(mod)change();
+    if(solo&&!early)soloist();
+    if(!compact&&r.chance(.65))rit();
+  }else{
+    subject(8,firstVoice);
+    if(!compact&&r.chance(.46))subject(4,st==='anatolian'?'tutti':'duet');
+    after();
+    const early=mod && r.chance(.36);
+    if(early)change();
+    verse(8,st==='bandari'?r.pick(['exchange','tutti','']):r.pick(['','duet','exchange','']));
+    if(!compact && r.chance(.62))rit();
+    if(solo)soloist();
+    if(mod&&!early)change();
+    if(r.chance(.62))subject(4,st==='anatolian'?'soloist':'dance');
+  }
+  add('finale',compact||a.length>=8||r.chance(.44)?4:8);
+  return a;
+}
+// Use the original tempo when budgeting phrases. A live BPM override must
+// never change the map, including a queued New Melody or New Rhythm.
+function completeForm(P,route,tempo){
+  const r=new Rng(hashStr(P.style+'|'+P.seed+'|length'));
+  const short=P.formId==='short', bow=P.sub==='pontic';
+  const unit=P.spb*P.mb*15/tempo;
+  const seconds=short?r.i(98,116):P.formId==='suite'?r.i(134,164):r.i(115,146);
+  const desired=Math.max(short?36:48,Math.round(seconds/unit/4)*4);
+  const length=()=>route.reduce((n,x)=>n+x[1],0);
+  const answer=bow?'dance':P.style==='anatolian'?'soloist':
+    P.style==='takht'?'exchange':r.pick(['duet','exchange','bows']);
+  const recapitulate=bow?'dance':r.pick(['tutti','duet','dance']);
+  // Keep the first exchange and the approach to C intact. Develop the
+  // second half in longer statements, leaving room to recall the subject.
+  const final=route.at(-1);
+  if(length()+3<desired && final[1]===4)final[1]=8;
+  const firstB=route.findIndex(x=>x[0]==='B');
+  const expand=route.find((x,i)=>i>firstB&&x[0]==='A'&&x[1]===4);
+  if(expand && length()+5<desired && P.style!=='takht')expand[1]=8;
+  const add=(...parts)=>route.splice(-1,0,...parts);
+  if(length()+5<desired){
+    const voice=bow?'dance':r.pick([answer,'dance','exchange']);
+    add(['B',8,voice,'D']);
+  }
+  if(length()+3<desired){
+    if(['A','lazma'].includes(route.at(-2)[0]))
+      add(['B',4,answer,'link']);
+    else if(!bow && P.sub!=='armenian' && !route.some(x=>x[0]==='lazma'))
+      add(['lazma',4,'bows']);
+    else add(['A',4,answer]);
+  }
+  if(length()+5<desired){
+    if(length()+10<desired && !route.some(x=>x[0]==='drums'||x[0]==='taqsim')){
+      const slow=P.style==='takht'||P.sub==='sensual';
+      add(slow?['taqsim',6,'']:['drums',4,'']);
+    }
+    add(['B',8,recapitulate,'reprise']);
+  }
+  if(length()+3<desired){
+    const time=length()+6<desired?8:4;
+    if(!route.some(x=>x[0]==='drums') && P.style!=='takht')
+      add(['drums',time,'']);
+    else if(!route.some(x=>x[0]==='taqsim'))
+      add(['taqsim',time===8?6:4,'']);
+    else add(['B',time,bow?'dance':'soloist','link']);
+  }
+  return route;
+}
+
+
+function voicePlan(P,sec,L){
+  if(P.style==='takht' && sec.mat)return {final:sec.last||sec.type==='finale'};
+  const v=sec.voice;
+  if(P.sub==='pontic' && sec.type==='finale'){L.strings=null;L.pluck=null;}
+  if(sec.type==='intro' && v){
+    P.introKind=v==='riff'||v==='drums'||v==='fanfare'?v:'full';
+    L.strings=L.pluck=L.lead=null;
+    if(v==='fanfare'){L.lead=L.strings='fanfare';return L;}
+    if(v==='drums'){L.lead='teaser';return L;}
+    if(v==='riff'){L.pluck='riff';L.lead='teaser';return L;}
+  }
+  if(!v)return L;
+  L.strings=L.pluck=null;L.lead=sec.mat;
+  if(v==='bows'){
+    L.strings='theme';L.lead=null;L.pluck='inlay';
+    if(sec.type==='intro'){L.drums=1;L.perc=false;L.comp=false;}
+  }
+  if(v==='duet'){L.strings='answer';}
+  if(v==='soloist'){L.lead=null;L.pluck='theme';L.comp=false;}
+  if(v==='exchange'){L.pluck='answer';}
+  if(v==='tutti'){L.strings='unison';}
+  return L;
+}
 
 function halfOf(groups) {
   let p = 0, best = 0, tot = groups.reduce((a, b) => a + b, 0);
@@ -715,36 +1076,51 @@ function makePlan(o) {
 
   const iqa = r.w(S.iqa), I = IQA[iqa], spb = I.spb, mb = spb <= 12 ? 2 : 1;
   const maq = (o.maq && MAQAMS[o.maq]) ? o.maq : r.w(S.maq);
-  let key = o.key != null ? o.key : r.pick([2, 4, 7, 9, 0, 5, 10, 11]);
-  const bpm = o.bpm || r.i(S.bpm[0], S.bpm[1]);
+  // Overrides must consume the same draws as Auto, including during live swaps.
+  const defaultKey = r.pick([2, 4, 7, 9, 0, 5, 10, 11]), defaultBpm = r.i(...S.bpm);
+  const key = o.key ?? defaultKey, bpm = o.bpm || defaultBpm;
   const swing = +r.range(S.swing[0], S.swing[1]).toFixed(3);
   const [mmaq, moff] = r.pick(MODS[maq]);
   const pickProg = (m, avoid) => { let p; for (let k = 0; k < 10; k++) { p = r.pick(PROGS[m]); if (p !== avoid) break; } return p; };
   const H = { A: pickProg(maq) }; H.B = pickProg(maq, H.A); H.C = pickProg(mmaq);
 
+  // The Nikriz fourth is raised. A stock open fifth on that degree
+  // added a foreign b2 and could sit under two whole bars of melody.
+  if(maq==='nikriz' && S.harm!=='drone'){
+    for(const k of ['A','B'])H[k]=H[k].replace(/\b4\b/g,'5');
+  }
   const formId = r.w(S.forms);
-  let tpl = FORMS[formId].map(x => x.slice());
-  if (!r.chance(S.taqsim)) tpl = tpl.filter(x => x[0] !== 'taqsim');
-  else if (!tpl.some(x => x[0] === 'taqsim')) tpl.unshift(['taqsim', 6]);
-  if (!r.chance(S.drumSolo)) tpl = tpl.filter(x => x[0] !== 'drums');
-  const hasMod = r.chance(S.mod);
-  if (!hasMod) tpl = tpl.map(x => x[0] === 'C' ? ['B', x[1]] : x);
+  const free=r.chance(S.taqsim), solo=r.chance(S.drumSolo), hasMod=r.chance(S.mod);
 
   const patches = {
     kit: r.pick(S.kit), bass: r.pick(S.bassP), rhythm: r.pick(S.rhythmP),
     strings: r.pick(S.stringsP), pluck: r.pick(S.pluckP), lead: r.pick(S.leadP)
   };
+  // Two keyboard feels share the 4/4 slot. Keep 9/8 and 7/8 independent.
+  const keys=new Rng(hashStr(o.seed+'|Balkan keys'));
+  const manele=o.style==='balkan' && subId==='panigiri' && keys.chance(.68);
+  if(manele){
+    patches.kit='electroDarbuka';
+    patches.strings='synth';
+    patches.rhythm=keys.pick(['org','synth','accordion']);
+  }
   if (o.patches) Object.assign(patches, o.patches);
 
-  const doShift = r.chance(S.rhyShift || 0);
+  const wedding = o.style==='bellydance'||o.style==='shaabi';
+  const doShift = r.chance(S.rhyShift || 0) || wedding;
   const P = {
-    style: o.style, sub: subId, seed: o.seed, maqLock: o.maq || null, hookVar: o.hookVar || 0, grooveVar: o.grooveVar || 0,
+    style: o.style, sub: subId, manele, seed: o.seed, maqLock: o.maq || null, hookVar: o.hookVar || 0, grooveVar: o.grooveVar || 0,
     S, iqa, I, spb, mb, maq, key, bpm, swing, mmaq, moff, H, formId, patches,
     taqsimInst: r.w(S.taqsimInst), accel: r.chance(S.accel),
     introKind: r.w({ fanfare: 3.2, drums: 2.4, riff: 1.2 + 2.5 * S.riff }),
     riff: r.chance(S.riff), brassOn: r.chance(S.brassHits), orchHitsOn: r.chance(S.orchHit || 0),
     rhyShift: doShift, sections: []
   };
+  if(wedding) {
+    P.brassOn=true;
+    if(P.sub!=='sensual') P.orchHitsOn=true;
+  }
+  if(P.style==='takht'||P.style==='pontic') P.brassOn=P.orchHitsOn=false;
   if (P.introKind === 'riff') P.riff = true;
 
   // Assign per-section iqa' (always matching spb so meter transitions seamlessly!)
@@ -758,13 +1134,36 @@ function makePlan(o) {
   };
   const secIqaCache = { intro: pickSecIqa('intro'), A: iqa, B: pickSecIqa('B'), C: pickSecIqa('C'), finale: pickSecIqa('finale') };
 
+  if(wedding) {
+    const other=ids=>r.pick(ids.filter(x=>x!==iqa));
+    if(P.sub==='dabke'){
+      secIqaCache.B=other(['malfuf','ayoub','fallahi']);
+      secIqaCache.finale='malfuf';
+    }else{
+      secIqaCache.B=other(['saidi','baladi','maqsoum']);
+      secIqaCache.finale=other(['malfuf','fallahi']);
+      if(P.sub==='mejance')secIqaCache.intro='malfuf';
+    }
+  }
+  const tpl=P.style==='takht'?recital(P,free,hasMod):
+    completeForm(P,orchestrate(P,free,solo,hasMod),defaultBpm);
+  const light=new Rng(hashStr(P.seed+'|upper desks'));
+  if(!o.patches?.strings && (tpl[0][2]==='bows' || P.sub!=='cairo' &&
+    light.chance(({bellydance:.45,balkan:.44,bandari:.46,anatolian:.29,shaabi:.3})[P.style]||0)))
+    P.patches.strings='silver';
+  if(tpl.some(x=>x[2]==='bows') && ['shaabi','bellydance','takht'].includes(P.style) && !o.patches?.pluck)
+    P.patches.pluck='kanun';
+  if(o.style==='bandari' && doShift){
+    secIqaCache.B=iqa==='bandari'?'reng':'bandari';
+    secIqaCache.finale=iqa;
+  }
   const counts = {}; let bar = 0;
-  for (const [type, len] of tpl) {
+  for (const [type, len, voice, extra] of tpl) {
     counts[type] = (counts[type] || 0) + 1;
-    const mat = type === 'B' ? 'B' : type === 'C' ? 'C' : ['A', 'finale', 'lazma', 'intro'].includes(type) ? 'A' : null;
+    const mat = extra==='D'?'D':type === 'B' ? 'B' : type === 'C' ? 'C' : ['A', 'finale', 'lazma', 'intro'].includes(type) ? 'A' : null;
     const isC = type === 'C';
     const sIqa = type === 'taqsim' ? iqa : (secIqaCache[type] || iqa);
-    P.sections.push({ type, n: counts[type], bars: len * mb, start: bar, mat, maq: isC ? mmaq : maq, tonic: isC ? mod12(key + moff) : key, iqa: sIqa });
+    P.sections.push({ type, voice, extra, n: counts[type], bars: len * mb, start: bar, mat, maq: isC ? mmaq : maq, tonic: isC ? mod12(key + moff) : key, iqa: sIqa });
     bar += len * mb;
   }
   P.totalBars = bar; P.totalSteps = bar * spb;
@@ -774,12 +1173,13 @@ function makePlan(o) {
 
   P.sections.forEach((sec, si) => {
     const next = P.sections[si + 1];
-    sec.name = SEC_NAME[sec.type] + (multi[sec.type] > 1 && ['A', 'B'].includes(sec.type) ? ' ' + sec.n : '');
+    sec.name = sec.extra==='D'?'Interlude':sec.extra==='reprise'?'Reprise':sec.extra==='link'?'Bridge':SEC_NAME[sec.type] + (multi[sec.type] > 1 && ['A', 'B'].includes(sec.type) ? ' ' + sec.n : '');
     const drone = S.harm === 'drone' || sec.type === 'taqsim' || sec.type === 'drums';
-    const prog = drone ? ['1'] : H[sec.mat === 'C' ? 'C' : sec.mat === 'B' ? 'B' : 'A'].trim().split(/\s+/);
+    const prog = drone ? ['1'] : H[sec.mat === 'C' ? 'C' : sec.type === 'B' ? 'B' : 'A'].trim().split(/\s+/);
     sec.chords = [];
     for (let b = 0; b < sec.bars; b++) {
-      const tok = prog[Math.floor(b / mb) % prog.length], parts = tok.split('-');
+      const close = b >= sec.bars - mb && ['A','B','C','finale','lazma'].includes(sec.type);
+      const tok = close ? '1' : prog[Math.floor(b / mb) % prog.length], parts = tok.split('-');
       const cuts = parts.length === 1 ? [[0, spb]] : [[0, hb], [hb, spb]];
       parts.forEach((pt, k) => {
         const c = drone ? { pc: sec.tonic, q: '5', name: noteName(sec.tonic) + ' drone' } : degChord(pt, sec.maq, sec.tonic);
@@ -789,14 +1189,14 @@ function makePlan(o) {
       });
     }
     for (let b = 0; b < sec.bars; b++) P.secOfBar[sec.start + b] = si;
-    sec.layers = layersFor(sec, P, r, next);
+    sec.layers = voicePlan(P,sec,arrange(P, sec, layersFor(sec, P, r, next)));
   });
 
   const lastIdx = P.sections.length - 1;
   P.sections.forEach((sec, si) => {
-    let e = { taqsim: .58, intro: .76, A: sec.n > 1 ? .85 : .74, B: .91, lazma: .82, drums: .82, C: .92, finale: .95 }[sec.type];
+    let e = { taqsim: .66, intro: .76, A: sec.n > 1 ? .85 : .74, B: .91, lazma: .82, drums: .82, C: .92, finale: .95 }[sec.type];
     let e1 = e;
-    if (sec.type === 'taqsim') e1 = .68;
+    if (sec.type === 'taqsim') e1 = .74;
     else if (sec.type === 'intro') e1 = .86;
     else if (sec.type === 'drums') e1 = .96;
     else if (sec.type === 'finale') e1 = 1.0;
@@ -811,6 +1211,16 @@ function makePlan(o) {
     const a = fin.start * spb, n = fin.bars * spb;
     P.accelAmt = +r.range(.09, .17).toFixed(3);
     for (let s = 0; s < n; s++) P.tm[a + s] = 1 + P.accelAmt * Math.min(1, s / (n * .85));
+  }
+  // The second strain of the Armenian line dance picks up speed.
+  if(P.sub==='armenian' && iqa==='kotsari'){
+    const v=P.sections.find(s=>s.type==='B');
+    const start=v.start*spb;
+    for(let i=0;i<start;i++)P.tm[i]*=.94+.06*Math.max(0,1-(start-i)/(spb*2));
+  }
+  if(P.style==='takht'){
+    const last=P.totalSteps-2*spb;
+    for(let i=last;i<P.totalSteps;i++)P.tm[i]*=1-.19*((i-last)/(2*spb))**2;
   }
   P.cum = new Float64Array(P.totalSteps + 1);
   for (let i = 0; i < P.totalSteps; i++) P.cum[i + 1] = P.cum[i] + 1 / P.tm[i];
@@ -870,7 +1280,7 @@ function layersFor(sec, P, r) {
 }
 
 /* =====================================================================
-   MELODY ENGINE — Scored Maqam Hooks + Claude's Organic Taqsim!
+   MELODY ENGINE — maqam motifs, metric cells and improvised lines
    ===================================================================== */
 function realizeDeg(deg, maq, anchor, descending = false) {
   const M = MAQAMS[maq];
@@ -878,7 +1288,992 @@ function realizeDeg(deg, maq, anchor, descending = false) {
   const o = Math.floor(deg / 7), i = ((deg % 7) + 7) % 7;
   return anchor + 12 * o + sc[i];
 }
-const anchorOf = tonic => 60 + mod12(tonic - 60);
+const anchorOf = tonic => 55 + mod12(tonic - 55);
+
+// Attack points in sixteenths. Each row describes a different way of
+// dividing one phrase unit (two measures in 5/8 and 6/8).
+const CELLS = {
+  mejance: [[0,5,6,7,8,11,12],[0,2,3,6,8,9,10,12],[0,1,2,4,8,10,11]],
+  sensual: [[0,5,6,8,11],[2,3,6,10,11,12],[0,3,5,6,11]],
+  popCairo: [[0,2,3,6,8,10,11],[0,3,4,6,7,10,12],[2,4,5,6,8,11,12]],
+  panigiri: [[0,1,2,3,5,6,8,11,12],[0,3,5,6,7,8,10,11],[0,2,3,6,8,9,10,11,13]],
+  karsilama: [[0,2,3,4,8,9,10,12,15,16],[0,3,4,6,8,12,14,16],[0,4,5,6,7,8,10,12,16]],
+  kalamatianos: [[0,3,4,6,8,10,12],[0,2,4,5,6,10,11,12],[0,1,2,4,6,7,8,10]],
+  rachenitsa: [[0,2,4,6,8,9,10,12],[0,1,2,4,5,6,8,11,12],[0,3,4,7,8,10,12]],
+  cairo: [[0,2,3,6,8,10,11],[0,2,4,5,6,9,10],[0,3,4,6,8,9,10,12]],
+  dabke: [[0,3,6,8,11,14],[0,2,3,6,8,10,11,14],[0,3,4,6,7,8,11,12,14]],
+  saidiParty: [[0,2,6,8,10,12],[0,1,2,4,6,8,9,10,12],[0,2,3,6,8,12,13]],
+  bandari: [[0,2,3,5,6,8,9,12,14,15,18,20],[0,3,5,6,9,11,12,15,17,18,21],[0,2,4,6,8,9,11,12,14,16,18,21]],
+  reng: [[0,2,4,6,9,12,14,16,18,20,21],[0,3,4,6,8,10,12,15,18,20],[0,4,6,8,9,12,15,16,18,21]],
+  clubSaz: [[0,1,2,3,6,7,8,10,12],[0,2,3,4,6,8,9,10,11,14],[0,1,3,4,7,8,10,11,12]],
+  halay: [[0,2,3,4,6,8,10,11,12,14],[0,3,4,6,7,8,11,12,14],[0,2,4,5,6,8,10,12,13]],
+  tik: [[0,2,3,4,6,8,9,10,12,14,15,16,18],[0,1,2,4,5,6,7,8,10,11,12,14,16,18],[0,3,4,6,8,10,13,14,15,16,18,19]],
+  kotsari: [[0,1,2,3,4,6,8,9,10,11,12,14],[0,2,3,4,5,6,7,8,10,11,12,14],[0,3,4,5,6,8,11,12,13,14]],
+  shalakho: [[0,3,4,6,8,9,11,12,15,16,18,20,21],[0,1,3,4,6,9,10,12,13,15,16,18,21],[0,2,3,5,6,8,9,12,15,18,19,21]],
+  samai: [[0,3,4,6,9,10,12,14,17],[0,2,4,6,8,10,14,16,18],[0,5,6,8,9,10,12,14],[0,2,3,6,10,11,12,14,18]],
+  wahda: [[0,4,6,9,10,12],[0,3,5,6,8,12,14],[0,2,5,6,10,11,12]],
+  arabesk: [[0,5,6,8,11,12],[0,3,4,7,8,12],[0,4,6,7,10,12,14],[0,2,3,6,8,11]],
+  takht: [[0,4,5,6,8,11],[1,2,5,6,7,8,10],[0,2,3,4,7,10,11],[2,5,6,8,9,10,12]]
+};
+// Build alternative cells directly from the accent cycle. A short anacrusis
+// or a tied pair may cross the boundary, but never the end of the phrase.
+function groupCell(r,P,call){
+  const starts=[], U=P.spb*P.mb;
+  const lyrical=P.style==='takht'||P.sub==='sensual';
+  const agile=P.style==='pontic'||P.style==='anatolian'||P.style==='balkan';
+  const space=call?r.i(1,lyrical?4:2):0;
+  let p=0;
+  for(let m=0;m<P.mb;m++) for(const len of P.I.groups){
+    const shift=p>0 && r.chance(P.style==='bandari'?.32:.14) ? -1:0;
+    const points=[...Array(len).keys()].filter(k=>k===0 || r.chance((k%2?.24:.57)*(agile?1.32:lyrical?.52:.94)));
+    if(len===6 && points.length===1 && !lyrical)points.push(r.pick([2,3,4]));
+    for(const k of points){
+      const s=p+k+(k===0?shift:0);
+      if(s>=(starts.at(-1)?.s??-1)+1 && s<U-space)starts.push({s,acc:k?.73+r.f()*.16:p?.94:1});
+    }
+    p+=len;
+  }
+  return starts.map((x,i)=>{
+    const d=(starts[i+1]?.s??(U-space))-x.s;
+    return {...x,d:d>=2&&r.chance(.18)?d-.7:d,hold:d>=3};
+  });
+}
+function develop(r,src,P,role,u){
+  const out=[], lyrical=P.style==='takht'||P.sub==='sensual';
+  const wanted=u===0?0:u===4?.31:.64;
+  for(let i=0;i<src.length;i++){
+    const x={...src[i]}, next=src[i+1], last=!next;
+    const motion=next?Math.sign(next.deg-x.deg):0;
+    if(i>0 && !x.karar && r.chance(wanted)){
+      if(x.d>=1.8 && r.chance(lyrical?.37:.55)){
+        const len=r.pick([.5,.75,1]), dir=motion||r.pick([1,-1]);
+        out.push({...x,d:x.d-len},{s:x.s+x.d-len,d:len,deg:x.deg+dir,v:x.v*.81});
+        continue;
+      }
+      if(!last && !x.hold && Math.abs(next.deg-x.deg)<3){
+        const prev=src[i-1].deg;
+        const choices=[prev-1,prev+1,x.deg+1,x.deg-1].filter(d=>Math.abs(d-next.deg)<=2 && d!==x.deg);
+        if(choices.length)x.deg=r.pick(choices);
+      }
+    }
+    if(last && !x.karar && u%2===1 && x.d>=2 && r.chance(.44))x.d-=.68;
+    out.push(x);
+  }
+  return out;
+}
+
+function danceCell(r,P,call) {
+  const {spb,mb,style,sub,iqa,I}=P, U=mb*spb;
+  const bank=CELLS[sub] || CELLS[iqa] || CELLS[style];
+  if (!bank || (spb===16 && r.chance(.18))) return makeHookRhythm(r,U,P.S.phraseMode,call);
+  if(r.chance(.42)){
+    const generated=groupCell(r,P,call);
+    if(generated.length>=4)return generated;
+  }
+  const pts=r.pick(bank).slice(), accents=new Set();
+  for(let i=0;i<mb;i++){
+    let p=i*spb;
+    for(const g of I.groups){accents.add(p);p+=g;}
+  }
+  if(spb===16) for(const p of {tsifteteli:[3,6,11],malfuf:[3,6,11,14],saidi:[6,8],baladi:[2,6,12]}[iqa]||[]) accents.add(p);
+  if(!call && pts.at(-1)<U-2) pts.push(U-2);
+  if(call && pts.length>6 && r.chance(.42)) pts.pop();
+  return pts.map((s,i)=>{
+    const span=(pts[i+1]??(U-(call?1:0)))-s;
+    const clipped=style==='shaabi'||style==='bandari'||sub==='halay';
+    const d=Math.max(.65,span*(clipped && i<pts.length-1 ? .75 : 1));
+    return {s,d,hold:d>=3,acc:(accents.has(s)?1:i===0?.92:.79)+r.range(-.045,.04)};
+  });
+}
+function idiomNotes(r,P,notes,role) {
+  const a=notes, shift=role==='B'?2:0;
+  if(P.style==='shaabi'){
+    // Repeated shouted syllables with a short, contrasting tail.
+    a[1].deg=a[0].deg;
+    if(P.sub==='dabke' && a.length>=6) for(let i=0;i<2;i++) a[3+i].deg=a[i].deg;
+    else if(a.length>=5) a[3].deg=a[2].deg;
+  }
+  if(P.style==='bandari'||P.iqa==='shalakho'||P.sub==='pontic'){
+    // Reprise the first cell over the second measure, changing its landing.
+    const first=a.filter(x=>x.s<P.spb), second=a.filter(x=>x.s>=P.spb);
+    const step=r.pick([-1,0,1]);
+    second.slice(0,-1).forEach((x,i)=>x.deg=first[i%first.length].deg+step);
+    if(P.sub==='pontic') for(let i=2;i<a.length;i+=4) a[i].deg=a[i-2].deg;
+  }
+  if(P.style==='anatolian'){
+    const pedal=r.pick([0,2,3])+shift;
+    for(let i=1;i<a.length-1;i+=3) a[i].deg=pedal;
+  }
+  if(P.style==='takht' || P.sub==='sensual'){
+    const contour=r.pick(SAYR[role==='C'?P.mmaq:P.maq]);
+    a.forEach((x,i)=>{
+      const d=contour[i%contour.length]+shift;
+      x.deg=i>0 && !x.hold && r.chance(.38)?a[i-1].deg+r.pick([1,1,-1,-1,0]):d;
+    });
+  }
+  return a;
+}
+// Choose a register for the whole section. Position the new tonic close to
+// the home register even when the key crosses the octave boundary.
+function lineAnchor(P,sec) {
+  const home=anchorOf(P.key);
+  const near=home+mod12(sec.tonic-P.key+6)-6;
+  return near<55 ? near+12 : near;
+}
+function beatWeight(P,sec,s) {
+  let pos=s%P.spb;
+  if(pos===0)return 1;
+  for(const g of IQA[sec.iqa].groups){
+    pos-=g;
+    if(pos===0)return .72;
+  }
+  return .16;
+}
+const separation=(a,b)=>Math.min(mod12(a-b),mod12(b-a));
+function restingCost(m,c,strong,drone) {
+  const d=mod12(m-c.pc);
+  if(d===0 || d===7)return 0;
+  if(drone){
+    if(d===3||d===3.5||d===4||d===5||d===9||d===10)return .12*strong;
+    if(d===6||d===1||d===11)return 2.85*strong;
+    return (d===8?1.31:.68)*strong;
+  }
+  if(chordTones(c).includes(d))return 0;
+  const rub=chordTones(c).some(t=>separation(t,d)<=1);
+  return (rub?2.45:.98)*strong;
+}
+
+// Find a path through nearby scale degrees over the complete section.
+// The cost of changing a characteristic note is higher than that of
+// moving a passing tone. A leap needs space or a step back afterwards.
+function shapeLine(P,sec,line,entry=null,song=false,modal=false) {
+  if(!line.length)return [];
+  const maq=sec.maq, M=MAQAMS[maq], base=sec.start*P.spb, root=lineAnchor(P,sec);
+  const drone=P.S.harm==='drone';
+  let paths=[{cost:0,m:entry,deg:null,delta:0,run:1}];
+  for(let i=0;i<line.length;i++){
+    const x=line[i], before=line[i-1], c=P.gch[base+Math.floor(x.s)];
+    const accent=beatWeight(P,sec,x.s), pause=before?x.s-before.s-before.d:1;
+    const weight=x.glimpse?.08:Math.min(1.6,Math.max(0,(x.d-.9)*.54)+accent*(x.d>=1.5?.71:.29));
+    const turn=before?Math.sign(x.deg-before.deg):0;
+    const color=M.colorDegs.includes((x.deg+7)%7);
+    const choices=x.fixed||x.karar?[x.deg]:[x.deg,x.deg-1,x.deg+1,x.deg-2,x.deg+2];
+    const next=[];
+    for(const d of choices){
+      const offset=Math.abs(d-x.deg), onset=x.s%P.spb===0;
+      const change=offset*(.72+(color?.24:0)+(onset?.19:0)+(x.glimpse?1.35:0))+offset*offset*.15;
+      let best=null;
+      for(const path of paths){
+        const m=realizeDeg(d,maq,root,path.deg!=null&&d<path.deg);
+        const delta=path.m==null?0:m-path.m, dist=Math.abs(delta);
+        const run=dist===0?path.run+1:1;
+        let cost=path.cost+change+restingCost(m,c,weight,drone);
+        if(modal && maq!=='hijaz'){
+          cost+=jinsCost(maq,path.deg,d,x.d,pause,offset);
+          const rel=mod12(m-c.pc);
+          // Keep the neutral third audible against a bare tonic and fifth.
+          // A raised fourth against that bass must release, not camp there.
+          if(rel===3.5 && c.q==='5' && !offset)cost-=.72*weight;
+          if(x.d>=2.55 && (rel===6||rel===1||rel===11))cost+=1.24;
+          if(!offset && x.d<1.6 && color)cost-=.29;
+          if(maq==='hijazkar' && !offset && d>=6 && d<=7)cost-=.88;
+        }
+        if(song){
+          // Resist smoothing away the line's short characteristic steps.
+          // Reserve the heavy correction for a sustained clash or a bad join.
+          cost+=offset*(x.d<1.6?.88:.29);
+          if(before && before.u!==x.u && pause<1.4)cost+=Math.max(0,dist-3)*.73;
+          if(x.d>=2.6 && [1,6,11].includes(mod12(m-c.pc)))cost+=1.55;
+          if(!offset && x.d<1.6)cost-=.38;
+        }
+        const outside=Math.max(0,51-m,m-81);
+        cost+=outside*.4;
+        if(path.m!=null){
+          const reset=pause>1.3||!before;
+          const wide=x.glimpse||reset;
+          const breathe=song && pause>=2 && before && x.u!==before.u;
+          cost+=Math.max(0,dist-(breathe?7:wide?5:3))**2*(wide?.24:.42);
+          if(dist===6)cost+=1.55;
+          if(dist>3 && Math.abs(path.delta)>3)cost+=1.4;
+          if(Math.abs(path.delta)>=4 && !reset && path.delta*delta>=0)cost+=.89;
+          if(turn&&delta*turn<0)cost+=.31;
+          // Shaabi calls deliberately repeat a syllable. Outside those
+          // pairs, avoid flattening a written turn onto one chord tone.
+          if(run>1 && turn)cost+=.74;
+          if(run===2 && P.style!=='shaabi')cost+=.34;
+          if(run>=3)cost+=P.style==='shaabi'?1.68:2.55;
+          if(run>3)cost+=3.8;
+          if(turn && !delta && before.d>=2 && x.d>=2)cost+=.69;
+          if(before && pause<.5 && before.d<1.6 && separation(path.m,c.pc)<=1 && mod12(path.m-c.pc)!==0){
+            if(dist>3||delta===0)cost+=1.18;
+          }
+        }
+        if(!best||cost<best.cost)best={cost,m,deg:d,delta,run,prev:path};
+      }
+      next.push(best);
+    }
+    paths=next;
+  }
+  let best=paths.reduce((a,b)=>a.cost<b.cost?a:b);
+  const out=line.slice();
+  for(let i=line.length-1;i>=0;i--){
+    out[i]={...line[i],deg:best.deg, pitch:best.m-root};
+    best=best.prev;
+  }
+  return out;
+}
+
+// Approach a modulation on a shared pitch, preferably the new tonic
+// or fifth. Resolve the return towards the original opening register.
+function pivot(P,sec,next,notes) {
+  if(!next||next.type==='drums'||!notes.length)return;
+  const entering=next.type==='C', returning=sec.type==='C';
+  if(!entering&&!returning)return;
+  const root=lineAnchor(P,sec), target=lineAnchor(P,next);
+  const from=notes.at(-1), c=sec.chords.at(-1);
+  const options=[];
+  for(let d=-2;d<=7;d++){
+    const m=realizeDeg(d,sec.maq,root,true);
+    const rel=mod12(m-target);
+    if(!MAQAMS[next.maq].sc.includes(rel))continue;
+    const score=restingCost(m,c,2,P.S.harm==='drone')+
+      (rel===0?0:rel===7?.64:2.6)+Math.abs(m-target)*.065+
+      (returning&&mod12(m-root)!==0?1.8:0);
+    options.push({d,score});
+  }
+  if(!options.length)return;
+  const goal=options.sort((a,b)=>a.score-b.score)[0].d;
+  const tail=notes.filter(x=>x.u===from.u);
+  const dir=goal>=4?-1:1;
+  tail.forEach((x,i)=>{
+    const remaining=tail.length-1-i;
+    if(remaining<=3)x.deg=goal+remaining*dir;
+    if(remaining===1 && goal>=4 && mod12(realizeDeg(x.deg,sec.maq,0))===6)x.deg=goal+1;
+  });
+  from.fixed=true;from.karar=true;
+}
+// The last gesture of a pair can lean past the beat or answer in a new
+// register. Write it before choosing the final path, so its resolution is
+// assessed against the next bass note, including split chords.
+function inflect(P,sec,line,U) {
+  const r=new Rng(hashStr([P.style,P.seed,P.hookVar,sec.mat,sec.n,'gesture'].join('|')));
+  const style=P.style, M=MAQAMS[sec.maq];
+  const lyric=style==='takht'||P.sub==='sensual';
+  const skip=style==='shaabi'||style==='bandari';
+  const bow=P.sub==='pontic';
+  const side=r.pick([-1,1]), choice=r.pick([1,2,2,5,6]);
+  const embellish=new Set([choice,r.pick([4,5,6])]);
+  const groups=[];
+  for(let u=0;u<8;u++)groups[u]=line.filter(x=>x.u===u);
+  for(const [u,g] of groups.entries()){
+    if(!g.length)continue;
+    const final=g.at(-1), next=groups[u+1]?.[0];
+    // In a fast metre, sustain the end of one stroke and leave the
+    // other short. The rests are part of the dance.
+    if(final.d>5 && !final.karar && u!==3 && !lyric){
+      final.d-=Math.min(1.7,final.d*.17);
+    }
+    if(!embellish.has(u)||g.length<3)continue;
+    const choices=g.slice(1).filter(x=>x.d>=(lyric?2.45:1.88)&&!x.karar);
+    if(!choices.length)continue;
+    const x=choices.at(-1), i=line.indexOf(x), follow=line[i+1];
+    const interval=x.deg-line[i-1].deg;
+    const pass=follow && Math.sign(follow.deg-x.deg);
+    const dir=pass||Math.sign(interval)||side;
+    const span=x.d;
+    const grace=(s,d,deg,v)=>({s,d,deg,v,u,glimpse:true});
+    const pick=style==='anatolian', dancer=style==='bandari'||P.iqa==='shalakho';
+    const leapRoom=span>=3 && Math.abs(interval)<=1;
+    if(leapRoom && !bow && r.chance(pick?.3:.48)){
+      // Lift by a third or fourth, recover in the opposite direction.
+      const rise=x.deg<=1?1:x.deg>=5?-1:side;
+      const jump=r.pick([2,2,3]), len=Math.min(1.2,span*.29);
+      x.d=span-len*2;
+      line.splice(i+1,0,grace(x.s+x.d,len,x.deg+rise*jump,.9),
+        grace(x.s+span-len,len,x.deg+rise,.79));
+    }else if(pick || (bow && span>=3.3)){
+      const len=Math.min(.85,span*.26);
+      x.d=span-2*len;
+      line.splice(i+1,0,grace(x.s+x.d,len,x.deg+side,.72),
+        grace(x.s+span-len,len,x.deg,.86));
+    }else if(skip && next && x===final && next.s-x.s-span<1.6){
+      // A call can anticipate the next answer without moving the band.
+      const len=dancer?1:.75;
+      x.d-=len;
+      line.splice(i+1,0,grace(x.s+x.d,len*.85,next.deg,.82));
+    }else{
+      // Accent a non-chord neighbour and delay the resolution. Favour a
+      // characteristic scale degree rather than always using the upper one.
+      const neighbour=[x.deg-dir,x.deg+dir].find(d=>M.colorDegs.includes((d+7)%7))??(x.deg-dir);
+      const len=Math.min(lyric?1.55:1,span*.38);
+      line.splice(i,0,grace(x.s,len,neighbour,.91));
+      x.s+=len;x.d-=len;
+    }
+  }
+}
+
+// The same 12 sixteenths can be felt as two long beats or three shorter
+// ones. Keep bass, hands, keys and the answering line on the same grouping.
+function threeBeats(sec,b){
+  return sec.iqa==='reng' && b%2===1 && sec.type!=='C' && sec.type!=='drums';
+}
+function localPhrasing(P,sec,line,U,r){
+  const south=sec.iqa==='bandari', reng=sec.iqa==='reng';
+  const lyra=P.sub==='pontic', armenian=P.sub==='armenian';
+  const longBreath=P.style==='takht'||P.sub==='sensual'||sec.voice==='bows';
+  const skip=new Set();
+  for(let u=0;u<8;u++){
+    const g=line.filter(x=>x.u===u);
+    if(!g.length)continue;
+    const start=u*U, closed=u%4===3, last=g.at(-1);
+    // Let the dance answer. Leave a breath after a call; take a different
+    // length on a return instead of restarting on every bar line.
+    if(!closed && u%2 && r.chance(lyra?.58:south?.64:.52)){
+      const air=longBreath?4:south?3:lyra?r.pick([2,3,3,4]):r.pick([1,2,2,3]);
+      const until=start+U-air;
+      for(const x of g){
+        if(x.s>=until && x!==g[0])skip.add(x);
+        else if(x.s+x.d>until && x.s<until)x.d=until-x.s;
+      }
+    }
+    if(closed && g[0].s===start && !last.karar && g.length>=4 && r.chance(.73)){
+      const lead=g.filter(x=>x.s<start+U*.23);
+      if(lead.length<g.length-2)lead.forEach(x=>skip.add(x));
+    }
+    // A compact call on the coastal dance, with the back half answered by
+    // a clipped pickup into the clap. Reng answers in three quarter beats.
+    if(south || reng || armenian && P.iqa==='shalakho'){
+      const second=g.filter(x=>x.s>=start+12 && !skip.has(x));
+      if(reng && !closed && second.length>=3){
+        const grid=second.length>4?[0,2,4,6,8,10]:second.length===4?[0,4,6,8]:[0,4,8];
+        const limit=Math.min(second.length,grid.length);
+        const use=grid.slice(0,limit);
+        second.forEach((x,i)=>{
+          if(i>=limit){skip.add(x);return;}
+          x.s=start+12+use[i];x.d=((use[i+1]??11)-use[i])*.89;
+          x.v=use[i]%4?.71:1;
+        });
+      }
+      for(const x of g){
+        const s=(x.s-start)%12;
+        if(south){
+          if([0,5,6,9].includes(s))x.v*=1.08;
+          if(x.d<2.8)x.d*=.83;
+        }
+        if(armenian && s%3===0)x.v*=1.08;
+      }
+      if(armenian && !closed && second.length>=3 && u%2===0){
+        // A solo turns away from the first strain and descends back to it.
+        const first=g.filter(x=>x.s<start+12);
+        const d=first.at(-1).deg;
+        second.slice(0,3).forEach((x,i)=>x.deg=d+[1,2,1][i]);
+      }
+    }
+    if(armenian && P.iqa==='kotsari' && !closed){
+      const late=sec.type==='B'||sec.type==='finale'||sec.n>1;
+      for(const x of g){
+        const s=x.s-start;
+        if([0,3,6,8,11,14].includes(s))x.v*=1.08;
+        if(s%4 && !late)x.d*=.78;
+      }
+    }
+    // Extend selected notes over a subdivision, preserving the response.
+    if(!lyra && !closed && g.length>=5){
+      const count=longBreath?2:1;
+      for(let j=0;j<count;j++){
+        const pairs=g.slice(0,-2).filter((x,i)=>{
+          const y=g[i+1];
+          return !skip.has(x)&&!skip.has(y)&&x.s+x.d+.34>=y.s&&
+            Math.abs(y.deg-x.deg)<=1 && Math.abs(g[i+2].deg-x.deg)<=2 &&
+            x.d+y.d<=(longBreath?5.8:3.7) && (x.deg===y.deg||y.v<=x.v);
+        });
+        if(!pairs.length)break;
+        const x=r.pick(pairs), y=g[g.indexOf(x)+1];
+        x.d=y.s+y.d-x.s;skip.add(y);
+      }
+    }
+  }
+  return line.filter(x=>!skip.has(x));
+}
+
+
+// Compose in linked pairs. Keep the dance accents and the irregular internal
+// development of the first edition. A second cell can be a sequence, a
+// continuation, or an answer that recalls just the beginning of the first.
+function songTheme(P,role,A){
+  const r=new Rng(hashStr([P.style,P.seed,P.hookVar,'song',role].join('|')));
+  const M=MAQAMS[P.maq], U=P.spb*P.mb, mode=P.S.phraseMode;
+  const sec=P.sections.find(s=>s.type===role), meter={...P,iqa:sec.iqa,I:IQA[sec.iqa]};
+  const high=role==='B', bow=P.sub==='pontic';
+  const lyrical=P.style==='takht'||P.sub==='sensual';
+  const value=x=>realizeDeg(x.deg,P.maq,0);
+  const transpose=(a,k)=>a.map(x=>({...x,deg:x.deg+k}));
+  const gesture=call=>{
+    const candidates=[];
+    for(let i=0;i<6;i++){
+      const line=pickBestHook(r,U,mode,P.maq,role,call,meter);
+      if(line.length<3)continue;
+      const pitches=line.map(value), last=pitches.at(-1), first=pitches[0];
+      let cost=Math.max(0,Math.abs(last-first)-4)*.36;
+      const avg=line.reduce((s,x)=>s+x.deg,0)/line.length;
+      cost+=Math.max(0,Math.abs(avg-(high?4.3:1.75))-1.6);
+      if(!high && line.some(x=>x.deg===1))cost-=.62;
+      if(!high && line.some(x=>x.deg===0))cost-=.55;
+      if(!high && Math.min(...pitches)<-3)cost+=1.3;
+      for(let j=1;j<line.length;j++){
+        const d=Math.abs(pitches[j]-pitches[j-1]);
+        if(d>5)cost+=(d-5)*.8;
+        if(j>=2 && !d && pitches[j-2]===pitches[j])cost+=P.style==='shaabi'?.18:.85;
+      }
+      candidates.push({line,cost:cost+r.f()*2.2});
+    }
+    return candidates.sort((a,b)=>a.cost-b.cost)[0]?.line||pickBestHook(r,U,mode,P.maq,role,call,meter);
+  };
+  const head=gesture(true), other=gesture(false);
+  // A new theme may lift the rhythm of A while keeping its own tune.
+  if(A && r.chance(.51)){
+    const a=A.units[0];
+    for(let i=0;i<Math.min(3,head.length-1,a.length);i++){
+      if(a[i].s>=head[i+1].s || i && a[i].s<=head[i-1].s)break;
+      head[i].s=a[i].s;
+      if(i)head[i-1].d=head[i].s-head[i-1].s;
+      head[i].d=Math.min(a[i].d,head[i+1].s-head[i].s);
+    }
+  }
+  const join=(prev,src)=>{
+    const k=prev.deg-src[0].deg;
+    const shift=Math.abs(k)>1?Math.max(-3,Math.min(3,k-Math.sign(k))):0;
+    return transpose(src,shift);
+  };
+  const split=r.range(.37,.63)*U;
+  const prefix=head.filter(x=>x.s<split);
+  const tail=other.filter(x=>x.s>=split);
+  const answer=transpose(prefix,0);
+  if(tail.length){
+    answer.at(-1).d=Math.min(answer.at(-1).d,tail[0].s-answer.at(-1).s);
+    answer.push(...join(answer.at(-1),tail));
+  }else answer.push(...head.slice(prefix.length));
+  const direction=head[0].deg>=3?-1:1;
+  const second=bow?r.pick([head,answer,transpose(head,direction)]):
+    r.pick([answer,join(head.at(-1),other),transpose(head,direction),head]);
+  const units=[];
+  const endings=new Rng(hashStr([P.style,P.seed,P.hookVar,role,'cadences'].join('|')));
+  const spare=endings.chance(bow?.7:lyrical?.58:.46);
+  // Resolve from the actual contour. Only the tail is a cadence, with its
+  // rhythm borrowed from the phrase, or an expanded last note.
+  function close(src,full){
+    let out=transpose(src,0);
+    const goal=full?0:high?r.pick([2,4,4,M.ghammaz]):r.pick([0,2,M.ghammaz,head[0].deg]);
+    const end=U-r.pick(lyrical?[2,3,4]:[1,1,2]), hold=r.i(3,lyrical?6:5);
+    const land=end-hold;
+    out=out.filter(x=>x.s<land-1);
+    if(!out.length)out=[{s:0,deg:head[0].deg,v:.86,d:2}];
+    while(out.length>1&&Math.abs(out.at(-1).deg-goal)>land-out.at(-1).s)out.pop();
+    const x=out.at(-1), dir=Math.sign(x.deg-goal)||1;
+    const span=land-x.s, distance=Math.abs(x.deg-goal);
+    const count=Math.max(0,Math.min(Math.floor(span)-1,distance>1?distance-1:r.chance(.6)?1:0));
+    const rate=Math.min(2,Math.floor(span/(count+1)));
+    x.d=span-count*rate;
+    for(let k=count;k>=1;k--)out.push({s:land-rate*k,d:rate,deg:goal+dir*k,v:.84+.09/k});
+    out.push({s:land,d:hold,deg:goal,karar:full,v:.99,hold:true});
+    return out;
+  }
+  const promote=r.pick([1,1,2,-1]);
+  const middle=r.pick([answer,second,transpose(head,direction),head]);
+  const developPair=r.chance(.47);
+  for(let u=0;u<8;u++){
+    let src=[head,second,middle,second,head,developPair?transpose(second,promote):second,
+      developPair?transpose(middle,promote):answer,answer][u];
+    if(u===3||u===7){
+      const flowing=close(src,u===7);
+      if(spare && (u===3||endings.chance(.73))){
+        const old=makeCadenceUnit(endings,M,U,u===7?'C':'H',mode);
+        if(u===3)old.at(-1).deg=flowing.at(-1).deg;
+        // A short answer after the breath, sometimes retaining the lead-in.
+        src=old;
+        if(!bow && old[0].s>=3 && endings.chance(.38)){
+          const x=flowing[0];
+          src=[{...x,s:0,d:old[0].s-1},...old];
+        }
+      }else src=flowing;
+    }
+    else if(u!==0 && (u!==4||r.chance(.36)))src=develop(r,src,P,role,u);
+    units.push(transpose(src,0));
+  }
+  return {units,U};
+}
+
+// Run the modulation writer against the home maqam, using the intended
+// section meter. Pick a whole sentence, not a series of independent pitches.
+// Landmarks (zero-based) for the lower jins and the move to the next one.
+// These are preferences for generated phrases, not canned scales or licks.
+// See MaqamWorld, /en/maqam/ and Sami Abu Shumays, MTO 30.4 (2024).
+const LANDMARKS={
+  hijaz:    {axis:3, root:[1,2], upper:[3,4]},
+  bayati:   {axis:3, root:[1,2], upper:[3,4]},
+  kurd:     {axis:3, root:[0,1], upper:[2,3]},
+  rast:     {axis:4, root:[1,2], upper:[3,4]},
+  nahawand: {axis:4, root:[1,2], upper:[4,5]},
+  saba:     {axis:2, root:[2,3], upper:[3,4]},
+  nikriz:   {axis:4, root:[2,3], upper:[3,4]},
+  hijazkar: {axis:3, root:[1,2], upper:[6,7]}
+};
+function routeScore(maq,head,role){
+  const marks=LANDMARKS[maq], up=role==='B';
+  const near=([l,h])=>head.some((x,i)=>i && Math.min(x.deg,head[i-1].deg)===l &&
+    Math.max(x.deg,head[i-1].deg)===h);
+  const pivot=head.find(x=>x.deg===marks.axis);
+  let cost=0;
+  if(near(marks.root))cost-=up?.39:.89;
+  if(near(marks.upper))cost-=up?.84:.19;
+  if(pivot)cost-=up && pivot.d>=1.8?.61:.18;
+  if(maq==='bayati'||maq==='kurd'){
+    if(head.some((x,i)=>x.deg===1 && head[i+1]?.deg===0))cost-=.38;
+  }
+  if(maq==='saba' && head.some(x=>x.deg===2 && x.d>=2))cost-=.57;
+  if(maq==='nikriz' && head.some((x,i)=>x.deg===3 && head[i+1]?.deg===4))cost-=.55;
+  return cost;
+}
+
+// Give long notes room for a direction-specific approach, keeping the
+// arrival on the original beat. The rhythm section stays on its own RNG.
+function colorStrain(P,role,units){
+  const maq=P.maq, mark=LANDMARKS[maq];
+  const r=new Rng(hashStr([P.style,P.seed,P.hookVar,role,'jins'].join('|')));
+  if(maq==='hijaz')return;
+  const up=role==='B';
+  if(maq==='hijazkar' && (up || role==='A' && r.chance(.65))){
+    // Give the upper Hijaz a real apex. Save room to descend to the
+    // lower jins before the cadence. The old hook cap was degree six.
+    const pos=up?r.pick([1,2,5]):r.pick([1,2]);
+    const group=units[pos].length>=5?units[pos]:units[pos===2?1:2];
+    if(group.length>=5){
+      const peak=1+group.slice(1,-2).reduce((j,x,i,a)=>x.deg>a[j].deg?i:j,0);
+      if(group[peak].deg>=3 || group.length>=7){
+        const shape=[4,5,6,7,6,5,4];
+        const at=Math.min(group.length-3,Math.max(2,peak));
+        for(let i=0;i<group.length;i++){
+          const k=i-at;
+          if(Math.abs(k)<=3)group[i].deg=shape[k+3];
+          else if(Math.abs(k)===4)group[i].deg=Math.max(2,group[i].deg);
+        }
+      }
+    }
+  }
+  // With the home register established, the middle of the phrase may
+  // pause at the shared tone. Especially useful for Saba's low third.
+  const half=units[3];
+  if(half.length>=3 && r.chance(up?.7:.32)){
+    const end=mark.axis, dir=half.at(-3).deg>=end?1:-1;
+    half.at(-1).deg=end;
+    half.at(-2).deg=end+dir;
+    half.at(-3).deg=end+2*dir;
+  }
+  // A short, prepared neighbour or delayed resolution. Only use the
+  // gesture on one side of the phrase, so the reprise remains distinct.
+  const turns={bayati:[[2,1,0],[0,1,2]],kurd:[[2,1,0],[1,0,1]],
+    rast:[[1,2,3],[3,2,1]],nahawand:[[1,2,1],[3,2,1]],
+    saba:[[2,3,2],[3,2,1]],nikriz:[[2,3,4],[4,3,2]],
+    hijazkar:[[0,1,2],[3,2,1]]}[maq];
+  const options=[];
+  for(const u of [1,2,5,6]){
+    const g=units[u];
+    for(let i=1;i<g.length;i++){
+      const left=g[i-1],right=g[i];
+      if(left.d<2.1||right.s-left.s-left.d>.35)continue;
+      for(const [a,b,c] of turns){
+        if(left.deg===a&&right.deg===c)options.push({g,i,b,left,right});
+      }
+    }
+  }
+  if(options.length){
+    const {g,i,b,left,right}=r.pick(options);
+    const d=Math.min(1.13,left.d*.41);
+    left.d-=d;
+    g.splice(i,0,{s:right.s-d,d,deg:b,v:.83,glimpse:true});
+  }
+}
+
+function jinsCost(maq,from,to,length,gap,offset){
+  if(gap>1.3 || from==null || maq==='hijaz')return 0;
+  const mark=LANDMARKS[maq], low=Math.min(from,to);
+  if(Math.abs(from-to)!==1)return 0;
+  let bias=0;
+  if(low===mark.root[0] || low===mark.upper[0])bias-=offset?.1:.34;
+  if(to===mark.axis && length>=1.4)bias-=.27;
+  if((maq==='nikriz'&&from===3&&to===4) ||
+     (maq==='saba'&&from===3&&to===2) ||
+     (maq==='hijazkar'&&from===6&&to===7))bias-=.45;
+  if((maq==='kurd'||maq==='bayati') && from===1 && to===0)bias-=.3;
+  return bias;
+}
+
+
+function homeTheme(P,role,reference){
+  const r=new Rng(hashStr([P.style,P.seed,P.hookVar,role,'strain'].join('|')));
+  const sec=P.sections.find(s=>s.mat===role) || P.sections.find(s=>s.type==='B');
+  const meter={...P,mmaq:P.maq,sections:[{type:'C',iqa:sec.iqa}]};
+  const M=MAQAMS[P.maq], high=role==='B', candidate=[];
+  for(let trial=0;trial<5;trial++){
+    const idea=makeTheme(r,meter,'C',P.maq);
+    const head=idea.notes.filter(x=>x.u===0);
+    const ds=head.map(x=>x.deg), mid=ds.reduce((a,b)=>a+b)/ds.length;
+    const goal=high?3.5:role==='D'?2.6:1.75;
+    let cost=Math.abs(mid-goal)*.93+r.f()*1.28;
+    if(P.maq!=='hijaz')cost+=routeScore(P.maq,head,role);
+    if(role==='A' && ds.includes(0))cost-=.55;
+    if(ds.some((d,i)=>i && Math.abs(d-ds[i-1])===1 &&
+       M.colorDegs.includes(d)))cost-=.54;
+    if(!high && ds.every(x=>x>=2))cost+=.93;
+    if(reference){
+      const first=reference.units[0];
+      if(ds[0]===first[0].deg && ds[1]===first[1]?.deg)cost+=.94;
+    }
+    let last=null,dir=0,turns=0;
+    for(const x of head){
+      const m=realizeDeg(x.deg,P.maq,0);
+      if(last!=null){
+        const delta=m-last;
+        if(dir*delta<0)turns++;
+        if(delta)dir=delta;
+        if(Math.abs(delta)>4)cost+=.68;
+      }
+      last=m;
+    }
+    cost+=Math.max(0,turns-head.length*.4)*.6;
+    candidate.push({idea,cost});
+  }
+  const theme=candidate.sort((a,b)=>a.cost-b.cost)[0].idea;
+  const U=theme.U;
+  const units=Array.from({length:8},(_,u)=>theme.notes.filter(x=>x.u===u).map(x=>({...x,s:x.s-u*U})));
+  // A real half-close can be low. Shape its approach, including a brief
+  // characteristic neighbour, instead of always hanging on the fifth.
+  const half=units[3];
+  // Listen for the same opening figure coming back three times in a row.
+  // Let the response change pace and head for the next strong note. Its
+  // pitch contour and time values come from another candidate in this seed.
+  const contour=g=>g.slice(0,3).map(x=>x.deg).join(',');
+  const similar=(g,h)=>contour(g)===contour(h) ||
+    g.length>=4 && h.length>=4 && g.slice(1,4).every((x,i)=>x.deg-g[0].deg===h[i+1].deg-h[0].deg);
+  const position=similar(units[0],units[1])?1:2;
+  const varied=candidate.slice(1).map(c=>c.idea.notes.filter(x=>x.u===0));
+  const lead=units[position-1].at(-1).deg, follow=units[position+1][0].deg;
+  function fit(g){
+    return Math.max(0,Math.abs(lead-g[0].deg)-1)+Math.abs(g.at(-1).deg-follow)*.67+
+      (similar(g,units[0])?2:0)+(g.length===units[0].length?.45:0);
+  }
+  const alternate=varied.sort((a,b)=>fit(a)-fit(b))[0];
+  if(units[position].length>=4 && (similar(units[0],units[position])||r.chance(.62))){
+    units[position]=alternate.map(x=>({...x,v:x.v*.96}));
+    const answer=units[position+4];
+    if(answer.length>4 && similar(units[0],answer)){
+      const range=alternate.slice(0,Math.ceil(alternate.length*.54));
+      const cut=range.at(-1).s+range.at(-1).d;
+      const end=answer.filter(x=>x.s>=cut-.001);
+      if(end.length && Math.abs(end[0].deg-range.at(-1).deg)<=3)
+        units[position+4]=[...range.map(x=>({...x})),...end];
+    }
+  }
+  // Release repeated two-note pendulums into a sustained bow or breath.
+  for(const g of units){
+    for(let i=3;i<g.length;i++){
+      const a=g[i-3],b=g[i-2],c=g[i-1],d=g[i];
+      if(c.deg!==a.deg||b.deg!==d.deg||d.karar||d.s+d.d-b.s>5.1)continue;
+      if(g[i+1] && Math.abs(g[i+1].deg-b.deg)>2)continue;
+      b.d=d.s+d.d-b.s;b.hold=true;g.splice(i-1,2);i--;
+    }
+  }
+  const home=high?r.pick([2,4,4,M.ghammaz]):r.pick([0,0,2,M.ghammaz]);
+  if(half.length>=3 && home<3){
+    half.at(-1).deg=home;
+    half.at(-2).deg=home+1;
+    half.at(-3).deg=home+2;
+  }
+  if(role==='D' && reference){
+    // Quote the opening question in the second half of a solo.
+    units[4]=reference.units[0].map(x=>({...x}));
+  }
+  colorStrain(P,role,units);
+  return {U,units,lyric:true};
+}
+
+function singHome(P,sec,theme,next,entry){
+  const U=theme.U, count=sec.bars/P.mb, line=[];
+  const r=new Rng(hashStr([P.seed,P.hookVar,sec.mat,sec.n,'arc'].join('|')));
+  const half=sec.extra==='reprise'||sec.extra==='link';
+  for(let u=0;u<count;u++){
+    const j=half && count===8?(u+4)%8:half?4+u:u;
+    const source=(u===count-1&&sec.type!=='intro'&&!sec.last)?7:
+      half && u===3?3:j;
+    for(const x of theme.units[source]){
+      const n={...x,s:u*U+x.s,u};
+      if(P.manele && !n.karar && n.d>2.8 && r.chance(.42)){
+        const len=.63, deg=n.deg+(n.deg>=4?-1:1);
+        line.push({...n,d:n.d-2*len},{...n,s:n.s+n.d-2*len,d:len,deg,v:n.v*.8},
+          {...n,s:n.s+n.d-len,d:len,v:n.v*.92});
+      }else line.push(n);
+    }
+  }
+  const local=P.style==='bandari'||P.sub==='armenian';
+  const notes=local?localPhrasing(P,sec,line,U,r):line;
+  if(sec.voice==='bows'){
+    for(let i=1;i<notes.length;i++){
+      const x=notes[i-1],y=notes[i];
+      if(y.deg===x.deg && x.u===y.u && y.s-x.s-x.d<.19 && !y.karar){
+        x.d=y.s+y.d-x.s; x.hold=true;notes.splice(i--,1);
+      }
+    }
+  }
+  for(let i=1;i<notes.length;i++)notes[i-1].d=Math.min(notes[i-1].d,notes[i].s-notes[i-1].s);
+  // Start close to the note handed over by the previous player, allowing
+  // the tune to rise again after a rest. Keep the start of a reprise clear.
+  if(!sec.last && !half && sec.n===1 && notes.length>2){
+    const first=notes[0], a=lineAnchor(P,sec);
+    const start=entry==null?0:Math.abs(entry-a-7)<Math.abs(entry-a)?4:0;
+    if(Math.abs(first.deg-start)<=2 && Math.abs(notes[1].deg-start)<=2){
+      first.deg=start;first.fixed=true;
+    }
+  }
+  if(!sec.last && !half && sec.n===1 && entry!=null && notes.length>2 && !notes[0].fixed){
+    const first=notes[0], a=lineAnchor(P,sec);
+    const distance=realizeDeg(first.deg,sec.maq,a)-entry;
+    if(Math.abs(distance)>5 && first.s<1){
+      first.deg+=distance>0?-1:1;
+      if(Math.abs(notes[1].deg-first.deg)>2)
+        notes[1].deg=first.deg+Math.sign(notes[1].deg-first.deg);
+    }
+  }
+  return performTheme(P,sec,{notes,U},next,entry);
+}
+
+
+function renderPhrase(P,sec,theme,next,entry){
+  if(theme?.lyric)return singHome(P,sec,theme,next,entry);
+  if(!theme || sec.mat==='C')return performTheme(P,sec,theme,next,entry);
+  const U=theme.U, count=sec.bars/P.mb, n=count*U-(sec.last?P.spb:0);
+  const r=new Rng(hashStr([P.seed,P.hookVar,sec.type,sec.n,'breath'].join('|')));
+  const line=[];
+  for(let u=0;u<count;u++){
+    const source=(u===count-1&&count===4 && sec.type!=='intro')?7:u;
+    let group=theme.units[source];
+    if((sec.n>1||sec.type==='finale') && u>0 && u<count-1 && r.chance(.67))
+      group=develop(r,group,P,sec.mat,u);
+    for(const x of group){
+      const s=x.s+u*U;
+      if(s<n)line.push({...x,s,u,d:Math.min(x.d,n-s),deg:Math.max(-2,Math.min(9,x.deg))});
+    }
+  }
+  if(!line.length)return null;
+  const phrased=localPhrasing(P,sec,line,U,r);
+  line.splice(0,line.length,...phrased);
+  for(let i=1;i<line.length;i++)line[i-1].d=Math.min(line[i-1].d,line[i].s-line[i-1].s);
+  // Phrase across bar lines. A held common tone can carry the bar line;
+  // a more distant answer is led into by a pickup taken from the last note.
+  for(let i=1;i<line.length;i++){
+    const a=line[i-1], x=line[i];
+    if(x.u===a.u)continue;
+    const diff=x.deg-a.deg, dist=Math.abs(diff), gap=x.s-a.s-a.d;
+    if(gap>=2.5 || a.u%4===3)continue;
+    if(!a.karar && dist>=3 && x.s-a.s>=2.2){
+      const k=dist>=5&&x.s-a.s>=3.3?2:1;
+      a.d=Math.min(a.d,x.s-a.s-k);
+      for(let j=1;j<=k;j++)line.splice(i++,0,{s:x.s-k+j-1,d:.96,v:.82,u:a.u,
+        deg:Math.round(a.deg+diff*j/(k+1))});
+    }else if(!a.karar && !dist && gap<1.1 && x.d<3 && a.d<=3 && r.chance(.52)){
+      a.d=x.s+x.d-a.s;
+      line.splice(i--,1);
+    }else if(dist===1 && a.d>=2 && gap<1.1 && x.u%2 && r.chance(.53)){
+      const pull=r.pick([.5,.75,1]);
+      x.s-=pull;x.d+=pull;a.d=Math.min(a.d,x.s-a.s);
+    }
+  }
+  pivot(P,sec,next,line);
+  if(P.manele && ['A','B','intro'].includes(sec.type)){
+    // Measured three-note turns, taken out of an existing long syllable.
+    for(let u=0;u<count-1;u++){
+      if(!r.chance(u%2?.28:.65))continue;
+      const i=line.findIndex((x,k)=>x.u===u && x.d>=2.7 && !x.karar &&
+        line[k+1]?.u===u && Math.abs(line[k+1].deg-x.deg)===1 &&
+        Math.abs(line[k+1].s-x.s-x.d)<.1);
+      if(i<0)continue;
+      const x=line[i], deg=x.deg-Math.sign(line[i+1].deg-x.deg);
+      if(Math.abs(realizeDeg(deg,sec.maq,0)-realizeDeg(x.deg,sec.maq,0))>2.1)continue;
+      x.d-=4/3;x.hold=false;
+      line.splice(i+1,0,{s:x.s+x.d,d:2/3,deg,u,v:x.v*.81,glimpse:true},
+        {s:x.s+x.d+2/3,d:2/3,deg:x.deg,u,v:x.v*.91,glimpse:true});
+    }
+  }
+  const notes=shapeLine(P,sec,line,entry,true);
+  return {notes,U,n};
+}
+
+
+function performTheme(P,sec,theme,next,entry) {
+  if(!theme)return null;
+  const r=new Rng(hashStr([P.style,P.seed,P.hookVar,sec.type,sec.n,'phrase'].join('|')));
+  const length=sec.bars*P.spb-(sec.last?P.spb:0);
+  const raw=theme.notes.filter(x=>x.s<length).map(x=>({...x,d:Math.min(x.d,length-x.s)}));
+  if(!raw.length)return null;
+  const repeat=sec.n>1||sec.type==='lazma'||sec.type==='finale';
+  // Decorate one inside note in selected answers. Keep the signature intact.
+  for(let u=0;u<8;u++){
+    const group=raw.filter(x=>x.u===u);
+    if(!group.length)continue;
+    const last=group.at(-1);
+    if(u%2 && u!==7 && last.d>1.6)last.d-=Math.min(.62,last.d*.21);
+    if(!repeat||![1,2,5,6].includes(u)||!r.chance(.77))continue;
+    const choices=group.slice(1,-1).filter(x=>x.d>=1.7);
+    if(!choices.length)continue;
+    const x=r.pick(choices), idx=raw.indexOf(x), dir=Math.sign(raw[idx+1].deg-x.deg)||r.pick([-1,1]);
+    const d=r.pick([.66,.85,1]);
+    x.d-=d;
+    raw.splice(idx+1,0,{s:x.s+x.d,d,deg:x.deg+dir,v:x.v*.81,u});
+  }
+  if(sec.type==='C'){
+    const first=raw[0], fifth=realizeDeg(4,sec.maq,lineAnchor(P,sec));
+    const near=entry!=null&&Math.abs(fifth-entry)<Math.abs(lineAnchor(P,sec)-entry);
+    first.deg=near?4:0;first.fixed=true;
+    for(let i=1;i<Math.min(4,raw.length);i++){
+      const before=raw[i-1].deg;
+      if(Math.abs(raw[i].deg-before)>1)raw[i].deg=before+Math.sign(raw[i].deg-before);
+      else break;
+    }
+  }
+  inflect(P,sec,raw,theme.U);
+  pivot(P,sec,next,raw);
+  // A small gap after a pair of statements makes the next attack read
+  // as a new pickup. Leave the downbeats of the dance intact.
+  for(let i=1;i<raw.length;i++){
+    const x=raw[i], a=raw[i-1];
+    if(a.u!==x.u && a.u%2 && x.s-a.s-a.d<.4 && a.d>=1.4)a.d-=.43;
+  }
+  const notes=shapeLine(P,sec,raw,entry,false,sec.mat!=='C');
+  // A major dominant in Nahawand is already voiced with its raised
+  // leading note. Match it on the climb to the tonic. Descents stay natural.
+  if(sec.mat!=='C' && sec.maq==='nahawand'){
+    for(let i=0;i<notes.length;i++){
+      const x=notes[i],c=P.gch[sec.start*P.spb+Math.floor(x.s)];
+      if((x.deg+7)%7===6 && c.q==='M' && mod12(c.pc-sec.tonic)===7 &&
+         notes[i+1]?.deg===x.deg+1)x.pitch+=1;
+    }
+  }
+  return {...theme,notes};
+}
+
+// Scoring decisions are separate from the plan RNG and from the drum RNG.
+function arrange(P,sec,L) {
+  const opening=sec.type==='intro', theme=sec.type==='A', first=theme&&sec.n===1;
+  if(sec.type==='taqsim'||sec.type==='drums')return L;
+  switch(P.style){
+    case 'takht':
+      L.comp=false;
+      L.pluck=opening||sec.type==='lazma'?'het':'reply';
+      if(opening){P.introKind='riff';L.lead='teaser';L.pluck='riff';L.strings=null;}
+      if(theme) L.strings=first?'fills':'unison';
+      if(sec.type==='B') L.strings='answer';
+      break;
+    case 'pontic':
+      L.comp=false;
+      L.pluck=opening?'riff':sec.type==='lazma'?'het':null;
+      if(sec.type!=='lazma') L.strings=P.sub==='armenian'&&sec.type==='B'?'answer':null;
+      if(opening){P.introKind='full';L.lead='A';L.pluck=null;}
+      break;
+    case 'anatolian':
+      if(opening){P.introKind='riff';L.lead=null;L.strings=null;}
+      L.pluck=opening?'riff':'het';
+      if(theme){L.strings=null;L.comp=!first;}
+      if(sec.type==='B')L.strings='answer';
+      break;
+    case 'bandari':
+      L.pluck=opening?'riff':theme?'reply':null;
+      if(opening){P.introKind='riff';L.strings=null;L.lead='teaser';}
+      if(theme)L.strings=first?null:'fills';
+      if(sec.type==='B')L.strings='answer';
+      break;
+    case 'shaabi':
+      if(opening && P.sub!=='cairo'){P.introKind='drums';L.lead='teaser';L.strings=null;}
+      if(sec.type!=='lazma'&&sec.type!=='finale')L.strings=sec.type==='B'&&P.sub==='cairo'?'answer':null;
+      L.pluck=opening&&P.introKind==='riff'?'riff':null;
+      break;
+    case 'balkan':
+      if(opening){P.introKind='full';L.lead='A';L.strings=null;}
+      L.pluck=theme&&!first?'het':null;
+      if(first)L.strings=null;
+      if(sec.type==='B')L.strings='fills';
+      break;
+    case 'bellydance':
+      if(opening && P.sub==='mejance'){P.introKind='fanfare';L.lead='fanfare';L.strings='fanfare';L.pluck=null;}
+      if(first){L.strings='fills';L.pluck=null;}
+      if(sec.type==='B')L.strings='answer';
+      if(P.sub==='sensual'&&theme)L.comp=false;
+      break;
+  }
+  return L;
+}
+function accompany(E,P,sec,b,g,gs,lim,bass,comp,gr) {
+  const I=g.I, bar=P.spb, leadIn=sec.type==='intro', peak=['B','C','finale'].includes(sec.type);
+  const c=P.gch[gs], root=bassOf(c.pc);
+  if(P.style==='takht'){
+    if(leadIn && b<2*P.mb)return;
+    if(bass && b%P.mb===0) E(gs,{tr:'bass',m:root,d:bar*P.mb*.86,v:.43});
+    // A low oud answers the treble line with an open fifth.
+    const strokes=sec.iqa==='malfuf'?[0,6,8,14]:sec.iqa==='baladi'?[0,2,8,12]:[0,6,8,11];
+    strokes.forEach((s,i)=>{
+      if(s>=lim || i===3&&b%2)return;
+      E(gs+s,{tr:'rhythm',m:root+12+(i%2?7:0),d:i%2?1.2:3,v:i%2?.54:.66});
+    });
+    return;
+  }
+  if(P.sub==='armenian' && sec.type!=='C'){
+    const quick=peak || sec.n>1, six=sec.iqa==='shalakho';
+    const bassPat=six?(b%2?'R--..OR--5..':'R--..5R--..O'):
+      quick?'R--O..5.R--O..5.':'R---..5.R---..O.';
+    const strum=six?'...x.x...x.x':quick?'..xx..x...xx..x.':'...x..x....x..x.';
+    if(bass)emitBass(E,gs,bassPat,c,c,sec,lim);
+    if(sec.voice!=='bows')emitComp(E,gs,strum,c,lim,quick?.87:.72);
+    return;
+  }
+  if(P.style==='pontic'){
+    let s=0;
+    for(const len of I.groups){
+      if(s<lim && bass)E(gs+s,{tr:'bass',m:root+(s===0?0:12),d:len*.76,v:s?.55:.78});
+      if(s<lim && (peak||P.sub==='armenian'||b%2))E(gs+s,{tr:'rhythm',ms:[root+12,root+19],d:Math.min(len-1,lim-s),v:peak?.58:.46});
+      s+=len;
+    }
+    return;
+  }
+  let pat=g.bass, stabs=g.comp;
+  if(threeBeats(sec,b)){
+    pat='R--.5--.O--.';stabs='..x...x...x.';
+  }else if(P.manele && sec.iqa==='tsifteteli' && sec.type!=='C'){
+    const bounce=(b+P.grooveVar)%2;
+    pat=bounce?'R-.5..O.R-.5..A.':'R--..OR.R--..O5.';
+    stabs=bounce?'..x..x.x..x..x..':'..x..o.x..x..o.x';
+  } else if(P.style==='shaabi' && P.sub==='dabke'){
+    pat=b%2?'R--O..5.R--O..A.':'R--R..O.R--R..O.';
+    stabs='...x..x....x..x.';
+  } else if(P.style==='anatolian' && P.sub==='clubSaz'){
+    pat=b%2?'..R...R...R..5O.':'..R...R...R...O.';
+    stabs='...x...x...x...x';
+  } else if(P.style==='bandari' && sec.iqa==='bandari'){
+    if(b%2)pat=peak?'R..5.OR..O.A':'R--..OR..5..';
+    if(b%2===0)stabs='...x.x..x.x.';
+  } else if(P.style==='balkan' && sec.iqa==='karsilama'){
+    pat=b%2?'R---5---R---O..5A.':'R---5---R---O---5.';
+    stabs='..x...x...x...x.x.';
+  } else if(P.style==='bellydance' && P.sub==='sensual'){
+    pat='R-----5.R---..A.';
+  }
+  // Split chords can change within a bar. Restart only the displaced bass attack.
+  for(let s=0;s<lim;){
+    const chord=P.gch[gs+s], end=Math.min(lim,s+chord.len);
+    let slice=pat.slice(s,end);
+    if(s)slice='R'+slice.slice(1);
+    if(bass)emitBass(E,gs+s,slice,chord,P.gch[gs+Math.min(s+chord.len,bar)],sec,end-s);
+    if(comp)emitComp(E,gs+s,stabs.slice(s,end),chord,end-s,peak?.92:.74);
+    s=end;
+  }
+}
 
 function makeHookRhythm(r, U, mode, isCall) {
   const out = [];
@@ -1015,10 +2410,10 @@ function scoreHook(notes, M, r) {
   for (let i = 1; i < ds.length; i++) if (Math.abs(ds[i] - ds[i - 1]) > 3) sc -= .7;
   return sc + r.f() * 1.1;
 }
-function pickBestHook(r, U, mode, maqId, role, isCall) {
+function pickBestHook(r, U, mode, maqId, role, isCall,P) {
   const M = MAQAMS[maqId]; let best = null, bestSc = -1e9;
   for (let k = 0; k < 18; k++) {
-    const cand = pitchHook(r, makeHookRhythm(r, U, mode, isCall), maqId, role);
+    const cand = idiomNotes(r,P,pitchHook(r,danceCell(r,P,isCall),maqId,role),role);
     const sc = scoreHook(cand, M, r);
     if (sc > bestSc) { bestSc = sc; best = cand; }
   }
@@ -1048,84 +2443,230 @@ const PHRASE_PLANS = {
   classic:   [['M', 'R', 'V', 'H', 'M', 'S-1', 'R', 'C'], ['M', 'V', 'R', 'H', 'M', 'S+1', 'V', 'C']]
 };
 
-function makeTheme(r, P, role, maqId) {
-  const M = MAQAMS[maqId], mode = P.S.phraseMode, U = P.mb * P.spb;
-  const Mnotes = pickBestHook(r, U, mode, maqId, role, true);
-  const half = Math.floor(U / 2);
-  const Vraw = pickBestHook(r, U, mode, maqId, role, false);
-  const Vnotes = Mnotes.filter(x => x.s < half).concat(Vraw.filter(x => x.s >= half));
-  if (Vnotes.length < 2) Vnotes.push(...Mnotes);
-
-  const plan = r.pick(PHRASE_PLANS[mode] || PHRASE_PLANS.party);
-  const notes = [];
-  plan.forEach((op, u) => {
-    let src = [];
-    if (op === 'M') src = Mnotes;
-    else if (op === 'V') src = Vnotes;
-    else if (op === 'R') { if (r.chance(.45)) src = [{ s: U - 2, d: 2, deg: M.ghammaz, v: .84 }]; }
-    else if (op[0] === 'S') { const k = +op.slice(1); src = Mnotes.map(x => ({ ...x, deg: x.deg + k })); }
-    else src = makeCadenceUnit(r, M, U, op, mode);
-    for (const x of src) notes.push({ ...x, s: x.s + u * U, u });
-  });
-  if (notes.length) {
-    const ds = notes.map(x => x.deg).sort((a, b) => a - b), med = ds[ds.length >> 1];
-    const target = role === 'B' ? 5 : 2, sh = Math.round((target - med) / 7) * 7;
-    if (sh) for (const x of notes) x.deg += sh;
+// Write one singable idea before developing it. The groove RNG never enters
+// this pass. Compare both the actual intervals and their rhythmic placement.
+function chooseIdea(r,P,role,maqId) {
+  const M=MAQAMS[maqId], section=P.sections.find(sec=>sec.type===role);
+  const iqa=section?.iqa||P.iqa, meter={...P,iqa,I:IQA[iqa]};
+  const high=role==='B', U=P.spb*P.mb, dance=P.style==='pontic'||P.style==='anatolian';
+  const pool=[];
+  for(let k=0;k<18;k++){
+    const cells=danceCell(r,meter,true).map(x=>({...x}));
+    // Keep space for the reply. In a long cell let one of the strong beats
+    // ring through its subdivision instead of re-attacking every step.
+    if(cells.length>6){
+      const merge=[];
+      for(let j=1;j<cells.length-1;j++){
+        const a=cells[j], b=cells[j+1];
+        if(a.acc>.88 && b.acc<.93 && b.s+b.d-a.s<=4 && b.s-a.s<=2)merge.push(j);
+      }
+      if(merge.length){
+        const j=r.pick(merge), a=cells[j], b=cells[j+1];
+        a.d=b.s+b.d-a.s; a.hold=true; cells.splice(j+1,1);
+      }
+    }
+    const notes=pitchHook(r,cells,maqId,role);
+    const hook=r.pick(M.hooks), head=r.pick(high?[3,4,4,5,7]:[0,0,2,2,M.ghammaz,4]);
+    const start=k%3===0?notes[0].deg:head;
+    const turn=r.chance(.38)?-1:1;
+    const limit=high?8:6;
+    let d=Math.min(limit,start);
+    for(let i=0;i<notes.length;i++) {
+      const x=notes[i];
+      if(i){
+        const step=i<hook.length ? hook[i]-hook[i-1] : 0;
+        if(i<hook.length && k%3!==0)d+=step*turn;
+        else if(i<hook.length)d=x.deg;
+        else {
+          // Continue the line towards one arrival, with a possible turn
+          // before the last note. Do not select a new target for every note.
+          const goal=high?4:start>3?2:0;
+          const sign=Math.sign(goal-d)||turn;
+          d+=i===hook.length && r.chance(.44)?-sign:sign;
+        }
+        if(d>limit)d=limit-(d-limit);
+        if(d<(high?1:-1))d=(high?1:-1)+1;
+      }
+      x.deg=d;
+    }
+    if(P.style==='shaabi')idiomNotes(r,P,notes,role);
+    if(P.sub==='arabesk'){
+      // Long lines over the backbeat. A pickup can delay a stressed note
+      // until after the bass, as a singer would.
+      for(let j=1;j<notes.length;j++){
+        const x=notes[j],prev=notes[j-1];
+        if(x.d>=2.6 && r.chance(.42)){
+          const dt=r.range(.27,.68);
+          prev.d+=dt;x.s+=dt;x.d-=dt;
+        }
+      }
+    }
+    if(P.style==='anatolian'&&notes.length>=5){
+      const pedal=notes[0].deg;
+      for(let i=2;i<notes.length-1;i+=3)if(Math.abs(notes[i-1].deg-pedal)<=2)notes[i].deg=pedal;
+    }
+    // A two-bar dance answers its opening figure with the same bowing.
+    if(P.mb===2&&r.chance(.72)){
+      const first=notes.filter(x=>x.s<P.spb), second=notes.filter(x=>x.s>=P.spb);
+      const offset=r.pick([-1,0,0,1]);
+      second.slice(0,Math.min(first.length,Math.max(1,second.length-1))).forEach((x,i)=>x.deg=first[i].deg+offset);
+    }
+    const pitch=x=>realizeDeg(x.deg,maqId,0);
+    let score=scoreHook(notes,M,r), reversals=0, previous=0;
+    for(let i=1;i<notes.length;i++){
+      const delta=pitch(notes[i])-pitch(notes[i-1]), size=Math.abs(delta);
+      if(previous*delta<0)reversals++;
+      if(size>4)score-=(size-4)*.99;
+      if(size>3&&Math.abs(previous)>3)score-=1.1;
+      if(size===0&&previous===0&&P.style!=='shaabi')score-=.9;
+      previous=delta;
+    }
+    const unique=new Set(notes.map(x=>x.deg)).size;
+    const density=notes.length/U;
+    score-=Math.max(0,reversals-notes.length*.52)*.85;
+    score-=Math.abs(density-(dance?.52:P.style==='takht'?.33:.40))*5;
+    score-=Math.max(0,Math.abs(pitch(notes[0])-pitch(notes.at(-1)))-4)*.62;
+    if(unique>=4)score+=.48;
+    if([0,2,4,7].includes(notes[0].deg))score+=.64;
+    if(high && notes.some(x=>x.deg>=6))score+=.65;
+    pool.push({notes,score});
   }
-  return { notes, U, n: plan.length * U };
+  pool.sort((a,b)=>b.score-a.score);
+  return r.pick(pool.filter(x=>x.score>=pool[0].score-.56)).notes;
+}
+
+// Keep the opening gesture. Derive a second ending by approaching the
+// arrival from the last shared note, sometimes turning around it first.
+function answerIdea(r,idea,goal,U,short) {
+  const cut=Math.max(1,Math.min(idea.length-1,Math.round(idea.length*r.range(.39,.64))));
+  const keep=idea.slice(0,cut).map(x=>({...x}));
+  const last=keep.at(-1), start=last.s+last.d;
+  const direction=Math.sign(goal-last.deg)||r.pick([-1,1]);
+  const out=short?[]:keep;
+  const available=U-start-1;
+  if(available<2)return idea.map(x=>({...x}));
+  const steps=Math.min(Math.floor(available-1),Math.max(1,Math.abs(goal-last.deg)+(r.chance(.48)?2:0)));
+  const hold=Math.min(available-steps,Math.max(1.5,available*.39));
+  const step=Math.max(1,Math.min(2,Math.floor((available-hold)/steps)));
+  let d=last.deg, s=start;
+  for(let k=0;k<steps;k++){
+    const remaining=steps-k;
+    if(remaining>Math.abs(goal-d))d+=d===goal?direction:-direction;
+    else d+=Math.sign(goal-d);
+    out.push({s,d:step,deg:d,v:.79+.08*k/steps});
+    s+=step;
+  }
+  if(out.length&&out.at(-1).deg===goal && out.at(-1).s>=start){
+    out.at(-1).d=U-1-out.at(-1).s;out.at(-1).hold=true;out.at(-1).v=.93;
+  } else out.push({s,d:U-1-s,deg:goal,v:.96,hold:true});
+  if(short && out.length<3)return keep.concat(out);
+  return out;
+}
+
+function makeTheme(r,P,role,maqId){
+  const M=MAQAMS[maqId], mode=P.S.phraseMode, U=P.mb*P.spb;
+  const head=chooseIdea(r,P,role,maqId), plan=r.pick(PHRASE_PLANS[mode]);
+  const goal=role==='B'?r.pick([4,4,7]):r.pick([0,2,4]);
+  const answer=answerIdea(r,head,goal,U,false);
+  const reply=answerIdea(r,head,goal===4?2:4,U,true);
+  const notes=[];
+  for(let u=0;u<8;u++){
+    const op=plan[u];
+    let src;
+    if(op==='M')src=head;
+    else if(op==='R')src=reply;
+    else if(op==='V')src=answer;
+    else if(op.startsWith('S'))src=head.map(x=>({...x,deg:x.deg+Number(op.slice(1))}));
+    else {
+      src=makeCadenceUnit(r,M,U,op,mode);
+      if(op==='H'){
+        const target=role==='B'?4: r.pick([2,4,M.ghammaz]);
+        src.at(-1).deg=target;
+      }
+      // A preparatory pickup bridges a distant cadence instead of dropping
+      // straight from the high register into a low closing formula.
+      const prev=notes.at(-1), first=src[0];
+      if(prev && first.s>=2 && Math.abs(prev.deg-first.deg)>2)
+        src.unshift({s:first.s-2,d:2,deg:Math.round((prev.deg+first.deg)/2),v:.77});
+    }
+    for(const x of src)notes.push({...x,u,s:x.s+u*U});
+  }
+  return {notes,U,n:8*U};
 }
 
 function makeRiff(r, P, maqId) {
   const U = P.mb * P.spb;
-  const notes = pickBestHook(r, U, 'party', maqId, 'A', false).map(x => ({ ...x, deg: Math.max(-2, Math.min(4, x.deg)) }));
+  const notes = pickBestHook(r, U, 'party', maqId, 'A', false,P).map(x => ({ ...x, deg: Math.max(-2, Math.min(4, x.deg)) }));
   return { notes, n: U };
 }
 
-function makeFanfare(r, P, maqId, n) {
+function makeFanfare(r, P, maqId, n,theme) {
   const M = MAQAMS[maqId], spb = P.spb, g = M.ghammaz, out = [];
   out.push({ s: 0, d: Math.floor(spb * .72), deg: g, v: 1.0, hold: true });
+  const hook=theme.notes.filter(x=>x.u===0);
   const runStart = spb, runLen = Math.min(8, spb - 2);
   for (let k = 0; k < runLen; k++) out.push({ s: runStart + k, d: 1, deg: (g + 3) - k, v: .84 + .16 * k / runLen });
   out.push({ s: runStart + runLen, d: Math.max(4, Math.min(spb, spb - runLen + 4)), deg: 0, v: 1.0, hold: true, karar: true });
   const lastBar = n - spb;
   if (lastBar > runStart + spb) {
+    for(const x of hook){
+      if(x.s>=spb-6)break;
+      out.push({...x,s:lastBar+x.s,d:Math.min(x.d,spb-6-x.s),v:x.v*.87});
+    }
     for (let k = 0; k < 6 && lastBar + spb - 6 + k < n; k++) out.push({ s: lastBar + spb - 6 + k, d: 1, deg: k - 1, v: .78 + .22 * k / 5 });
   }
   return out.filter(x => x.s < n);
 }
 
-/* Authentic organic Taqsim (exact proven phrasing + natural ending into the beat) */
-function makeTaqsim(r, n) {
-  const notes = [];
-  const paths = [
-    [0, 2, 3, 4, 3, 2, 4, 5, 4, 2, 0],
-    [0, -1, 0, 2, 4, 3, 4, 7, 5, 4, 2, 0],
-    [4, 3, 2, 0, 2, 3, 4, 6, 4, 3, 1, 0]
-  ];
-  const path = r.pick(paths);
-  let t = r.range(.2, .8), deg = path[0] - 1, k = 0;
-  const lim = n - 3.5; // leave clean breathing room for the pickup into bar 1
-  const per = lim / path.length;
-  for (const p of path) {
-    if (t > lim - 3.5) break;
-    k++;
-    const last = k === path.length;
-    const nApp = r.i(1, 4), from = p + (r.chance(.6) ? -nApp : nApp);
-    let d = deg; const seq = [];
-    if (Math.abs(from - deg) > 3) d = from;
-    while (d !== p && seq.length < 6) { d += Math.sign(p - d); if (d !== p) seq.push(d); }
-    if (r.chance(.35)) seq.push(p + 1);
-    for (const x of seq) {
-      const dur = r.pick([.5, .5, .75, 1, .66]);
-      notes.push({ s: t, d: dur, deg: x, v: .72 + r.f() * .15 });
-      t += dur;
+// Each line resolves before the next breath. The last line has reserved time
+// even in 5/8. Degrees are relative to the maqam, durations are elastic.
+const SAYR = {
+  hijaz:    [[0,1,2,3,2,1,0],[1,2,3,4,3],[4,5,4,3,2,3]],
+  hijazkar: [[7,6,7,5,4],[4,3,2,1,2,3],[4,5,6,7,6,7]],
+  bayati:   [[0,-1,0,1,2,1,0],[2,1,2,3,2,3],[3,4,5,4,3]],
+  rast:     [[0,1,2,3,2,1,0],[2,3,4,3,4],[4,5,6,7,6,5,4]],
+  saba:     [[2,3,2,1,0],[1,2,3,2,1,2],[2,3,4,5,4,3,2]],
+  nikriz:   [[0,1,2,3,4],[4,3,2,1,2],[2,3,4,5,6,5,4]],
+  kurd:     [[0,1,2,1,0],[2,3,4,3],[3,4,5,4,3,2,3]],
+  nahawand: [[0,2,1,0,-1,0],[2,3,4,5,4],[4,7,6,5,4]]
+};
+function makeTaqsim(r,n,P,theme) {
+  const M=MAQAMS[P.maq], [home,rest,high]=SAYR[P.maq], notes=[];
+  const path = r.chance(.5) ? home : home.slice(1);
+  const echo = theme.slice(0,4).map(x=>x.deg);
+  const turn = r.chance(.55) ? [M.ghammaz+1,M.ghammaz,M.ghammaz-1,M.ghammaz] : echo;
+  const lines=[path,rest,turn.concat(high),[...echo.slice(0,2),...r.pick(M.cad)]];
+  const weights=[.235,.208,.31,.247];
+  let start=.7;
+  lines.forEach((shape,j)=>{
+    const span=(n-1.6)*weights[j], end=start+span;
+    const degrees=shape.slice();
+    if (j<3 && r.chance(.66)) {
+      const k=r.i(1,degrees.length-2), d=degrees[k];
+      degrees.splice(k,0,d,d+r.pick([1,-1]));
     }
-    const hold = last ? Math.max(2, Math.min(6.5, lim - t)) : Math.max(1.5, Math.min(per * r.range(.55, .9), 7));
-    notes.push({ s: t, d: hold, deg: p, v: .9, hold: true });
-    t += hold + r.range(.25, 1.1);
-    deg = p;
-  }
-  return notes.filter(x => x.s < lim).map(x => ({ ...x, d: Math.min(x.d, lim - x.s) }));
+    if(j<3){
+      // Change the approach to a resting pitch on each performance.
+      const k=r.i(1,degrees.length-2), target=degrees[k];
+      const side=r.chance(.61)?1:-1;
+      const approach=r.pick([[side],[side,0,-side],[2*side,side],[-side,0,side,0],[]]);
+      degrees.splice(k,0,...approach.map(step=>target+step));
+    }
+    const last=degrees.length-1, peak=r.i(0,Math.max(0,last-2));
+    const lengths=degrees.map((d,k)=> k===last ? (j===3 ? 6.8 : 4.7) : k===peak ? 3.9 :
+      k===0 ? 2.2 : r.range(.47,1.42)*(k===last-1?1.38:1));
+    const scale=(span-(j===3 ? 1.2 : r.range(1.45,2.85)))/lengths.reduce((a,b)=>a+b);
+    let s=start;
+    degrees.forEach((deg,k)=>{
+      const d=lengths[k]*scale, hold=k===peak||k===last;
+      notes.push({s,d,deg,hold,karar:j===3&&k===last,bend:hold&&k!==last&&r.chance(.7),
+        trem:hold&&d>4.5&&(j===2||r.chance(.33)),
+        v:.66+.17*Math.sin(Math.PI*k/last)+.12*hold+.065*(j===2)+r.range(-.045,.045)});
+      s+=d;
+    });
+    start=end;
+  });
+  return notes;
 }
 
 function lazmaFills(r, notes, n, maqId) {
@@ -1135,12 +2676,12 @@ function lazmaFills(r, notes, n, maqId) {
     const gapStart = x.s + x.d, gapEnd = nx ? nx.s : n;
     let w0, w1;
     if (gapEnd - gapStart >= 3.5) { w0 = gapStart + .4; w1 = gapEnd; }
-    else if (x.d >= 4.5) { w0 = x.s + Math.floor(x.d * .42); w1 = x.s + x.d; }
+    else if (x.d >= 6.5) { w0 = x.s + Math.floor(x.d * .42); w1 = x.s + x.d; }
     else continue;
     if (w1 - w0 < 3 || w0 - lastEnd < 5.5 || !r.chance(.88)) continue;
     lastEnd = w1;
     const rate = w1 - w0 >= 10 && r.chance(.4) ? 2 : 1;
-    const L = Math.min(8, Math.floor((w1 - w0) / rate));
+    const L = Math.min(5, Math.floor((w1 - w0) / rate));
     if (L < 3) { lastEnd = -99; continue; }
     const target = nx ? nx.deg : 0, kind = r.w({ cascade: 4, hook: 2.5, echo: 2, turn: 1.5 }), seq = [];
     if (kind === 'cascade') { const dir = r.chance(.68) ? -1 : 1; for (let k = 0; k < L; k++) seq.push(target - dir * (L - k)); }
@@ -1154,7 +2695,7 @@ function lazmaFills(r, notes, n, maqId) {
 }
 
 function emitKanunSweep(E, P, sec, gsEnd, ascending = true) {
-  const anchor = anchorOf(sec.tonic), steps = 6;
+  const anchor = lineAnchor(P,sec), steps = 6;
   for (let k = 0; k < steps; k++) {
     const deg = ascending ? k - 1 : (steps - 1 - k);
     const sPos = gsEnd - steps * .5 + k * .5, si = Math.floor(sPos), fo = sPos - si;
@@ -1165,22 +2706,22 @@ function emitKanunSweep(E, P, sec, gsEnd, ascending = true) {
 /* =====================================================================
    COMPOSE: plan -> per-step events (with live iqa' shifts & orch hits!)
    ===================================================================== */
-const OCT = { pluck: { kanun: 0, oud: -12, saz: 0 }, strings: { egypt: 0, synth: 0 }, rhythm: { oud: -12, org: 0, brass: 0, accordion: 0, synth: 0 } };
+const OCT = { pluck: { kanun: 0, oud: -12, saz: 0 }, strings: { egypt: 0, synth: 0, silver: 0, violin: 0 }, rhythm: { oud: -12, org: 0, brass: 0, accordion: 0, synth: 0 } };
 const TREM = { kanun: .5, oud: .5, saz: .5 };
 function pickOrn(r, o) { for (const k in o) if (r.chance(o[k])) return k; return null; }
 
 function emitLine(E, P, sec, notes, o) {
-  const anchor = anchorOf(sec.tonic) + (o.oct || 0), base = sec.start * P.spb, tr = o.tr;
+  const anchor = lineAnchor(P,sec) + (o.oct || 0), base = sec.start * P.spb, tr = o.tr;
   const at = (s, ev) => { const si = Math.floor(s + 1e-6), fo = s - si; if (fo > 1e-6) ev.o = fo; E(base + si, ev); };
-  let prevM = null, prevEnd = -9, prevDeg = null;
+  let prevM = null, prevEnd = -9, prevDeg = null, lastShake = -99;
   const difonia = tr === 'lead' && P.patches.lead === 'kemenche';
 
   notes.forEach((x, i) => {
     if (x.s < (o.from || 0) || (o.to != null && x.s >= o.to)) return;
     if (o.skip && o.skip(x)) return;
     const desc = prevDeg != null && x.deg < prevDeg;
-    const rawM = realizeDeg(x.deg, sec.maq, anchor, desc);
-    const fo = rawM > 92 ? -12 : rawM < 50 ? 12 : 0;
+    const rawM = x.pitch==null?realizeDeg(x.deg,sec.maq,anchor,desc):anchor+x.pitch;
+    const fo = rawM > 89 ? -12 : rawM < 38 ? 12 : 0;
     const m = rawM + fo, v = x.v * (o.vel || 1);
     let d = x.d; if (o.to != null) d = Math.min(d, o.to - x.s);
     if (d <= 0) return;
@@ -1188,20 +2729,34 @@ function emitLine(E, P, sec, notes, o) {
     const up = realizeDeg(x.deg + 1, sec.maq, anchor, false) + fo;
     const dn = realizeDeg(x.deg - 1, sec.maq, anchor, true) + fo;
     const emitNote = (s, noteM, dur, vel, extra = {}) => {
-      at(s, { tr, m: noteM, d: dur, v: vel, ...extra });
-      if (difonia) at(s, { tr, m: realizeDeg(x.deg - 3, sec.maq, anchor, desc) + fo, d: dur, v: vel * .72, ...extra });
+      const note={tr,m:noteM,d:dur,v:vel,solo:!!o.free,linked:s-prevEnd<.11,...extra};
+      if(tr==='strings' && dur>=2.4 && s+dur>=x.s+d-.12*d){
+        const nextOnset=Math.min(notes[i+1]?.s??Infinity,sec.bars*P.spb);
+        const gap=nextOnset-(s+dur);
+        if(gap>=1.15)note.tailSteps=gap;
+      }
+      at(s,note);
+      if(difonia){
+        at(s,{tr,m:noteM-5,d:dur,v:vel*.54,harmony:true,...extra,gl:extra.gl==null?null:extra.gl-5});
+      }
     };
 
-    if (o.trem && d >= 2.5) {
-      for (let t = 0; t < d - .05; t += o.trem) at(x.s + t, { tr, m, d: o.trem * .95, v: v * (t ? .74 + .12 * Math.sin(t * 3.5) : 1) });
-      prevM = m; prevEnd = x.s + x.d; prevDeg = x.deg; return;
+    if (o.trem && d >= 3.4 && (o.free ? x.trem : P.patches.pluck === 'saz' || x.hold && d >= 5)) {
+      // Paired strokes, with a ringing last stroke. Speed is bounded at fast tempi.
+      const count = Math.min(12, Math.max(2, Math.round((d-.7)/Math.max(o.trem, .083/baseSd(P)))));
+      const dt = (d-.65)/count;
+      for (let k=0;k<count;k++) {
+        const pos = k * dt + (k%2 ? .05 : 0);
+        emitNote(x.s+pos,m,k===count-1 ? d-pos : dt, v*(k ? k%2 ? .55 : .74 : 1));
+      }
+      prevM=m; prevEnd=x.s+d; prevDeg=x.deg; return;
     }
+    const orn = o.free ? (x.bend && tr !== 'pluck' ? 'scoop' : null)
+      : o.orn && o.rng && !x.karar && d >= 2 && o.rng.chance(d>=3 ? .56 : .22) ? pickOrn(o.rng,o.orn) : null;
 
-    const orn = (o.orn && o.rng && d >= 2.2) ? pickOrn(o.rng, o.orn)
-      : (o.orn && o.rng && d >= 1.6 && (prevEnd < x.s || Math.abs((prevM ?? m) - m) > 3) && o.rng.chance((o.orn.flick || 0) * .68) ? 'flick' : null);
-
-    if (orn === 'trill' && d >= 2.2) {
-      const k = Math.min(d - .75, 2.2);
+    if (orn === 'trill' && d >= 2.2 && (!difonia || x.s-lastShake>=P.spb*.56)) {
+      lastShake=x.s;
+      const k = d >= 3 ? 1.6 : .8;
       for (let t = 0; t < k; t += .4) emitNote(x.s + t, Math.round(t / .4) % 2 ? up : m, .38, v * (t ? .82 : 1));
       emitNote(x.s + k, m, Math.max(.4, d - k), v * .94);
     } else if (orn === 'turn' && d >= 2) {
@@ -1210,18 +2765,18 @@ function emitLine(E, P, sec, notes, o) {
     } else if (orn === 'mord' && d >= 1.4) {
       emitNote(x.s, m, .21, v); emitNote(x.s + .21, up, .21, v * .84); emitNote(x.s + .42, m, d - .42, v);
     } else if (orn === 'encl' && d >= 1.5) {
-      if (x.s >= .38) { emitNote(x.s - .36, up, .17, v * .74); emitNote(x.s - .18, m - 1, .17, v * .78); emitNote(x.s, m, d * .95, v); }
-      else { emitNote(x.s, up, .17, v * .74); emitNote(x.s + .18, m - 1, .17, v * .78); emitNote(x.s + .36, m, Math.max(.4, d - .36), v); }
+      if (x.s - prevEnd >= .38 && x.s >= .38) { emitNote(x.s - .36, up, .17, v * .74); emitNote(x.s - .18, dn, .17, v * .78); emitNote(x.s, m, d * .95, v); }
+      else { emitNote(x.s, up, .17, v * .74); emitNote(x.s + .18, dn, .17, v * .78); emitNote(x.s + .36, m, Math.max(.4, d - .36), v); }
     } else if (orn === 'flick') {
-      const grM = o.rng.chance(.65) ? up : dn;
-      if (x.s >= .22) { emitNote(x.s - .2, grM, .18, v * .76); emitNote(x.s, m, d * .95, v); }
+      const grM = prevM!=null && prevM!==m ? (prevM>m?up:dn) : (o.rng.chance(.65)?up:dn);
+      if (x.s - prevEnd >= .22 && x.s >= .22) { emitNote(x.s - .2, grM, .18, v * .76); emitNote(x.s, m, d * .95, v); }
       else { emitNote(x.s, grM, .18, v * .76); emitNote(x.s + .2, m, Math.max(.35, d - .2), v); }
     } else {
       const leg = notes[i + 1] && Math.abs(notes[i + 1].s - (x.s + x.d)) < .06;
       const extra = {};
-      if (orn === 'scoop') { extra.gl = o.rng.chance(.62) ? dn : m - 1; extra.glT = o.rng.range(.055, .115); }
-      else if (o.glide && prevM != null && Math.abs(prevEnd - x.s) < .06 && Math.abs(prevM - m) <= 4 && prevM !== m) { extra.gl = prevM; extra.glT = .065; }
-      emitNote(x.s, m, d * (o.legato && leg ? 1.03 : .92), v, extra);
+      if (orn === 'scoop') { extra.gl = Math.max(dn,m-o.rng.range(.52,1.52)); extra.glT = o.rng.range(.058,.118); }
+      else if (o.glide && !x.fixed && d>=1.25 && prevM != null && Math.abs(prevEnd - x.s) < .06 && Math.abs(prevM - m) <= 4 && prevM !== m) { extra.gl = m + (prevM-m)*(d>2 ? .86 : .43); extra.glT = Math.min(.067, d*baseSd(P)*.34); }
+      emitNote(x.s, m, d * (o.legato && leg ? (prevM===m?.92:1.02) : .92), v, extra);
     }
     prevM = m; prevEnd = x.s + x.d; prevDeg = x.deg;
   });
@@ -1289,8 +2844,9 @@ function emitFill(E, I, gs0, kind, big, gr) {
   for (let k = 0; k < n; k++) {
     const s = from + k, cr = .54 + .46 * k / n;
     if (kind === 'roll') {
-      if (k === n - 1) E(gs0 + s, { tr: 'drums', i: 'tek', v: 1 });
-      else [0, .5].forEach(o => E(gs0 + s, { tr: 'drums', i: 'ka', v: cr * .84, o }));
+      if(k===n-1)E(gs0+s,{tr:'drums',i:'slap',v:1});
+      else if(k===0 && big)E(gs0+s,{tr:'drums',i:'doum',v:.84});
+      else if(!big || k>1) [0,.5].forEach(o=>E(gs0+s,{tr:'drums',i:o?'ka':'tek',v:cr*(o?.64:.84),o}));
     } else if (kind === 'tekrun') E(gs0 + s, { tr: 'drums', i: k % 2 ? 'ka' : 'tek', v: cr });
     else if (kind === 'doum') E(gs0 + s, { tr: 'drums', i: k % 3 === 2 ? 'slap' : 'doum', v: cr });
     else if (kind === 'stop' && k === n - 1) { E(gs0 + s, { tr: 'drums', i: 'doum', v: 1 }); E(gs0 + s, { tr: 'perc', i: 'clap', v: 1 }); }
@@ -1298,21 +2854,65 @@ function emitFill(E, I, gs0, kind, big, gr) {
   return from;
 }
 
-function soloPattern(gr, base, intensity) {
-  const a = base.split('');
-  for (let s = 0; s < a.length; s++) {
-    if (a[s] === '.' && gr.chance(.28 + .32 * intensity)) a[s] = gr.chance(.75) ? 'k' : 'T';
-    if (a[s] === 'T' && gr.chance(.18 + .22 * intensity)) a[s] = 'r';
-    if (a[s] === 'D' && s > 0 && gr.chance(.22)) a[s] = 's';
+// The first two bars establish the question and its reply. The second
+// four exchange the roles of the low and high hand over a new pulse.
+function drumBreak(E,P,sec,b,g,gs,gr,grooveFor) {
+  const N=P.spb, part=b%4, late=b>=sec.bars/2, last=b===sec.bars-1;
+  const dance=['bellydance','shaabi'].includes(P.style);
+  const sparse=P.style==='takht', heavy=P.patches.kit==='davul';
+  const swap=dance?(sec.iqa==='saidi'?'malfuf':'saidi'):P.style==='bandari'?'reng':sec.iqa;
+  const groove=late?grooveFor(swap):g, I=groove.I;
+  const hit=(s,i,v,o=0)=>E(gs+s,{tr:'drums',i,v,o});
+  const hand=(s,cell,v)=>{
+    const seq={r:['tek','ka','ka'],p:['tek','ka'],g:['ka','slap']}[cell];
+    if(seq)seq.forEach((i,j)=>hit(s,i,v*(j?.71:.93),j/seq.length));
+    else if(DAR_EV[cell])hit(s,DAR_EV[cell][0],v*DAR_EV[cell][1]);
+  };
+  const accent=()=>{
+    hit(0,'doum',1);
+    if(dance||P.style==='anatolian')hit(0,'kick',.84);
+    if(!sparse)E(gs,{tr:'perc',i:'clap',v:.96});
+    E(gs,{tr:'bass',m:bassOf(sec.tonic),d:1.55,v:.88});
+    const c=P.gch[gs];
+    E(gs,{tr:'rhythm',orch:P.orchHitsOn,ms:P.orchHitsOn?hitVoicing(c):voicing(c,55),d:1.4,v:.85,stab:true});
+  };
+  const cut=N-I.groups.at(-1), turn=N-(I.groups.length>2?I.groups.at(-2)+I.groups.at(-1):I.groups.at(-1));
+  if(part===3&&!last){
+    accent();
+    // Silence, then two versions of the same short figure.
+    const start=I.groups[0], count=N-start, call=heavy?'T.kD':'Tkp.s.kT';
+    for(let k=0;k<count;k++)hand(start+k,k===count-1?'s':call[k%call.length],.81+.24*k/count);
+    return;
   }
-  return a.join('');
+  const base=part===2?groove.dar2:groove.dar;
+  const limit=last||part===1?turn:cut;
+  for(let s=0;s<limit;s++){
+    const c=base[s];
+    hand(s,c,.94+gr.range(-.05,.08));
+    if(c==='.'&&late&&s%4===3&&gr.chance(.62))hand(s,'k',.75);
+    if(dance&&late&&s%4===0)E(gs+s,{tr:'perc',i:'clap',v:s?.74:.93});
+    else if(!sparse&&groove.riq[s]==='J')E(gs+s,{tr:'perc',i:'jing',v:.57});
+  }
+  const calls=heavy?['D.Tk','T.kTD.Tk','DkTk','D.TkTksT']:
+    sparse?['T..k','T.kT..ks','Tk.k','Tkp.Tk.s']:
+    late?['s.kr','DkprT.ks','Tpgs','DkTprpps']:['T.kT','D.TkT.ps','T.kp','T.kDpkps'];
+  const line=calls[last?3:part];
+  for(let s=limit;s<N;s++){
+    const pos=s-limit, cell=line[pos%line.length];
+    hand(s,last&&s===N-1?'s':cell,.8+.32*(pos+1)/(N-limit));
+  }
 }
 
 function emitEnding(E, P, sec, gs0, c) {
   const spb = P.spb, anchor = anchorOf(sec.tonic);
   const runN = Math.min(8, spb - 4), startS = Math.max(0, spb - 4 - runN);
-  for (let k = 0; k < runN; k++) {
-    const m = realizeDeg(runN - k, sec.maq, anchor, true);
+  const closing = P.style==='pontic'?[4,3,4,3,2,1,2,1]:P.style==='bandari'?[4,5,4,2,3,2,1,2]
+      :P.style==='shaabi'?[4,4,3,4,3,2,1,1]:P.style==='takht'?[3,4,3,2,1,2,1,-1]:[7,6,5,4,3,2,1,-1];
+  const cadence=MAQAMS[sec.maq].cad[hashStr(P.seed+'|'+P.hookVar+'|end')%MAQAMS[sec.maq].cad.length];
+  const tail=cadence.slice(0,-1).slice(-Math.min(runN,5));
+  closing.splice(8-tail.length,tail.length,...tail);
+  for(let k=0;k<runN;k++){
+    const m=realizeDeg(closing[8-runN+k],sec.maq,anchor,true);
     E(gs0 + startS + k, { tr: 'lead', m, d: 1, v: .86 + .14 * k / runN });
     E(gs0 + startS + k, { tr: 'strings', m, d: 1, v: .9 });
     E(gs0 + startS + k, { tr: 'pluck', m: m + (P.patches.pluck === 'oud' ? -12 : 0), d: 1, v: .86 });
@@ -1320,13 +2920,13 @@ function emitEnding(E, P, sec, gs0, c) {
   }
   const hitS = spb - 4, m0 = realizeDeg(0, sec.maq, anchor, true);
   E(gs0 + hitS, { tr: 'drums', i: 'doum', v: 1 });
-  E(gs0 + hitS, { tr: 'drums', i: 'kick', v: 1 });
-  E(gs0 + hitS, { tr: 'perc', i: 'clap', v: 1 });
-  E(gs0 + hitS, { tr: 'perc', i: 'zill', v: .92 });
+  if(!['takht','pontic'].includes(P.style)) E(gs0 + hitS, { tr: 'drums', i: 'kick', v: 1 });
+  if(P.style!=='takht') E(gs0 + hitS, { tr: 'perc', i: 'clap', v: 1 });
+  if(P.style==='bellydance') E(gs0 + hitS, { tr: 'perc', i: 'zill', v: .92 });
   E(gs0 + hitS, { tr: 'bass', m: bassOf(sec.tonic), d: 5, v: 1 });
   if (P.orchHitsOn) E(gs0 + hitS, { tr: 'rhythm', orch: true, ms: hitVoicing(c), v: 1.0 });
   else E(gs0 + hitS, { tr: 'rhythm', ms: voicing(c, 55), d: 4.5, v: 1, stab: true });
-  E(gs0 + hitS, { tr: 'strings', ms: [m0, m0 + 12], d: 5.5, v: .88 });
+  E(gs0 + hitS, { tr: 'strings', ms: [m0, m0 + 12], d: 5.5, v: .88, tailSteps: 3 });
   E(gs0 + hitS, { tr: 'lead', m: m0, d: 5, v: 1 });
   E(gs0 + hitS, { tr: 'pluck', m: m0, d: 4, v: .95 });
 }
@@ -1342,30 +2942,132 @@ function makeGrooveFor(gr, iqaId) {
   };
 }
 
+// A single arranged tutti before a change of theme. Keep the dance meter
+// underneath the cross-accents. The pure Pontic branch never enters here.
+function bandCut(P,events){
+  const armenian=P.style==='pontic' && P.sub==='armenian';
+  const panigiri=P.style==='balkan' && P.sub==='panigiri' && P.spb===16;
+  if((!armenian && !panigiri) || P.patches.lead==='kemenche')return;
+  const r=new Rng(hashStr(P.style+'|'+P.seed+'|tutti'));
+  if(!r.chance(armenian?(P.patches.lead==='duduk'?.2:.48):.12))return;
+  const spots=P.sections.filter((sec,i)=>sec.type==='A' &&
+    ['B','finale'].includes(P.sections[i+1]?.type));
+  if(!spots.length)return;
+  const sec=r.pick(spots), n=P.spb, end=(sec.start+sec.bars)*n, start=end-n;
+  // Cut sounding notes at the bar line, including long drones and
+  // anticipations. Use the same event list for playback and both exports.
+  for(let i=sec.start*n;i<start;i++)for(const e of events[i]){
+    if(e.tr==='fx'||!e.d)continue;
+    const left=start-i-(e.o||0);
+    if(e.d+(e.tailSteps||0)>=left){
+      e.d=Math.min(e.d,Math.max(.05,left-.12));
+      delete e.tailSteps;
+    }
+  }
+  for(let i=start;i<end;i++)events[i]=events[i].filter(e=>e.tr==='fx');
+  const put=(s,e)=>events[start+s].push(e);
+  const six=n===12, a=lineAnchor(P,sec), lo=bassOf(sec.tonic);
+  const grid=r.pick(six?[[0,2,4,5,6,7,9],[0,3,4,5,7,9],[0,2,3,4,6,8]] :
+    [[0,3,6,7,8,9,11],[0,2,3,5,6,7,9,12],[0,3,4,5,7,10,12]]);
+  const high=r.chance(.5)?4:3;
+  const turn=r.pick([[high,high-1,high,3,2,1],[2,3,4,3,2,1],[4,2,3,4,2,1]]);
+  const run=turn.slice(0,grid.length-2);
+  if(run.at(-1)>2)run[run.length-1]=run.at(-2)===2?1:2;
+  if(run.length>1 && run.at(-1)===run.at(-2))run[run.length-2]=3;
+  const line=[0,...run,0];
+  grid.forEach((s,j)=>{
+    const hit=j===0||j===grid.length-1;
+    const punch=hit||grid[j+1]-s>1;
+    const m=realizeDeg(line[j],sec.maq,a,line[j]<line[j-1]), d=hit?1.12:punch?.97:.76;
+    put(s,{tr:'bass',m:lo+m-a,d,v:hit?1:punch?.9:.73});
+    put(s,{tr:'pluck',m:m+OCT.pluck[P.patches.pluck],d,v:punch?1.08:.87});
+    put(s,{tr:'strings',m:m+12,d,v:punch?.92:.73});
+    if(hit){
+      put(s,{tr:'rhythm',orch:true,ms:hitVoicing(P.gch[start+s]),d,v:j?1:.91});
+      put(s,{tr:'drums',i:'doum',v:1.04});
+      put(s,{tr:'drums',i:'kick',v:.76});
+    }else{
+      put(s,{tr:'drums',i:punch?'slap':j%2?'ka':'tek',v:punch?.91:.58});
+      if(punch)put(s,{tr:'drums',i:'snare',v:.75});
+    }
+  });
+  // Leave a hole for the return. Occasionally give the drummer a pickup.
+  if(r.chance(.57)){
+    put(n-1,{tr:'drums',i:'ka',v:.61});
+    put(n-1,{tr:'drums',i:'tek',v:.78,o:.5});
+  }
+}
+
+// The strings own the phrase. At selected breaths give its last few
+// notes to the plucked instrument, then lead into the next string entry.
+function stringsAndPick(E,P,sec,theme,r,orn){
+  const strings=[], picks=[], U=theme.U, count=sec.bars/P.mb;
+  for(let u=0;u<count;u++){
+    const g=theme.notes.filter(x=>x.u===u);
+    if(!g.length)continue;
+    const end=(u+1)*U, last=g.at(-1), next=theme.notes.find(x=>x.u>u);
+    if(u===0||u%2===0&&r.chance(.69)||u===count-1&&last.fixed){
+      strings.push(...g);continue;
+    }
+    const cut=u===count-1?end-4:end-r.pick([5,6,7]);
+    const melody=g.filter(x=>x.s<cut).map(x=>({...x,d:Math.min(x.d,cut-x.s)}));
+    strings.push(...melody);
+    const top=melody.at(-1)?.deg??last.deg;
+    const tail=g.filter(x=>x.s>=cut);
+    const goal=next?.deg??last.deg;
+    const direction=goal>top?-1:1;
+    const notes=r.pick([[top,top+1,top,top-1],[top+1,top,top+1,top],[top,top-1,top,top+1]]);
+    const m=Math.min(7,Math.max(4,Math.round((end-cut)/.88)));
+    for(let i=0;i<m;i++){
+      const delta=m-i-1;
+      const deg=delta<2?(delta===1?last.deg:Math.abs(last.deg-goal)>2?goal+direction:last.deg):
+        i===0&&tail.length?tail[0].deg:notes[i%4];
+      picks.push({s:cut+i*(end-cut)/m,d:(end-cut)/m*.91,deg,v:i===0?.97:i%2?.82:.91,u});
+    }
+  }
+  emitLine(E,P,sec,strings,{tr:'strings',vel:1.04,legato:true,glide:true,rng:orn,orn:{scoop:.33,flick:.17}});
+  emitLine(E,P,sec,shapeLine(P,sec,picks),{tr:'pluck',oct:OCT.pluck[P.patches.pluck],vel:1.07});
+}
+
+
 function compose(P) {
   const S = P.S, spb = P.spb;
   const hr = new Rng(hashStr(`${P.style}|${P.seed}|hook|${P.hookVar}`));
   const gr = new Rng(hashStr(`${P.style}|${P.seed}|groove|${P.grooveVar}`));
   const or = new Rng(hashStr(`${P.style}|${P.seed}|orn|${P.hookVar}|${P.patches.lead}`));
   const by = Array.from({ length: P.totalSteps }, () => []);
-  const E = (gs, e) => { if (gs >= 0 && gs < P.totalSteps) by[gs].push(e); };
+  const E = (gs, e) => { if (gs<0||gs>=P.totalSteps)return;
+    const row=by[gs];
+    if(e.i){
+      const same=row.find(x=>x.i===e.i && (x.o||0)===(e.o||0));
+      if(same){same.v=Math.max(same.v,e.v);return;}
+    }
+    row.push(e); };
 
-  const mel = {
-    A: makeTheme(hr, P, 'A', P.maq),
-    B: makeTheme(hr, P, 'B', P.maq),
-    C: makeTheme(hr, P, 'C', P.mmaq)
-  };
+  // Preserve the original draws for V2's modulation theme and free solo.
+  // The new paired phrases use independent generators, so neither the
+  // number of notes nor the order of statements can consume that stream.
+  makeTheme(hr,P,'A',P.maq);
+  makeTheme(hr,P,'B',P.maq);
+  const calls=P.sub==='cairo';
+  const A=calls?songTheme(P,'A'):homeTheme(P,'A');
+  const B=calls?songTheme(P,'B',A):homeTheme(P,'B',A);
+  const D=P.sections.some(s=>s.mat==='D')?homeTheme(P,'D',A):null;
+  const mel={A,B,C:makeTheme(hr,P,'C',P.mmaq),D};
+  const fr = new Rng(hashStr(P.seed+'|answers|'+P.hookVar));
   const riff = makeRiff(gr, P, P.maq);
 
   // Build groove kit per iqa' used in this piece (enables live rhythm switches!)
   const grooveCache = {};
   const grooveFor = iqaId => grooveCache[iqaId] || (grooveCache[iqaId] = makeGrooveFor(gr, iqaId));
 
-  const extraKick = P.patches.kit === 'electroDarbuka' || gr.chance(S.electroLayer * .55);
+  const extraKick = gr.chance(S.electroLayer * .6) || P.patches.kit==='electroDarbuka' || P.sub==='cairo';
   const lead = P.patches.lead, pk = P.patches.pluck;
   let clapsOn = gr.chance(S.perc.claps), riqOn = gr.chance(S.perc.riq), zillsOn = gr.chance(S.perc.zills);
-  if (!clapsOn && !riqOn && !zillsOn) clapsOn = true;
+  if (['bellydance','shaabi','bandari'].includes(P.style)) clapsOn=true;
+  if(P.style==='takht'){riqOn=true;clapsOn=zillsOn=false;}
 
+  let lastPitch=null;
   P.sections.forEach((sec, si) => {
     const Lr = sec.layers, base = sec.start * spb, n = sec.bars * spb, next = P.sections[si + 1];
     const g = grooveFor(sec.iqa), I = g.I;
@@ -1373,59 +3075,82 @@ function compose(P) {
     const final = Lr.final && sec.last, endFrom = final ? n - spb : n;
     E(base, { tr: 'fx', k: 'reset', en: sec.en, en1: sec.en1, d: n, gs: base });
 
-    const theme = sec.mat ? mel[sec.mat] : null;
+    const theme=renderPhrase(P,sec,sec.mat?mel[sec.mat]:null,next,lastPitch);
+    lastPitch=theme?lineAnchor(P,sec)+theme.notes.at(-1).pitch:null;
     let leadNotes = null;
 
-    if (Lr.lead === 'taqsim' || Lr.strings === 'taqsim' || Lr.pluck === 'taqsim') {
-      const tq = makeTaqsim(hr, n);
+    if(P.style==='takht' && theme){
+      playRecital(E,P,sec,theme,or);
+    }else if(Lr.strings==='theme' && Lr.pluck==='inlay' && theme){
+      stringsAndPick(E,P,sec,theme,fr,or);
+    }else if(Lr.pluck==='theme' && theme){
+      emitLine(E,P,sec,theme.notes,{tr:'pluck',oct:OCT.pluck[pk],vel:1.08,trem:TREM[pk]});
+    }else if (Lr.lead === 'taqsim' || Lr.strings === 'taqsim' || Lr.pluck === 'taqsim') {
+      const tq = makeTaqsim(hr, n, P, mel.A.units[0]);
       const tr = Lr.lead ? 'lead' : Lr.strings === 'taqsim' ? 'strings' : 'pluck';
       emitLine(E, P, sec, tq, {
         tr, oct: tr === 'pluck' ? OCT.pluck[pk] : 0,
         orn: tr === 'lead' ? ORN[lead] : tr === 'strings' ? { scoop: .4, flick: .18 } : null,
-        rng: or, trem: tr === 'pluck' ? TREM[pk] * .55 : 0, glide: true, legato: true, vel: 1.0
+        rng: or, free: true, trem: tr === 'pluck' ? TREM[pk] : 0, glide: true, legato: true, vel: tr === 'strings' ? 1.42 : 1.08
       });
-      // Crisp 3-step darbuka pickup right before beat 1 of next section
-      const rollFrom = base + n - 3;
-      for (let k = 0; k < 3; k++) {
-        const cr = .58 + .42 * k / 2;
-        if (k === 2) E(rollFrom + k, { tr: 'drums', i: 'tek', v: .96 });
-        else [0, .5].forEach(o => E(rollFrom + k, { tr: 'drums', i: 'ka', v: cr * .78, o }));
+      if (P.style !== 'takht' && gr.chance(.62)) {
+        E(base+n-2, { tr:'drums', i:'ka', v:.46, o:.5 });
+        E(base+n-1, { tr:'drums', i:'tek', v:.72 });
       }
-      if (gr.chance(S.kanunSweep * .7)) emitKanunSweep(E, P, sec, base + n, true);
     } else if (Lr.lead === 'fanfare') {
-      const fan = makeFanfare(hr, P, sec.maq, n);
+      const fan = shapeLine(P,sec,makeFanfare(hr,P,sec.maq,n,theme));
       emitLine(E, P, sec, fan, { tr: 'lead', orn: ORN[lead], rng: or, glide: true, legato: true, vel: 1.0 });
       emitLine(E, P, sec, fan, { tr: 'strings', oct: OCT.strings[P.patches.strings], vel: .85, glide: true, legato: true });
       leadNotes = fan;
     } else if (Lr.lead && theme) {
-      const answer = Lr.strings === 'answer';
+      const answer = Lr.strings === 'answer'||Lr.pluck==='answer';
       const half = Math.floor(n / 2), from = Lr.lead === 'teaser' ? half : 0;
       leadNotes = theme.notes.filter(x => x.s >= from && x.s < endFrom && !(answer && x.u % 2 === 1));
+      const sazFront = P.style==='anatolian' && sec.type==='A' && !sec.voice;
+      if(sazFront) {
+        emitLine(E,P,sec,leadNotes,{tr:'pluck',oct:OCT.pluck[pk],vel:1.04,trem:.68});
+        leadNotes=leadNotes.filter(x=>x.u%2===1 || sec.n>1 && x.hold);
+      }
       emitLine(E, P, sec, leadNotes, { tr: 'lead', orn: ORN[lead], rng: or, glide: true, legato: true, vel: sec.type === 'intro' ? .92 : 1 });
-      if (answer) {
+      if(answer && Lr.pluck==='answer'){
+        emitLine(E,P,sec,theme.notes.filter(x=>x.u%2 && x.s<endFrom),
+          {tr:'pluck',oct:OCT.pluck[pk],vel:1.11,trem:TREM[pk]});
+      }else if (answer) {
         emitLine(E, P, sec, theme.notes.filter(x => x.u % 2 === 1 && x.s < endFrom), {
           tr: 'strings', oct: OCT.strings[P.patches.strings], vel: .92, glide: true, legato: true, orn: { scoop: .3, flick: .15 }, rng: or
         });
       }
     }
 
+    // Answer the embellished lead on offbeats with a short, clean keyboard
+    // echo. Borrow the actual line so the response follows New Melody.
+    if(P.manele && leadNotes && !Lr.strings && (sec.type==='A' && sec.n===1 || sec.type==='intro')){
+      const echoes=leadNotes.filter(x=>x.u%2 && x.s%spb>=8 && x.d>=.9);
+      emitLine(E,P,sec,echoes.map(x=>({...x,d:Math.min(x.d,2.4)})),
+        {tr:'strings',oct:0,vel:.86,legato:true});
+    }
     // Silky Strings: intentional, non-cluttered roles (NEVER stacking pads on top of fills!)
+    if(P.style==='shaabi' && P.sub==='cairo' && leadNotes && Lr.strings===null && Lr.pluck!=='answer'){
+      const replies=leadNotes.filter(x=>x.u%2===1 && x.s%theme.U>=theme.U*.38);
+      emitLine(E,P,sec,replies,{tr:'strings',vel:.97,legato:true,glide:true});
+    }
     if (Lr.strings === 'unison' && leadNotes) {
       emitLine(E, P, sec, leadNotes, { tr: 'strings', oct: OCT.strings[P.patches.strings], vel: .76, glide: true, legato: true });
     }
-    if (Lr.strings === 'theme' && theme) {
+    if (Lr.strings === 'theme' && theme && Lr.pluck!=='inlay') {
       emitLine(E, P, sec, theme.notes.filter(x => x.s < endFrom), {
         tr: 'strings', oct: OCT.strings[P.patches.strings], vel: .95, glide: true, legato: true, orn: { scoop: .35, flick: .18 }, rng: or
       });
     }
-    const fills = leadNotes && (Lr.strings === 'fills' || (Lr.strings === 'unison' && Lr.pluck)) ? lazmaFills(gr, leadNotes, endFrom, sec.maq) : null;
+    const fills=leadNotes && (Lr.strings==='fills'||Lr.pluck==='reply')
+      ? shapeLine(P,sec,lazmaFills(fr,leadNotes,endFrom,sec.maq)) : null;
     if (fills && Lr.strings === 'fills') {
       emitLine(E, P, sec, fills, { tr: 'strings', oct: OCT.strings[P.patches.strings], vel: .88, glide: true, legato: true });
     }
     if (Lr.strings === 'drone' || Lr.strings === 'pad' || (Lr.strings === 'fills' && (!fills || fills.length < 3))) {
       if (Lr.strings === 'drone') {
         const t = sec.tonic, lo = 50 + mod12(t - 50);
-        E(base, { tr: 'strings', ms: [lo, lo + 7, lo + 12], d: n - 3, v: .55, swell: true });
+        E(base, { tr: 'strings', ms: [lo, lo + 7], d: n - 3, v: .32, swell: true });
       } else {
         for (const c of sec.chords) {
           if (c.s < endFrom) E(base + c.s, { tr: 'strings', ms: voicing(c, 55), d: c.len, v: .52, swell: true });
@@ -1434,39 +3159,58 @@ function compose(P) {
     }
 
     // Plucks (Kanun / Electro-Saz / Oud) + sparkling section-entry Kanun sweeps
-    if (Lr.pluck === 'het' && (leadNotes || (Lr.strings === 'theme' && theme))) {
+    if (Lr.pluck === 'het' && !(P.style==='anatolian' && sec.type==='A') && (leadNotes || (Lr.strings === 'theme' && theme))) {
       const src = leadNotes || theme.notes.filter(x => x.s < endFrom);
       emitLine(E, P, sec, src, {
         tr: 'pluck', oct: OCT.pluck[pk] + (pk === 'kanun' && gr.chance(.4) ? 12 : 0),
-        vel: .78, trem: TREM[pk], skip: x => gr.chance(.16) && x.d < 2
+        vel: P.style==='anatolian'?.88:.67, trem: TREM[pk], skip: x => P.style!=='anatolian' && x.d<2 && fr.chance(.46)
       });
     }
-    if (fills && Lr.strings !== 'fills' && Lr.pluck) emitLine(E, P, sec, fills, { tr: 'pluck', oct: OCT.pluck[pk], vel: .88 });
-    if (next && ['B', 'C', 'finale'].includes(next.type) && sec.type !== 'taqsim' && gr.chance(S.kanunSweep)) {
+    if (fills && Lr.strings !== 'fills' && Lr.pluck==='reply') emitLine(E, P, sec, fills, { tr: 'pluck', oct: OCT.pluck[pk], vel: .88 });
+    if (Lr.pluck!=='inlay' && next && ['B', 'C', 'finale'].includes(next.type) && sec.type !== 'taqsim' && gr.chance(S.kanunSweep) && next.type!=='C' && sec.type!=='C') {
       emitKanunSweep(E, P, next, base + n, true);
     }
 
-    const riffOn = (Lr.pluck === 'riff' || Lr.comp === 'riff') && riff;
+    const riffOn = Lr.pluck === 'riff' && (sec.type==='intro'||P.style==='anatolian');
 
     for (let b = 0; b < sec.bars; b++) {
       const gs0 = base + b * spb, ls = b * spb, last = b === sec.bars - 1;
       const c = chAt(ls), nxt = P.gch[Math.min(gs0 + spb, P.totalSteps - 1)];
+      if(P.style==='takht' && sec.type!=='taqsim'){
+        if(final && last)recitalClose(E,P,sec,gs0);
+        else recitalBar(E,P,sec,b,gs0,g,gr);
+        continue;
+      }
       if (final && last) { emitEnding(E, P, sec, gs0, c); continue; }
 
       if (sec.type === 'taqsim') {
-        E(gs0, { tr: 'bass', m: bassOf(sec.tonic), d: last ? Math.max(4, spb - 3) : spb * .96, v: b === 0 ? .76 : .44, drone: true });
+        if (!b) E(base, { tr:'bass', m:bassOf(sec.tonic), d:n-3, v:Lr.strings === 'taqsim' ? .34 : .22, drone:true });
         continue;
       }
 
       let dl = Lr.drums, bassOn = !!Lr.bass, compOn = !!Lr.comp, percOn = Lr.perc, riffNow = riffOn;
+      if(P.style==='takht') {dl=1;percOn=true;}
+      // Leave space for the crowd response and push back into the chorus.
+      const wedding=P.style==='shaabi'||P.style==='bellydance';
+      const stopBar=wedding && (sec.type==='B'||sec.type==='A'&&P.sub==='cairo') && b===3;
+      if(stopBar){
+        E(gs0,{tr:'rhythm',orch:P.orchHitsOn,ms:hitVoicing(c),v:.77,d:1.2,stab:true});
+        E(gs0,{tr:'drums',i:'doum',v:.95});
+        E(gs0,{tr:'bass',m:bassOf(c.pc),d:1.6,v:.9});
+        for(const x of [4,6,12])E(gs0+x,{tr:'perc',i:'clap',v:x===6?.69:1.06});
+        emitFill(E,I,gs0,'tekrun',false,gr);
+        continue;
+      }
+      if(wedding && sec.type==='A') percOn=true;
       if (sec.type === 'intro') {
+        if((sec.voice==='bows'||sec.voice==='soloist')&&b<sec.bars/2){dl=0;bassOn=false;}
         const q = b / sec.bars;
         if (P.introKind === 'drums' && q < .5) { bassOn = q >= .25; compOn = false; riffNow = false; }
         if (P.introKind === 'riff' && q < .5) { dl = q >= .25 ? 1 : 0; bassOn = false; compOn = false; percOn = false; riffNow = true; }
       }
 
       // Dramatic Korg Oriental Orchestra Hit OR Brass Stab on key arrivals & syncopated breaks!
-      if (b === 0 && ['intro', 'A', 'B', 'C', 'finale'].includes(sec.type)) {
+      if (b === 0 && !(sec.type==='intro' && ['riff','bows','soloist'].includes(sec.voice)) && ['intro', 'A', 'B', 'C', 'finale'].includes(sec.type)) {
         if (P.orchHitsOn && (sec.type === 'intro' || sec.type === 'B' || sec.type === 'C' || sec.type === 'finale' || gr.chance(.5))) {
           E(gs0, { tr: 'rhythm', orch: true, ms: hitVoicing(c), v: .96 });
           if (spb === 16 && sec.type === 'finale' && gr.chance(.55)) E(gs0 + 3, { tr: 'rhythm', orch: true, ms: hitVoicing(c), v: .82 });
@@ -1483,52 +3227,34 @@ function compose(P) {
 
       // Drum Solo: rotates rhythms & hits dramatic Orchestra-Hit stop breaks!
       if (dl === 'solo') {
-        const breakBar = b % 4 === 3 && !last, intensity = b / sec.bars;
-        if (breakBar) {
-          E(gs0, { tr: 'drums', i: 'doum', v: 1 }); E(gs0, { tr: 'drums', i: 'kick', v: 1 });
-          E(gs0, { tr: 'perc', i: 'clap', v: 1 }); E(gs0, { tr: 'perc', i: 'zill', v: .92 });
-          E(gs0, { tr: 'bass', m: bassOf(c.pc), d: 1.5, v: 1 });
-          if (P.orchHitsOn) E(gs0, { tr: 'rhythm', orch: true, ms: hitVoicing(c), v: .98 });
-          else E(gs0, { tr: 'rhythm', ms: voicing(c, 55), d: 1.3, v: .95, stab: true });
-          const from = I.groups[0];
-          for (let s = from; s < spb; s++) {
-            const k = s - from;
-            if (gr.chance(.78)) E(gs0 + s, { tr: 'drums', i: gr.pick(['tek', 'ka', 'ka', 'tek', 'slap', 'doum']), v: .56 + .44 * k / (spb - from) });
-            if (gr.chance(.34)) E(gs0 + s, { tr: 'drums', i: 'ka', v: .44, o: .5 });
-          }
-        } else if (last) {
-          for (let s = 0; s < spb; s++) {
-            if (s < spb / 2) { const ch = g.dar[s]; if (DAR_EV[ch]) E(gs0 + s, { tr: 'drums', i: DAR_EV[ch][0], v: DAR_EV[ch][1] }); }
-            else [0, .5].forEach(o => E(gs0 + s, { tr: 'drums', i: 'ka', v: .48 + .52 * (s - spb / 2) / (spb / 2), o }));
-          }
-          E(gs0 + spb - 1, { tr: 'drums', i: 'tek', v: 1 });
-        } else {
-          // Shift rhythm in the 2nd half of the drum solo if 16-step meter!
-          const soloIqa = (b >= sec.bars / 2 && spb === 16) ? grooveFor(gr.pick(['saidi', 'malfuf', 'fallahi', 'baladi'])) : g;
-          emitDar(E, soloIqa.I, gs0, soloPattern(gr, b % 2 ? soloIqa.dar2 : soloIqa.dar, intensity), 3, gr, spb, false, null, null, null);
-        }
-        if (percOn && !breakBar) {
-          if (zillsOn) for (let s = 0; s < spb; s += 4) E(gs0 + s, { tr: 'perc', i: 'zill', v: .72 });
-          if (b >= sec.bars / 2 && clapsOn) for (let s = 0; s < spb; s++) if (g.clap[s] === 'C') E(gs0 + s, { tr: 'perc', i: 'clap', v: .94 });
-        }
+        drumBreak(E,P,sec,b,g,gs0,gr,grooveFor);
         continue;
       }
 
       let fillFrom = spb, fill = null;
       if (dl) {
-        if (last && next) fill = { kind: g.fill, big: true };
+        if (last && next) fill = { kind: gr.pick([g.fill,'tekrun','roll','stop']), big: wedding || P.style==='bandari' };
         else if (b % 4 === 3 && gr.chance(.68)) fill = { kind: g.fill, big: false };
       }
       if (fill) fillFrom = emitFill(E, I, gs0, fill.kind, fill.big, gr);
 
-      const dpat = b % 4 === 2 ? g.dar2 : g.dar;
-      if (dl) emitDar(E, I, gs0, dpat, dl, gr, fillFrom, extraKick && dl >= 2, g.kick, g.snare, g.hat);
-      if (bassOn) emitBass(E, gs0, g.bass, c, nxt, sec, fillFrom);
-      if (compOn && Lr.comp !== 'riff') emitComp(E, gs0, g.comp, c, fillFrom, sec.type === 'B' || sec.type === 'finale' ? 1 : .86);
+      const cross=threeBeats(sec,b);
+      const handCall=sec.iqa==='bandari' && sec.type==='A' && b%8===5;
+      const dpat=cross?'D..kT..kD.T.':handCall?'D.......T...':b%4===2?g.dar2:g.dar;
+      if(P.manele && sec.iqa==='tsifteteli' && sec.type!=='C' && dl && sec.voice!=='bows'){
+        const beat=(s,i,v)=>{if(s<fillFrom)E(gs0+s,{tr:'drums',i,v});};
+        for(const s of b%2?[0,6,8,11]:[0,6,8])beat(s,'kick',s%8?.79:.96);
+        for(const s of [4,12])beat(s,'snare',.7);
+        for(const s of [2,6,10,14])beat(s,'hat',s===6?.47:.63);
+        compOn=true;
+      }
+      if(dl)emitDar(E,I,gs0,dpat,dl,gr,fillFrom,extraKick && dl>=2 && !handCall,
+        cross?'x.......x...':g.kick,cross?'....x.......':g.snare,cross?'..x...x...x.':g.hat);
+      accompany(E,P,sec,b,g,gs0,fillFrom,bassOn&&!handCall,compOn&&!handCall,gr);
       if (riffNow && b % P.mb === 0) {
         const targetTr = Lr.comp === 'riff' ? 'rhythm' : 'pluck';
         const oct = targetTr === 'pluck' ? OCT.pluck[pk] : OCT.rhythm[P.patches.rhythm];
-        const lim = Math.min(riff.n, (sec.bars - b) * spb);
+        const lim = Math.min(riff.n, endFrom-ls);
         riff.notes.forEach(rn => {
           if (rn.s < lim) E(gs0 + rn.s, { tr: targetTr, m: realizeDeg(rn.deg, sec.maq, anchorOf(sec.tonic) + oct), d: rn.d * .9, v: rn.v * .8 });
         });
@@ -1537,13 +3263,18 @@ function compose(P) {
         // Bold crowd handclaps (louder on B, C & Finale!)
         const clapBoost = ['B', 'C', 'finale'].includes(sec.type) ? 1.0 : .86;
         for (let s = 0; s < fillFrom; s++) {
-          if (clapsOn && (g.clap[s] === 'C' || g.clap[s] === 'c')) E(gs0 + s, { tr: 'perc', i: 'clap', v: (g.clap[s] === 'C' ? .96 : .6) * clapBoost });
+          if(cross||handCall){
+            if(clapsOn && (cross?[4,8]:[2,4,8,10]).includes(s))E(gs0+s,{tr:'perc',i:'clap',v:handCall?1.06:.86});
+            continue;
+          }
+          if (clapsOn && (P.sub!=='sensual'||b%2||sec.type==='B') && (g.clap[s] === 'C' || g.clap[s] === 'c')) E(gs0 + s, { tr: 'perc', i: 'clap', v: (g.clap[s] === 'C' ? .96 : .6) * clapBoost });
           if (riqOn && (g.riq[s] === 'J' || g.riq[s] === 'j')) E(gs0 + s, { tr: 'perc', i: 'jing', v: g.riq[s] === 'J' ? .76 : .42 });
-          if (zillsOn && s % 4 === 0) E(gs0 + s, { tr: 'perc', i: 'zill', v: s === 0 ? .68 : .5 });
+          if (zillsOn && s % 4 === 0 && (b%2 || sec.type==='finale')) E(gs0 + s, { tr: 'perc', i: 'zill', v: s === 0 ? .68 : .5 });
         }
       }
     }
   });
+  bandCut(P,by);
   return by;
 }
 
@@ -1558,14 +3289,17 @@ function curve(k) {
   for (let i = 0; i < n; i++) { const x = (i / (n - 1)) * 2 - 1; c[i] = Math.tanh(k * x) / norm; }
   return CURVES[k] = c;
 }
-function makeIR(ctx, secs = 2.2) {
+function makeIR(ctx, rnd, secs = 2.2) {
   const sr = ctx.sampleRate, len = Math.floor(sr * secs), b = ctx.createBuffer(2, len, sr);
   for (let ch = 0; ch < 2; ch++) {
     const d = b.getChannelData(ch); let lp = 0;
     for (let i = 0; i < len; i++) {
       const t = i / sr, a = .11 + .74 * Math.exp(-t * 2.8);
-      lp += a * ((Math.random() * 2 - 1) - lp);
-      d[i] = lp * Math.exp(-t * 6.4 / secs) * (t < .014 ? t / .014 : 1);
+      lp += a * ((rnd() * 2 - 1) - lp);
+      d[i] = lp * Math.exp(-t * 6.4 / secs) * Math.max(0,Math.min(1,(t-.021)/.041));
+    }
+    for(const [k,ms] of [15,23,37,48,69].entries()){
+      d[Math.round((ms+ch*(k%2?4:-2))*sr/1000)]=(k%2?-1:1)*9/(1+k*.34);
     }
   }
   return b;
@@ -1578,33 +3312,49 @@ function makeWaves(ctx) {
   }
   return { pulse: ctx.createPeriodicWave(pR, pI), narrow: ctx.createPeriodicWave(nR, nI) };
 }
-function makeNoiseBuf(ctx) {
+function makeNoiseBuf(ctx, rnd) {
   const len = ctx.sampleRate * 2, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  for (let i = 0; i < len; i++) d[i] = rnd() * 2 - 1;
   return b;
 }
-function makeMetalBuf(ctx) {
+function makeMetalBuf(ctx, rnd) {
   const sr = ctx.sampleRate, len = Math.floor(sr * 1.2), b = ctx.createBuffer(1, len, sr), d = b.getChannelData(0);
   const freqs = [205.3, 304.4, 369.6, 522.7, 540, 800, 1140];
   for (let i = 0; i < len; i++) {
     const t = i / sr; let s = 0;
     for (const f of freqs) s += Math.sin(2 * Math.PI * f * 5.2 * t) > 0 ? 1 : -1;
-    d[i] = (s / freqs.length) * .6 + (Math.random() * 2 - 1) * .4;
+    d[i] = (s / freqs.length) * .6 + (rnd() * 2 - 1) * .4;
   }
   return b;
 }
 
 const TRIM = {
   drums:   { electroDarbuka: .94, darbuka: 1.0, tabla: 1.0, davul: 1.0 },
-  bass:    { korgBass: .92, sub: .94, fretless: 1.0 },
+  bass:    { korgBass: .87, sub: .74, fretless: .91 },
   rhythm:  { brass: 1.02, org: .9, accordion: .92, synth: .9, oud: .95 },
-  strings: { egypt: 1.0, synth: 1.02 },
-  pluck:   { kanun: .96, saz: .94, oud: 1.0 },
+  strings: { egypt: 1.0, synth: 1.02, silver: 1.0, violin: .85 },
+  pluck:   { kanun: .96, saz: .81, oud: 1.0 },
   lead:    { korgLead: .92, mijwiz: .86, clarinet: .96, accordion: .9, zurna: .84, violin: .96, kemenche: .86, ney: 1.08, duduk: 1.05 }
 };
 const trimOf = (tr, patches) => (TRIM[tr] && TRIM[tr][patches[PATCH_KEY[tr]]]) || 1;
 
-const VOL = { drums: .9, perc: .88, bass: .86, rhythm: .82, strings: .78, pluck: .8, lead: .92 };
+const NOMINAL = { drums: .9, perc: .88, bass: .86, rhythm: .82, strings: .78, pluck: .8, lead: .92 };
+const VOL = { ...NOMINAL };
+// The original slider positions are mix references. Half the nominal
+// travel is -15 dB. The top part of each fader provides 9 dB of boost.
+// A single post-insert fader feeds both the dry signal and its FX sends.
+function faderGain(tr) {
+  const x = VOL[tr], ref = NOMINAL[tr];
+  if (MUTE[tr] || x <= 0) return 0;
+  if (x <= ref) return ref * Math.pow(x / ref, 2.5);
+  return ref * Math.pow(10, .45 * (x - ref) / (1.2 - ref));
+}
+function moveFader(tr) {
+  if (!LIVE) return;
+  const gain = LIVE.ch[tr].vol.gain, t = ACTX.currentTime;
+  gain.cancelScheduledValues(t);
+  gain.setTargetAtTime(faderGain(tr), t, .012);
+}
 const MUTE = { drums: false, perc: false, bass: false, rhythm: false, strings: false, pluck: false, lead: false };
 const FX = { rev: .42, dly: .34 };
 
@@ -1622,53 +3372,82 @@ function makeStereoChorus(ctx, inp, outNode, depth = .0034, rate = .65) {
   inp.connect(dlL); dlL.connect(pL); pL.connect(wet);
   inp.connect(dlR); dlR.connect(pR); pR.connect(wet);
   lfo1.start(0); lfo2.start(0);
+  return [lfo1, lfo2];
 }
 
 function buildGraph(ctx, song) {
-  const G = { ctx, sr: ctx.sampleRate, nyq: ctx.sampleRate * .46, song, ch: {} };
+  const G = { ctx, sr: ctx.sampleRate, nyq: ctx.sampleRate * .46, song, ch: {}, waves:new Map(), strings:new Map(), skins:new Map(), stroke:0, rnd:mulberry32(hashStr(song.seed+"|room")) };
   const waves = makeWaves(ctx); G.pulse = waves.pulse; G.narrow = waves.narrow;
-  G.noise = makeNoiseBuf(ctx); G.metal = makeMetalBuf(ctx);
+  G.noise = makeNoiseBuf(ctx,G.rnd); G.metal = makeMetalBuf(ctx,G.rnd);
 
-  const mixBus = ctx.createGain(); mixBus.gain.value = .88;
+  const mixBus = ctx.createGain(); mixBus.gain.value = 1.06;
   G.fxFilter = flt(G, 'lowpass', G.nyq, .6);
   G.fxGain = gn(G, 1); G.dyn = gn(G, 1); G.tone = flt(G, 'highshelf', 2800, .7, 0);
   const comp = ctx.createDynamicsCompressor();
-  comp.threshold.value = -13; comp.knee.value = 10; comp.ratio.value = 3.0; comp.attack.value = .012; comp.release.value = .18;
+  comp.threshold.value = -13; comp.knee.value = 8; comp.ratio.value = 1.68; comp.attack.value = .021; comp.release.value = .125;
   const lim = ctx.createDynamicsCompressor();
-  lim.threshold.value = -1.6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .07;
-  chain(mixBus, G.fxFilter, G.fxGain, G.dyn, G.tone, comp, lim, ctx.destination);
-  G.master = lim;
+  lim.threshold.value = -2.6; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .07;
+  const ceiling=ctx.createWaveShaper(), table=new Float32Array(4097);
+  for(let i=0;i<table.length;i++){
+    const x=i/2048-1, a=Math.abs(x);
+    table[i]=a<.74?x:Math.sign(x)*(.74+.21*Math.tanh((a-.74)/.21));
+  }
+  ceiling.curve=table;
+  chain(mixBus,flt(G,'highpass',30,-2),G.fxFilter,G.fxGain,G.dyn,G.tone,comp,lim,ceiling,ctx.destination);
+  G.master=ceiling;
+  G.dispose=()=>{
+    G.master.disconnect();
+    for(const lfo of G.modulators)lfo.stop();
+    G.dlyL.disconnect(); G.dlyR.disconnect();
+    G.waves.clear(); G.strings.clear(); G.skins.clear();
+  };
 
-  G.rev = ctx.createConvolver(); G.rev.buffer = makeIR(ctx, 2.2);
+  G.rev = ctx.createConvolver(); G.rev.buffer = makeIR(ctx, G.rnd, song.style==="takht"?2.05:song.style==="shaabi"?1.17:1.55);
   G.revWet = gn(G, FX.rev * (song.S.mix.rev || 1) * .68);
-  chain(G.rev, flt(G, 'highpass', 210, .7), G.revWet, mixBus);
+  chain(G.rev, flt(G,'highpass',240,-1),flt(G,'lowpass',6600,-2),gn(G,2.52),G.revWet,mixBus);
 
   const dTime = Math.min(.75, (60 / song.bpm) * .75);
   G.dlyL = ctx.createDelay(1.2); G.dlyR = ctx.createDelay(1.2);
   G.dlyL.delayTime.value = dTime; G.dlyR.delayTime.value = dTime * .667;
-  const fbL = gn(G, .34), fbR = gn(G, .34), dFilt = flt(G, 'lowpass', 3100, .7);
+  const fbL = gn(G, .52), fbR = gn(G, .29), dFilt = flt(G, 'lowpass', 3100, .7);
   const dPanL = ctx.createStereoPanner(); dPanL.pan.value = -.58;
   const dPanR = ctx.createStereoPanner(); dPanR.pan.value = .58;
   G.dly = ctx.createGain(); G.dlyWet = gn(G, FX.dly * (song.S.mix.dly || 1) * .5);
   G.dly.connect(G.dlyL);
-  chain(G.dlyL, dFilt, dPanL, G.dlyWet, mixBus);
+  chain(G.dlyL, dFilt, dPanL, G.dlyWet, gn(G,1.35),mixBus);
   chain(G.dlyL, fbL, G.dlyR); chain(G.dlyR, dPanR, G.dlyWet); chain(G.dlyR, fbR, G.dlyL);
 
   const PAN = { drums: 0, perc: .12, bass: 0, rhythm: -.24, strings: .16, pluck: -.3, lead: .03 };
-  const RSEND = { drums: .22, perc: .44, bass: .05, rhythm: .38, strings: .82, pluck: .48, lead: .55 };
+  const RSEND = { drums: .31, perc: .48, bass: .025, rhythm: .41, strings: .88, pluck: .57, lead: .74 };
   const DSEND = { drums: .04, perc: .1, bass: 0, rhythm: .2, strings: .26, pluck: .4, lead: .54 };
 
+  const balances={
+    bellydance:[.8,.72,.72,.84,1.42,.84,1.05],shaabi:[.81,.94,.75,.91,1.24,.78,1.07],
+    takht:[.63,.65,.56,.67,1.3,.97,1.03],balkan:[.77,.82,.67,.91,1.06,.7,1.12],
+    anatolian:[.77,.7,.76,.76,.97,1.1,.94],pontic:[.88,.59,.56,.72,.95,.77,1.06],
+    bandari:[.72,.92,.72,.99,1.18,.74,1.04]
+  }[song.style];
   for (const tr of TRACKS) {
     const inp = gn(G, trimOf(tr, song.patches));
-    const vol = gn(G, MUTE[tr] ? 0 : VOL[tr]);
+    const vol = gn(G, faderGain(tr));
     const pan = ctx.createStereoPanner(); pan.pan.value = PAN[tr];
     const ana = ctx.createAnalyser(); ana.fftSize = 256;
-    if (tr === 'strings') {
+    const scale={drums:.86,perc:1.55,bass:.93,rhythm:1.24,strings:1,pluck:.93,lead:.95};
+    const bus=gn(G,balances[TRACKS.indexOf(tr)]*scale[tr]);
+    const cut={drums:34,perc:350,bass:28,rhythm:117,strings:142,pluck:94,lead:109};
+    chain(inp,flt(G,'highpass',cut[tr],-2),bus);
+    if (tr === 'lead' && ['shaabi','bellydance','bandari'].includes(song.style)) {
+      const spread=gn(G,.29), d=ctx.createDelay(.04), side=ctx.createStereoPanner();
+      d.delayTime.value=.015; side.pan.value=-.73;
+      chain(bus,d,side,spread,vol);
+      chain(bus,vol,pan,mixBus);
+    } else if (tr === 'strings') {
       const postCh = ctx.createGain();
-      makeStereoChorus(ctx, inp, postCh, .0034, .65);
+      if(song.sub==='ensemble'){bus.connect(postCh);G.modulators=[];}
+      else G.modulators=makeStereoChorus(ctx, bus, postCh, .0021, .48);
       chain(postCh, vol, pan, mixBus);
     } else {
-      chain(inp, vol, pan, mixBus);
+      chain(bus, vol, pan, mixBus);
     }
     vol.connect(ana);
     const rs = gn(G, RSEND[tr]); pan.connect(rs); rs.connect(G.rev);
@@ -1698,17 +3477,17 @@ function noiseHit(G, dst, t, dur, g, ft, ff, q = .7, buf) {
   const f = flt(G, ft, ff, q), a = G.ctx.createGain();
   a.gain.setValueAtTime(Math.max(.0001, g), t);
   a.gain.exponentialRampToValueAtTime(.0006, t + dur);
-  chain(s, f, a, dst); s.start(t, Math.random() * .5); s.stop(t + dur + .02); done(s, a); return a;
+  chain(s, f, a, dst); s.start(t, G.rnd() * .5); s.stop(t + dur + .02); done(s, a); return a;
 }
 function breath(G, dst, t, end, f, q, g, att = .04) {
   const s = G.ctx.createBufferSource(); s.buffer = G.noise; s.loop = true;
   const bp = flt(G, 'bandpass', f, q), a = gn(G, 0);
   a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(g, t + att);
   a.gain.setTargetAtTime(g * .45, t + att, .14); a.gain.setTargetAtTime(0, end, .05);
-  chain(s, bp, a, dst); s.start(t, Math.random()); s.stop(end + .35); done(s, a);
+  chain(s, bp, a, dst); s.start(t, G.rnd()); s.stop(end + .35); done(s, a);
 }
 function vibrato(G, oscs, t, end, rate, cents, delay) {
-  const l = osc(G, 'sine', rate * (.95 + Math.random() * .1), t, end + .35), lg = gn(G, 0);
+  const l = osc(G, 'sine', rate * (.95 + G.rnd() * .1), t, end + .35), lg = gn(G, 0);
   lg.gain.setValueAtTime(delay ? 0 : cents, t);
   if (delay && end - t > delay) { lg.gain.setValueAtTime(0, t + delay); lg.gain.linearRampToValueAtTime(cents, Math.min(end, t + delay + .3)); }
   l.connect(lg); for (const o of oscs) lg.connect(o.detune);
@@ -1722,23 +3501,39 @@ function glideIn(o, e, f, t, defT = .065) {
 }
 const notesOf = e => e.ms || [e.m];
 
-let KS_CACHE = {};
-function ksBuffer(G, m, bright) {
-  const mr = Math.round(m), key = G.sr + ':' + mr + ':' + bright;
-  if (KS_CACHE[key]) return KS_CACHE[key];
-  const sr = G.sr, f = mtof(mr), N = Math.max(2, Math.round(sr / f)), len = Math.floor(sr * 1.6);
-  const b = G.ctx.createBuffer(1, len, sr), d = b.getChannelData(0), ring = new Float32Array(N);
-  let lp = 0; for (let i = 0; i < N; i++) { lp += bright * ((Math.random() * 2 - 1) - lp); ring[i] = lp; }
-  const damp = .9972 - (mr - 50) * .00009; let idx = 0, peak = 0;
-  for (let i = 0; i < len; i++) { const x = ring[idx], y = ring[(idx + 1) % N]; d[i] = x; ring[idx] = (x * .5 + y * .5) * damp; idx = (idx + 1) % N; peak = Math.max(peak, Math.abs(x)); }
-  for (let i = 0; i < len; i++) d[i] /= peak || 1;
-  return KS_CACHE[key] = { b, f0: sr / N };
-}
-function ksPlay(G, dst, m, t, end, g, bright) {
-  const k = ksBuffer(G, m, bright), s = G.ctx.createBufferSource();
-  s.buffer = k.b; s.playbackRate.value = mtof(m) / k.f0;
-  const a = gn(G, g); a.gain.setValueAtTime(g, t); a.gain.setTargetAtTime(0, end, .04);
-  chain(s, a, dst); s.start(t); s.stop(Math.min(end + .3, t + 1.55)); done(s, a); return s;
+// Membrane, shell and short hand contact. Separate edge and centre
+// strikes share a tuning but excite different modes of the same drum.
+function handDrum(G,dst,t,v,i,kit,K) {
+  const edge=i==='ka'||i==='tek', soft=i==='ka', slap=i==='slap', deep=kit==='davul';
+  const base=K.doum[0], rim=K.tek[1]*(soft?.87:1), ring=K.doum[2];
+  const key=kit+i;
+  if(!G.skins.has(key)){
+    const sr=G.sr, b=G.ctx.createBuffer(1,Math.floor(sr*.79),sr), d=b.getChannelData(0);
+    // frequency, amplitude, decay time constant, initial pitch excursion
+    const modes=edge?[[base*1.65,.105,.032,.12],[rim*.71,.14,.024,.035],[rim,.235,.047,.016],
+      [rim*1.52,.118,.028,.026],[rim*2.19,.092,.03,0],[rim*3.47,.044,.019,0]]:
+      slap?[[base*1.27,.25,.031,.42],[base*2.52,.29,.02,.22],[rim,.13,.021,.063],[rim*1.88,.1,.017,.024]]:
+      [[base,.61,ring*.245,.58],[base*1.59,.26,ring*.169,.28],[base*2.11,.16,.048,.22],
+       [base*2.78,.114,.035,.16],[base*3.66,.081,.027,.1],[base*5.12,.072,.022,.04]];
+    for(const [hz,amp,tau,bend] of modes){
+      let phase=0, level=amp*(edge&&deep?.65:1), sweep=bend;
+      const damp=Math.exp(-1/(tau*sr)*(soft?1.64:1)), relax=Math.exp(-1/(.012*sr));
+      for(let j=0;j<d.length&&level>.0001;j++){
+        phase+=2*Math.PI*hz*(1+sweep)/sr;
+        d[j]+=Math.sin(phase)*level;level*=damp;sweep*=relax;
+      }
+    }
+    for(let j=0;j<sr*.001;j++)d[j]*=j/(sr*.001);
+    G.skins.set(key,b);
+  }
+  const src=G.ctx.createBufferSource(), gain=gn(G,v*(soft?.8:1));
+  src.buffer=G.skins.get(key);
+  src.playbackRate.value=1+(G.rnd()-.5)*(edge?.052:.021)+(v-.77)*.029;
+  chain(src,gain,dst);src.start(t);done(src,gain);
+  const contact=edge?K.tek[0]:slap?1780:deep?540:920;
+  noiseHit(G,dst,t,edge?.078:slap?.09:.055,v*(edge?.49:slap?.75:.51),'bandpass',contact*(.91+G.rnd()*.16),.86);
+  noiseHit(G,dst,t,.021,v*(edge?.28:slap?.42:.155),'highpass',edge?4900:2800);
+  if(deep && !edge && !slap)noiseHit(G,dst,t,.136,v*.69,'lowpass',415);
 }
 
 // ---- DRUMS & BOLD CROWD HANDCLAPS
@@ -1759,45 +3554,12 @@ function drumHit(G, i, t, v) {
     a.gain.exponentialRampToValueAtTime(.001, t + dec); chain(o, a, dst); done(o, a);
   };
   switch (i) {
-    case 'doum': {
-      const [f, fs, dec] = K.doum;
-      body(fs, f, dec, v * .95); body(f * 2.02, f * 1.98, dec * .4, v * .24);
-      noiseHit(G, dst, t, .04, v * (.32 + .35 * K.boom), 'lowpass', kit === 'davul' ? 520 : 980);
-      if (K.boom) {
-        const ws = G.ctx.createWaveShaper(); ws.curve = curve(1.9);
-        const o = osc(G, 'sine', 92, t, t + .5); o.frequency.exponentialRampToValueAtTime(46, t + .1);
-        const a = gn(G, 0); a.gain.setValueAtTime(v * .55 * K.boom, t); a.gain.exponentialRampToValueAtTime(.001, t + .44);
-        chain(o, ws, a, dst); done(o, a);
-      }
-      break;
-    }
-    case 'tek': case 'ka': {
-      const [nf, rf, dec] = K.tek, soft = i === 'ka';
-      if (kit === 'davul') {
-        noiseHit(G, dst, t, soft ? .04 : .07, v * (soft ? .36 : .64), 'bandpass', nf, 1.4);
-        body(rf * 1.32, rf, .05, v * (soft ? .16 : .32), 'triangle'); break;
-      }
-      noiseHit(G, dst, t, soft ? dec * .55 : dec, v * (soft ? .42 : .68), 'bandpass', soft ? nf * .78 : nf, 1.3);
-      noiseHit(G, dst, t, .011, v * (soft ? .24 : .44), 'highpass', 6000);
-      if (K.ring) {
-        const fR = rf * (soft ? .92 : 1.0);
-        const o = osc(G, 'sine', fR, t, t + .18), o2 = osc(G, 'sine', fR * 2.36, t, t + .11);
-        const a = gn(G, 0); a.gain.setValueAtTime(v * K.ring * (soft ? .14 : .26), t);
-        a.gain.exponentialRampToValueAtTime(.001, t + (soft ? .055 : .13));
-        o.connect(a); const g2 = gn(G, .45); chain(o2, g2, a, dst); done(o, a);
-      }
-      break;
-    }
-    case 'slap': {
-      const [f] = K.doum;
-      body(f * 2.4, f * 1.65, .11, v * .64, 'triangle');
-      noiseHit(G, dst, t, .085, v * .8, 'bandpass', 1700, 1.0);
-      noiseHit(G, dst, t, .026, v * .48, 'highpass', 4300); break;
-    }
+    case 'doum': case 'tek': case 'ka': case 'slap':
+      handDrum(G,dst,t,v,i,kit,K);break;
     case 'kick': {
       const o = osc(G, 'sine', 160, t, t + .4);
       o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(52, t + .04); o.frequency.exponentialRampToValueAtTime(42, t + .34);
-      const a = gn(G, 0); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * .96, t + .0015); a.gain.exponentialRampToValueAtTime(.001, t + .35);
+      const a = gn(G, 0); a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * .71, t + .0015); a.gain.exponentialRampToValueAtTime(.001, t + .35);
       const ws = G.ctx.createWaveShaper(); ws.curve = curve(1.75);
       chain(o, ws, a, dst); done(o, a);
       noiseHit(G, dst, t, .007, v * .34, 'highpass', 2500); break;
@@ -1809,7 +3571,7 @@ function drumHit(G, i, t, v) {
       const s = G.ctx.createBufferSource(); s.buffer = G.metal;
       const hp = flt(G, 'highpass', 7400, .7), a = gn(G, 0);
       a.gain.setValueAtTime(v * .32, t); a.gain.exponentialRampToValueAtTime(.001, t + .06);
-      chain(s, hp, a, dst); s.start(t, Math.random() * .4); s.stop(t + .08); done(s, a); break;
+      chain(s, hp, a, dst); s.start(t, G.rnd() * .4); s.stop(t + .08); done(s, a); break;
     }
   }
 }
@@ -1819,32 +3581,32 @@ function percHit(G, i, t, v) {
   const dst = G.ch.perc.in;
   switch (i) {
     case 'clap': {
-      // Bold, festive Oriental crowd handclaps (7 staggered hands + crisp room slap)!
-      for (let k = 0; k < 7; k++) {
-        const tt = Math.max(G.ctx.currentTime, t + (k * .0042) + (Math.random() - .5) * .014);
+      // Stagger the hands to keep the backbeat wide.
+      for (let k = 0; k < 5; k++) {
+        const tt = Math.max(G.ctx.currentTime, t + (k * .0052) + (G.rnd() - .5) * .014);
         const s = G.ctx.createBufferSource(); s.buffer = G.noise;
-        const bp = flt(G, 'bandpass', 1050 + Math.random() * 1150, 1.15);
-        const a = gn(G, 0), gg = v * (.32 + Math.random() * .15);
+        const bp = flt(G, 'bandpass', 1050 + G.rnd() * 1150, 1.15);
+        const a = gn(G, 0), gg = v * (.46 + G.rnd() * .19);
         a.gain.setValueAtTime(0, tt); a.gain.linearRampToValueAtTime(gg, tt + .0018);
-        a.gain.exponentialRampToValueAtTime(.001, tt + .085 + Math.random() * .05);
-        chain(s, bp, a, dst); s.start(tt, Math.random()); s.stop(tt + .16); done(s, a);
+        a.gain.exponentialRampToValueAtTime(.001, tt + .085 + G.rnd() * .05);
+        chain(s, bp, a, dst); s.start(tt, G.rnd()); s.stop(tt + .16); done(s, a);
       }
       // Crisp high-mid snap + reverb tail
-      const tail = noiseHit(G, dst, t + .012, .19, v * .22, 'bandpass', 1550, .9);
-      const sg = gn(G, .55); tail.connect(sg); sg.connect(G.rev);
+      noiseHit(G, dst, t + .012, .19, v * .45, 'bandpass', 1550, .9);
+      
       break;
     }
     case 'jing': {
-      noiseHit(G, dst, t, v > .6 ? .15 : .08, v * .48, 'highpass', 6300, .7, G.metal);
+      noiseHit(G, dst, t, v > .6 ? .15 : .08, v * .28, 'highpass', 6300, .7, G.metal);
       noiseHit(G, dst, t, .018, v * .24, 'bandpass', 2100, 1.2); break;
     }
     case 'zill': {
       const end = t + .85, a = gn(G, 0);
       for (const [f, g] of [[2420, .5], [3580, .36], [5120, .24], [7050, .14]]) {
-        const o = osc(G, 'sine', f * (.994 + Math.random() * .012), t, end), gg = gn(G, g);
+        const o = osc(G, 'sine', f * (.994 + G.rnd() * .012), t, end), gg = gn(G, g);
         chain(o, gg, a); done(o, gg);
       }
-      a.gain.setValueAtTime(v * .19, t); a.gain.exponentialRampToValueAtTime(v * .05, t + .05);
+      a.gain.setValueAtTime(v * .119, t); a.gain.exponentialRampToValueAtTime(v * .033, t + .05);
       a.gain.exponentialRampToValueAtTime(.001, end);
       a.connect(dst); noiseHit(G, dst, t, .014, v * .22, 'highpass', 5200); break;
     }
@@ -1854,7 +3616,7 @@ function percHit(G, i, t, v) {
 // ---- BASS
 const BASS = {
   korgBass(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .25;
+    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + (e.drone ? .8 : .25);
     const o1 = osc(G, 'sawtooth', f, t, stop), o2 = osc(G, 'square', f * .5, t, stop), o3 = osc(G, 'sawtooth', f, t, stop);
     o1.detune.value = -5; o3.detune.value = 5;
     const m = gn(G, .28); o1.connect(m); o3.connect(m); const g2 = gn(G, .52); chain(o2, g2, m);
@@ -1862,26 +3624,26 @@ const BASS = {
     lp.frequency.setValueAtTime(Math.min(4200, f * 4 + 450 + 1800 * v), t);
     lp.frequency.setTargetAtTime(Math.max(170, f * 2.3), t + .004, .075);
     const ws = G.ctx.createWaveShaper(); ws.curve = curve(1.5);
-    const a = gn(G, 0); ampEnv(a, t, end, e.drone ? .25 : .004, v * .54, e.drone ? 1 : .72, .14, e.drone ? .45 : .035);
+    const a = gn(G, 0); ampEnv(a, t, end, e.drone ? .25 : .004, v * .54, e.drone ? 1 : .72, .14, e.drone ? .11 : .035);
     chain(m, lp, ws, a, dst); done(o1, a);
   },
   sub(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .25;
+    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + (e.drone ? .8 : .25);
     const o = osc(G, 'sine', f, t, stop), o2 = osc(G, 'triangle', f, t, stop);
     if (!e.drone) { o.frequency.setValueAtTime(f * 1.38, t); o.frequency.exponentialRampToValueAtTime(f, t + .028); }
     const m = gn(G, .72); o.connect(m); const g2 = gn(G, .22); chain(o2, g2, m);
     const ws = G.ctx.createWaveShaper(); ws.curve = curve(2.2);
-    const a = gn(G, 0); ampEnv(a, t, end, e.drone ? .28 : .003, v * .64, .85, .35, e.drone ? .45 : .05);
+    const a = gn(G, 0); ampEnv(a, t, end, e.drone ? .28 : .003, v * .64, .85, .35, e.drone ? .11 : .05);
     chain(m, ws, a, dst); done(o, a);
   },
   fretless(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .38;
+    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + (e.drone?1.2:.38);
     const o = osc(G, 'triangle', f, t, stop), o2 = osc(G, 'sine', f, t, stop), o3 = osc(G, 'sawtooth', f, t, stop);
     const m = gn(G, .5); o.connect(m); const g2 = gn(G, .48); chain(o2, g2, m); const g3 = gn(G, .12); chain(o3, g3, m);
     const lp = flt(G, 'lowpass', 0, 1.8);
     lp.frequency.setValueAtTime(1600 * (.65 + .35 * v), t); lp.frequency.setTargetAtTime(Math.max(240, f * 3.2), t + .005, .11);
     const a = gn(G, 0);
-    if (e.drone) ampEnv(a, t, end, .25, v * .52, 1, .3, .45);
+    if (e.drone) ampEnv(a, t, end, .25, v * .52, 1, .3, .15);
     else { a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * .64, t + .006); a.gain.setTargetAtTime(v * .28, t + .006, .28); a.gain.setTargetAtTime(0, end, .05); }
     chain(m, lp, a, dst); done(o, a);
   }
@@ -1899,12 +3661,12 @@ function orchHit(G, dst, e, t) {
     }
   }
   lp.frequency.setValueAtTime(6600, t); lp.frequency.setTargetAtTime(750, t + .012, .14);
-  a.gain.setValueAtTime(v * .82, t); a.gain.setTargetAtTime(0, t + .015, .16);
+  a.gain.setValueAtTime(v * .64, t); a.gain.setTargetAtTime(0, t + .015, .122);
   chain(lp, a, dst);
-  const rs = gn(G, .45); a.connect(rs); rs.connect(G.rev);
+  
   // Timpani punch + brassy cymbal splash transient
   const tp = osc(G, 'sine', 120, t, t + .28); tp.frequency.exponentialRampToValueAtTime(54, t + .14);
-  const tg = gn(G, 0); tg.gain.setValueAtTime(v * .45, t); tg.gain.exponentialRampToValueAtTime(.001, t + .26);
+  const tg = gn(G, 0); tg.gain.setValueAtTime(v * .27, t); tg.gain.exponentialRampToValueAtTime(.001, t + .26);
   chain(tp, tg, dst); done(tp, tg);
   noiseHit(G, dst, t, .085, v * .28, 'bandpass', 1800, .85);
 }
@@ -1956,10 +3718,106 @@ const RHYTHM = {
 
 // ---- SILKY STRINGS: Warm Arabic Strings & Lush Vintage String Machine (matched loudness, ZERO harsh fizz!)
 const STRINGS = {
+  violin(G,dst,e,t,dur){
+    const ms=notesOf(e);
+    for(const m of ms)sing(G,dst,{...e,m,v:e.v/Math.sqrt(ms.length)},t,dur,'violin');
+  },
+  // Light bow pressure with a bright, separate upper choir. The top rank
+  // opens a little after the body and exhales first. Keep the low voice
+  // on the written note even when the high desks open into octaves.
+  silver(G,dst,e,t,dur){
+    const ms=notesOf(e), pad=!!e.swell;
+    const space=(e.tailSteps||0)*dur/Math.max(.01,e.d||1);
+    const draw=!pad && dur>.24 && space>.13?Math.min(.2,space*.39,dur*.33):0;
+    const end=t+dur+draw, rel=pad?.24:Math.min(.112,.036+dur*.2);
+    const stop=end+5*rel, oscs=[], body=gn(G,0), sheen=gn(G,0);
+    const hp=flt(G,'highpass',210,-2), lp=flt(G,'lowpass',7200,-3);
+    const dip=flt(G,'peaking',2100,.95,-1.7);
+    const side=(pan,bus)=>{
+      const p=G.ctx.createStereoPanner();p.pan.value=pan;p.connect(bus);return p;
+    };
+    const desks=[side(-.12,body),side(-.78,body),side(.76,body),
+                 side(-.94,sheen),side(.9,sheen),side(.13,sheen)];
+    const gain=.099/Math.sqrt(ms.length);
+    // Stagger the partials of the high violins. Independent phases keep a
+    // stack of fast attacks from turning into a single brassy transient.
+    if(!G.highDesks){
+      G.highDesks=[.36,1.73].map(phase=>{
+        const real=new Float32Array(33),imag=new Float32Array(33);
+        for(let h=1;h<=32;h++){
+          const level=(h===1?1:h===2?.55:h===3?.28:h<6?.20:1.55/h)*Math.exp(-h/29);
+          real[h]=level*Math.cos(phase*h*h);
+          imag[h]=level*Math.sin(phase*h*h);
+        }
+        return G.ctx.createPeriodicWave(real,imag);
+      });
+    }
+    for(const m of ms){
+      const f=mtof(m), air=Math.min(1,570/f)*(pad?.72:1);
+      const voices=[
+        ['triangle',1,-1,.65,0],['sawtooth',1,-12,.67,.005],
+        ['sawtooth',1,10,.67,.009],['sine',2,8,.75*air,.004],
+        ['sine',2,-7,.74*air,.011],['triangle',4,3,.26*air,.014]
+      ];
+      voices.forEach(([type,k,det,v,lag],i)=>{
+        const at=t+lag, o=osc(G,type,k*f,at,stop);
+        if(i===3||i===4)o.setPeriodicWave(G.highDesks[i-3]);
+        o.detune.setValueAtTime(det*1.35-(e.linked?0:i%2?17:8),at);
+        o.detune.setTargetAtTime(det,at+.008,.037);
+        glideIn(o,{...e,m},k*f,at,.062);
+        if(draw){
+          o.detune.setValueAtTime(det,t+dur-.043);
+          o.detune.linearRampToValueAtTime(det-3,t+dur);
+          o.detune.linearRampToValueAtTime(det-(i>2?23:14),end+.045);
+        }
+        const g=gn(G,gain*v);chain(o,g,desks[i]);done(o,g);oscs.push(o);
+      });
+    }
+    vibrato(G,oscs,t,end,5.1,7,.14);
+    const att=Math.min(pad?.31:e.linked?.039:.066,dur*.36);
+    const swell=Math.min(dur*.79,att+(pad?.49:.135));
+    const env=(a,start,crest,sus,release)=>{
+      a.gain.setValueAtTime(0,t);
+      a.gain.linearRampToValueAtTime(start*e.v,t+att);
+      a.gain.linearRampToValueAtTime(crest*e.v,t+swell);
+      a.gain.setTargetAtTime(sus*e.v,t+swell,.19);
+      a.gain.setTargetAtTime(0,end,release);
+    };
+    env(body,.78,.9,.81,rel);
+    env(sheen,.56,1.17,.92,rel*1.1);
+    lp.frequency.setValueAtTime(pad?3100:5400,t);
+    lp.frequency.exponentialRampToValueAtTime(Math.min(G.nyq,7800+e.v*1700),t+swell);
+    lp.frequency.setTargetAtTime(3800,end,.085);
+    body.connect(hp);sheen.connect(hp);chain(hp,dip,lp,dst);
+    // A soft decorrelated after-sound confined to the high desks.
+    if(!G.silverHalo){
+      G.silverHalo=gn(G,.33);
+      for(const [pan,seconds,rate] of [[-.94,.021,.47],[.94,.029,.63]]){
+        const d=G.ctx.createDelay(.06), p=G.ctx.createStereoPanner();
+        d.delayTime.value=seconds;p.pan.value=pan;
+        const lfo=G.ctx.createOscillator();lfo.frequency.value=rate;
+        chain(lfo,gn(G,.00155),d.delayTime);lfo.start();G.modulators.push(lfo);
+        chain(G.silverHalo,d,p,dst);
+      }
+    }
+    sheen.connect(G.silverHalo);
+    // Air lives above the pitched ensemble. A separate noise offset keeps
+    // percussion and ornament random streams stable when switching patches.
+    const hiss=G.ctx.createBufferSource();hiss.buffer=G.noise;hiss.loop=true;
+    const air=gn(G,0), pressure=(pad?.017:e.linked?.024:.042)*e.v;
+    air.gain.setValueAtTime(0,t);
+    air.gain.linearRampToValueAtTime(pressure,t+Math.min(.032,dur*.32));
+    air.gain.setTargetAtTime(pressure*.41,t+Math.min(.04,dur*.4),.092);
+    air.gain.setTargetAtTime(0,end,.06);
+    chain(hiss,flt(G,'highpass',4900,-2),flt(G,'lowpass',10400,-2),air,dst);
+    hiss.start(t,(t*.47+ms[0]*.37)%1.9);hiss.stop(end+.3);done(hiss,air);
+  },
+
+
   egypt(G, dst, e, t, dur) {
     const v = e.v, ms = notesOf(e), end = t + dur, stop = end + 1.0, a = gn(G, 0), oscs = [];
     const lp = flt(G, 'lowpass', 3100, .5), hp = flt(G, 'highpass', 190, .5), pk = flt(G, 'peaking', 2200, 1.0, 2.8);
-    const g0 = .078 / Math.sqrt(ms.length);
+    const g0 = .09 / Math.sqrt(ms.length);
     for (const m of ms) {
       const f = mtof(m);
       for (const dt of [-14, -3, 10]) {
@@ -1975,183 +3833,211 @@ const STRINGS = {
       }
     }
     vibrato(G, oscs, t, end, 5.8, 10, e.swell ? .35 : .1);
-    const att = e.swell ? .44 : Math.min(.055, dur * .28);
+    const att = e.swell ? .44 : Math.min(.043, dur * .28);
     a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * .74, t + att);
-    a.gain.setTargetAtTime(0, end, e.swell ? .38 : .09);
+    a.gain.setTargetAtTime(0, end, e.swell ? .27 : .054);
     chain(lp, hp, pk, a, dst);
     if (!e.swell && !e.ms) breath(G, dst, t, end, 2900, .8, v * .026, .02);
   },
   synth(G, dst, e, t, dur) {
-    // Lush Korg / Solina String Machine — warm, wide, matched in richness & level to Arabic Strings!
-    const v = e.v, ms = notesOf(e), end = t + dur, stop = end + 1.0, a = gn(G, 0), oscs = [];
-    const hp = flt(G, 'highpass', 170, .5);
-    const lp = flt(G, 'lowpass', 0, .85);
-    lp.frequency.setValueAtTime(e.swell ? 1400 : 2500, t);
-    lp.frequency.linearRampToValueAtTime(e.swell ? 2700 : 3200, t + .38);
-    const g0 = .082 / Math.sqrt(ms.length);
-    for (const m of ms) {
-      const f = mtof(m);
-      for (const [ty, dt, mul] of [['sawtooth', -12, 1], ['sawtooth', 11, 1], ['triangle', 4, .5]]) {
-        const o = osc(G, ty, f * mul, t, stop); o.detune.value = dt;
-        glideIn(o, { ...e, m }, f * mul, t, .08);
-        const g = gn(G, g0 * (mul < 1 ? .85 : 1)); chain(o, g, hp); oscs.push(o); done(o, g);
+    // String machine: a centered 8' rank, moving stereo pairs and a softer
+    // 4' sheen. The Arabic ensemble keeps its own low viola and bow noise.
+    const ms=notesOf(e), pad=!!e.swell;
+    // A small release gesture only in available phrase rests. Leave the last
+    // part of the gap for the room tail and the next instrument's attack.
+    const space=(e.tailSteps||0)*dur/Math.max(.01,e.d||1);
+    const draw=!pad && dur>.265 && space>.14 ? Math.min(.195,space*.43,dur*.32) : 0;
+    const end=t+dur+draw;
+    const rel=pad?.255:Math.min(.116,.040+dur*.19), stop=end+5*rel;
+    const hp=flt(G,'highpass',210,-2), lp=flt(G,'lowpass',1800,-3);
+    const dip=flt(G,'peaking',1750,.86,-1.7), amp=gn(G,0), oscs=[];
+    const side=pan=>{
+      const p=G.ctx.createStereoPanner();
+      p.pan.value=pan; p.connect(hp); return p;
+    };
+    const left=side(-.91), right=side(.86), center=side(-.14);
+    const att=Math.min(pad?.36:.075,dur*.32);
+    const level=.125/Math.sqrt(ms.length);
+    for(const m of ms) {
+      const f=mtof(m), air=Math.min(1,570/f);
+      const ranks=[
+        ['sawtooth', 0,1,.85,0,center],
+        ['sawtooth',-11,1,.87,.003,left], ['sawtooth',9,1,.87,.007,right],
+        ['triangle', 5,2,.56*air,.009,left], ['pulse',-5,2,.46*air,.013,right]
+      ];
+      for(const [type,det,mul,vol,lag,output] of ranks) {
+        const at=t+lag, o=osc(G,type,f*mul,at,stop);
+        o.detune.setValueAtTime(det*1.35,at);
+        o.detune.setTargetAtTime(det,at+.018,.16);
+        if(draw){
+          o.detune.setValueAtTime(det,t+dur-.056);
+          o.detune.linearRampToValueAtTime(det-4,t+dur);
+          o.detune.linearRampToValueAtTime(det-18,end+.048);
+        }
+        glideIn(o,{...e,m},f*mul,at,.052);
+        const trim=gn(G,level*vol);
+        chain(o,trim,output); oscs.push(o); done(o,trim);
       }
     }
-    vibrato(G, oscs, t, end, 5.4, 8, .22);
-    const att = e.swell ? .42 : Math.min(.04, dur * .25);
-    a.gain.setValueAtTime(0, t); a.gain.linearRampToValueAtTime(v * .74, t + att);
-    a.gain.setTargetAtTime(0, end, e.swell ? .36 : .085);
-    chain(hp, lp, a, dst);
-  }
-};
-
-// ---- PLUCKED: Kanun / Electro-Saz / Oud
-const PLUCK = {
-  kanun(G, dst, e, t, dur) {
-    const end = t + Math.max(.12, dur) + .18;
-    const hp = flt(G, 'highpass', 220, .6), pk = flt(G, 'peaking', 3400, 1.3, 5), a = gn(G, 1);
-    for (const m of notesOf(e)) { ksPlay(G, hp, m, t, end, e.v * .48, .8); ksPlay(G, hp, m + 12, t + .002, end, e.v * .18, .93); }
-    chain(hp, pk, a, dst);
-  },
-  saz(G, dst, e, t, dur) {
-    const end = t + Math.max(.1, dur) + .12;
-    const hp = flt(G, 'highpass', 280, .6), pk = flt(G, 'peaking', 2500, 2.3, 7);
-    const ws = G.ctx.createWaveShaper(); ws.curve = curve(1.75);
-    const a = gn(G, .9);
-    for (const m of notesOf(e)) { ksPlay(G, hp, m, t, end, e.v * .45, .92); ksPlay(G, hp, m + 12, t + .003, end, e.v * .25, .96); }
-    noiseHit(G, dst, t, .01, e.v * .15, 'highpass', 4200);
-    chain(hp, pk, ws, a, dst);
-  },
-  oud(G, dst, e, t, dur) {
-    const end = t + Math.max(.1, dur) + .1;
-    const lp = flt(G, 'lowpass', 2500, .7), pk = flt(G, 'peaking', 290, 1.0, 4.5), a = gn(G, 1);
-    for (const m of notesOf(e)) { ksPlay(G, lp, m, t, end, e.v * .58, .54); ksPlay(G, lp, m + .05, t + .004, end, e.v * .32, .54); }
-    noiseHit(G, dst, t, .014, e.v * .12, 'bandpass', 2600, 1.5);
-    chain(lp, pk, a, dst);
-  }
-};
-
-// ---- LEADS
-const LEADS = {
-  korgLead(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .25;
-    const o1 = osc(G, 'sawtooth', f, t, stop), o2 = osc(G, 'pulse', f, t, stop), o3 = osc(G, 'narrow', f * 2, t, stop);
-    o2.detune.value = 7; o3.detune.value = -5;
-    glideIn(o1, e, f, t, .07); glideIn(o2, e, f, t, .07); glideIn(o3, e, f * 2, t, .07);
-    const m = gn(G, .18); o1.connect(m);
-    const g2 = gn(G, .16); chain(o2, g2, m); const g3 = gn(G, .075); chain(o3, g3, m);
-    vibrato(G, [o1, o2, o3], t, end, 6.3, 21, .14);
-    const ws = G.ctx.createWaveShaper(); ws.curve = curve(1.65);
-    const lp = flt(G, 'lowpass', 0, 2.2);
-    lp.frequency.setValueAtTime(1400, t); lp.frequency.linearRampToValueAtTime(4200 + 2200 * v, t + .035);
-    lp.frequency.setTargetAtTime(2400 + 1000 * v, t + .045, .16);
-    const pk = flt(G, 'peaking', 1850, 1.8, 5.8);
-    const a = gn(G, 0); ampEnv(a, t, end, .007, v * .54, .88, .22, .055);
-    chain(m, ws, lp, pk, a, dst); done(o1, a);
-  },
-  mijwiz(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .22;
-    const o1 = osc(G, 'narrow', f, t, stop), o2 = osc(G, 'narrow', f, t, stop), o3 = osc(G, 'pulse', f * .5, t, stop);
-    o1.detune.value = -8; o2.detune.value = 9;
-    glideIn(o1, e, f, t, .05); glideIn(o2, e, f, t, .05); glideIn(o3, e, f * .5, t, .05);
-    const m = gn(G, .17); o1.connect(m); o2.connect(m); const g3 = gn(G, .07); chain(o3, g3, m);
-    vibrato(G, [o1, o2], t, end, 6.8, 16, .12);
-    const ws = G.ctx.createWaveShaper(); ws.curve = curve(1.8);
-    const hp = flt(G, 'highpass', 320, .7), f1 = flt(G, 'peaking', 1450, 2.4, 8), f2 = flt(G, 'peaking', 2900, 2.6, 6), lp = flt(G, 'lowpass', 5800, .7);
-    const a = gn(G, 0); ampEnv(a, t, end, .009, v * .46, .92, .18, .04);
-    chain(m, ws, hp, f1, f2, lp, a, dst); done(o1, a);
-  },
-  clarinet(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .25;
-    const o = osc(G, 'square', f, t, stop), o2 = osc(G, 'triangle', f, t, stop);
-    glideIn(o, e, f, t, .095); glideIn(o2, e, f, t, .095);
-    const m = gn(G, .16); o.connect(m); const g2 = gn(G, .36); chain(o2, g2, m);
-    vibrato(G, [o, o2], t, end, 5.7, 17, .2);
-    const lp = flt(G, 'lowpass', 0, 1.3);
-    lp.frequency.setValueAtTime(1250, t); lp.frequency.linearRampToValueAtTime(2200 + 1900 * v, t + .055);
-    const pk = flt(G, 'peaking', 1550, 1.7, 4.5);
-    const a = gn(G, 0); ampEnv(a, t, end, .026, v * .58, .88, .24, .06);
-    chain(m, lp, pk, a, dst); done(o, a);
-    breath(G, dst, t, end, f * 3, 2, v * .024);
-  },
-  accordion(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .22;
-    const lp = flt(G, 'lowpass', 4100, .75), pk = flt(G, 'peaking', 1280, 1.2, 5.5), m = gn(G, 1);
-    for (const [ty, dt, g, mul] of [['sawtooth', -18, .095, 1], ['sawtooth', 0, .095, 1], ['sawtooth', 18, .095, 1], ['square', 0, .055, .5]]) {
-      const o = osc(G, ty, f * mul, t, stop); o.detune.value = dt; glideIn(o, e, f * mul, t, .03);
-      const gg = gn(G, g); chain(o, gg, m); done(o, gg);
+    vibrato(G,oscs,t,end,4.4,4.5,.27);
+    lp.frequency.setValueAtTime(pad?1500:2500,t);
+    lp.frequency.exponentialRampToValueAtTime((pad?4150:5050)*(.8+.24*e.v),t+Math.min(dur*.83,att+.16));
+    lp.frequency.setTargetAtTime(3300,end,.085);
+    amp.gain.setValueAtTime(0,t);
+    amp.gain.linearRampToValueAtTime(e.v*.78,t+att);
+    amp.gain.linearRampToValueAtTime(e.v*.87,t+Math.min(dur*.84,att+.27));
+    if(draw){
+      amp.gain.linearRampToValueAtTime(e.v*.83,t+dur);
+      amp.gain.linearRampToValueAtTime(e.v*.55,end);
     }
-    const a = gn(G, 0); ampEnv(a, t, end, .015, v * .56, .86, .2, .045); chain(m, lp, pk, a, dst);
-  },
-  zurna(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .25;
-    const o = osc(G, 'narrow', f, t, stop), o2 = osc(G, 'sawtooth', f, t, stop); o2.detune.value = 7;
-    glideIn(o, e, f, t, .055); glideIn(o2, e, f, t, .055);
-    const m = gn(G, .2); o.connect(m); const g2 = gn(G, .14); chain(o2, g2, m);
-    vibrato(G, [o, o2], t, end, 6.4, 18, .2);
-    const ws = G.ctx.createWaveShaper(); ws.curve = curve(1.7);
-    const hp = flt(G, 'highpass', 380, .7), f1 = flt(G, 'peaking', 1280, 2.5, 9), f2 = flt(G, 'peaking', 2950, 3, 7), lp = flt(G, 'lowpass', 6400, .7);
-    const a = gn(G, 0); ampEnv(a, t, end, .016, v * .42, .9, .2, .04);
-    chain(m, ws, hp, f1, f2, lp, a, dst); done(o, a);
-    breath(G, dst, t, end, 2600, 1.5, v * .02);
-  },
-  violin(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .3;
-    const o = osc(G, 'sawtooth', f, t, stop), o2 = osc(G, 'sawtooth', f, t, stop); o2.detune.value = -6;
-    glideIn(o, e, f, t, .11); glideIn(o2, e, f, t, .11);
-    const m = gn(G, .16); o.connect(m); o2.connect(m);
-    vibrato(G, [o, o2], t, end, 5.8, 25, .14);
-    const hp = flt(G, 'highpass', 260, .6), f1 = flt(G, 'peaking', 3000, 1.5, 5), lp = flt(G, 'lowpass', 5400, .6);
-    const a = gn(G, 0); ampEnv(a, t, end, Math.min(.055, dur * .26), v * .55, .9, .28, .08);
-    chain(m, hp, f1, lp, a, dst); done(o, a);
-    breath(G, dst, t, end, 4200, 1, v * .022, .025);
-  },
-  kemenche(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .22;
-    const o = osc(G, 'sawtooth', f, t, stop), o2 = osc(G, 'sawtooth', f, t, stop); o2.detune.value = 8;
-    glideIn(o, e, f, t, .035); glideIn(o2, e, f, t, .035);
-    const m = gn(G, .145); o.connect(m); o2.connect(m);
-    vibrato(G, [o, o2], t, end, 7.6, 20, .09);
-    const hp = flt(G, 'highpass', 320, .6), f1 = flt(G, 'peaking', 980, 2, 6), f2 = flt(G, 'peaking', 2350, 2.5, 5), lp = flt(G, 'lowpass', 5200, .7);
-    const a = gn(G, 0); ampEnv(a, t, end, .02, v * .46, .85, .18, .045);
-    chain(m, hp, f1, f2, lp, a, dst); done(o, a);
-    breath(G, dst, t, end, 3800, 1, v * .028, .012);
-  },
-  ney(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .3;
-    const o = osc(G, 'sine', f, t, stop), o2 = osc(G, 'triangle', f * 2, t, stop);
-    glideIn(o, e, f, t, .12); glideIn(o2, e, f * 2, t, .12);
-    const g2 = gn(G, .07); o2.connect(g2);
-    vibrato(G, [o, o2], t, end, 4.8, 12, .3);
-    const a = gn(G, 0); ampEnv(a, t, end, .07, v * .52, .86, .3, .1);
-    o.connect(a); g2.connect(a); a.connect(dst); done(o, a);
-    breath(G, dst, t, end, f * 1.5, 1.6, v * .11, .045);
-    breath(G, dst, t, end, 5000, .7, v * .025, .03);
-  },
-  duduk(G, dst, e, t, dur) {
-    const f = mtof(e.m), v = e.v, end = t + dur, stop = end + .3;
-    const o = osc(G, 'sawtooth', f, t, stop), o2 = osc(G, 'triangle', f, t, stop);
-    glideIn(o, e, f, t, .11); glideIn(o2, e, f, t, .11);
-    const m = gn(G, .16); o.connect(m); const g2 = gn(G, .32); chain(o2, g2, m);
-    vibrato(G, [o, o2], t, end, 5.0, 11, .35);
-    const lp = flt(G, 'lowpass', 1280, 1.4), pk = flt(G, 'peaking', 640, 1.5, 5);
-    const a = gn(G, 0); ampEnv(a, t, end, .065, v * .62, .9, .3, .1);
-    chain(m, lp, pk, a, dst); done(o, a);
-    breath(G, dst, t, end, 1400, 2, v * .03, .05);
+    amp.gain.setTargetAtTime(0,end,draw?Math.min(.137,space*.29):rel);
+    chain(hp,lp,dip,amp,dst);
   }
 };
+
+// A pair of string courses excited at a moving pick point. Each partial
+// decays at its own rate. Fractional pitches use the exact playback ratio.
+const COURSE = {
+  oud:{pos:.19, decay:.33, slope:1.13, stiff:.000021, det:4.7, level:.208,body:[[205,74,1.3],[510,145,.74],[1050,320,.47]]},
+  saz:{pos:.105, decay:.45, slope:1.02, stiff:.000014, det:6, level:.163,body:[[365,170,.62],[1730,425,1.1],[3170,610,.76]]},
+  kanun:{pos:.138, decay:.53, slope:1.04, stiff:.000033, det:3.7, level:.187,body:[[580,260,.56],[1710,410,.66],[3640,610,.48]]}
+};
+function stringBuffer(G,id,m,up) {
+  const key=id+':'+m+':'+up;
+  if(G.strings.has(key))return G.strings.get(key);
+  const c=COURSE[id], f=mtof(m), sr=G.sr, len=Math.floor(sr*1.95);
+  const b=G.ctx.createBuffer(1,len,sr), data=b.getChannelData(0);
+  const pos=c.pos*(up?1.13:.92);
+  let power=0;
+  for(let n=1;n<=30;n++){
+    const hz=n*f*Math.sqrt(1+c.stiff*(n*n-1));
+    if(hz>Math.min(G.nyq,id==='oud'?5900:8800))break;
+    let v=Math.sin(Math.PI*pos*n)/Math.pow(n,c.slope);
+    for(const [center,width,gain] of c.body)v*=1+gain*Math.exp(-.5*((hz-center)/width)**2);
+    if(id==='saz' && n%2===0)v*=1.24;
+    power+=v*v;
+    const tau=c.decay/(.79+.045*n*n**.63+hz/5100);
+    const decay=Math.exp(-1/(tau*sr)), w=2*Math.PI*hz/sr, phase=n*.29+.49*Math.sin(n*2.35);
+    const a=2*decay*Math.cos(w), b2=decay*decay;
+    let y1=v*Math.sin(phase-w)/decay, y2=v*Math.sin(phase-2*w)/b2;
+    const limit=Math.min(len,Math.ceil(7*tau*sr));
+    for(let i=0;i<limit;i++){const y=a*y1-b2*y2;data[i]+=y;y2=y1;y1=y;}
+  }
+  const norm=1/Math.sqrt(power||1);
+  for(let i=0;i<len;i++)data[i]*=norm*Math.min(1,i/(.0017*sr),(len-i)/(.046*sr));
+  G.strings.set(key,b);return b;
+}
+function pickStrings(G,dst,e,t,dur,id) {
+  const c=COURSE[id], ms=notesOf(e), up=G.stroke++%2, v=e.v/Math.sqrt(ms.length);
+  const input=gn(G,1), tone=flt(G,'lowpass',(id==='oud'?3800:6700)*(.49+.48*e.v),-1);
+  if(id==='saz'){
+    const drive=G.ctx.createWaveShaper();drive.curve=curve(1.46);chain(input,drive,tone,dst);
+  } else chain(input,tone,dst);
+  for(const [j,m] of ms.entries()){
+    const mr=Math.round(m), buffer=stringBuffer(G,id,mr,up);
+    const ranks=id==='kanun'?[[0,.89],[1,.47],[-1,.35]]:[[0,1],[1,.58]];
+    for(const [k,[det,level]] of ranks.entries()){
+      const src=G.ctx.createBufferSource(), gain=gn(G,0);
+      src.buffer=buffer;
+      const start=t+j*.011+.0032*k, stop=start+Math.min(1.81,dur+(id==='kanun'?.092:.046));
+      const rate=2**((m-mr+c.det*det/100)/12);
+      src.playbackRate.setValueAtTime(rate*1.004,start);
+      src.playbackRate.exponentialRampToValueAtTime(rate,start+.032);
+      gain.gain.setValueAtTime(v*level*c.level*(up?.935:1),start);
+      gain.gain.setTargetAtTime(0,stop,id==='kanun'?.064:.041);
+      chain(src,gain,input);src.start(start);src.stop(stop+.32);done(src,gain);
+    }
+    noiseHit(G,input,t+j*.011,.033,v*(id==='oud'?.131:.095),'bandpass',id==='oud'?1480:3200,1.08);
+  }
+}
+const PLUCK=Object.fromEntries(Object.keys(COURSE).map(id=>[id,(G,dst,e,t,dur)=>pickStrings(G,dst,e,t,dur,id)]));
+
+// Harmonic amplitudes at medium pressure, fixed body resonances [Hz, width, gain],
+// attack, release, vibrato [rate, cents, onset], air and detuned reed ranks.
+const VOICE = {
+  korgLead:{h:[1,.62,.48,.21,.34,.15,.13,.09,.11,.08,.05,.06,.05,.04],body:[[1300,520,.58],[3200,900,.65]],att:.012,rel:.034,vib:[5.65,23,.115],air:.008,ranks:[[1,0,1],[1,8,.38],[2,-6,.23],[.5,0,.15]],level:.205},
+  mijwiz:{h:[1,.85,.66,.42,.18,.46,.38,.28,.19,.12,.17,.13,.08,.09,.07],body:[[1550,410,1.22],[2750,500,1.1]],att:.01,rel:.027,vib:[6.75,13,.1],air:.029,ranks:[[1,-9,.82],[1,10,.78]],level:.18},
+  clarinet:{h:[1,.08,.72,.08,.46,.075,.22,.11,.16,.09,.09,.045,.045],body:[[1080,330,.66],[2350,620,.58]],att:.024,rel:.032,vib:[5.35,21,.14],air:.028,level:.218},
+  accordion:{h:[1,.78,.62,.32,.15,.08,.14,.12,.13,.092,.043,.05],body:[[1050,390,.62]],att:.021,rel:.036,vib:[4.8,5,.22],air:.009,ranks:[[1,0,.94],[1,13,.57],[1,-10,.4],[.5,-1,.29]],level:.18},
+  zurna:{h:[1,.82,.83,.44,.53,.36,.33,.31,.17,.17,.14,.09,.13,.08,.06,.04],body:[[1240,340,.95],[2550,550,1.45]],att:.016,rel:.024,vib:[6.1,22,.12],air:.048,level:.19},
+  violin:{h:[1,.66,.48,.55,.31,.23,.17,.24,.14,.15,.11,.13,.09,.065,.09,.04,.05,.04,.03,.02],body:[[480,110,.78],[2350,525,1.12],[3500,560,.52]],att:.048,rel:.045,vib:[5.65,31,.085],air:.042,level:.21},
+  kemenche:{h:[1,.72,.77,.45,.34,.36,.29,.26,.12,.16,.1,.09,.08,.07,.07,.06],body:[[870,240,.76],[2210,490,1.12]],att:.015,rel:.024,vib:[6.6,17,.096],air:.048,level:.182},
+  ney:{h:[1,.31,.14,.058,.032,.018,.01],body:[[1250,500,.54]],att:.052,rel:.053,vib:[4.9,17,.175],air:.132,level:.245},
+  duduk:{h:[1,.45,.32,.13,.089,.057,.039,.025,.02,.012],body:[[670,200,1.1],[1220,360,.32]],att:.046,rel:.052,vib:[4.75,22,.185],air:.064,level:.232}
+};
+function reedWave(G,id,m,rank) {
+  const key=id+':'+Math.round(m)+':'+rank;
+  if(G.waves.has(key))return G.waves.get(key);
+  const a=VOICE[id], f=mtof(Math.round(m)), re=new Float32Array(32), im=new Float32Array(32);
+  let energy=0;
+  a.h.forEach((v,i)=>{
+    const n=i+1,hz=f*n;
+    if(hz>Math.min(G.nyq,9600))return;
+    for(const [center,width,gain] of a.body)v*=1+gain*Math.exp(-.5*((hz-center)/width)**2);
+    if(id==='clarinet' && n%2===0)v*=1+Math.min(3,Math.max(0,(m-61)/5));
+    const phi=rank*.93*n+.72*Math.sin(n*2.7+rank)+.035*n*n;
+    re[n]=v*Math.sin(phi);im[n]=v*Math.cos(phi);energy+=v*v;
+  });
+  for(let n=1;n<32;n++){re[n]/=Math.sqrt(energy||1);im[n]/=Math.sqrt(energy||1);}
+  const wave=G.ctx.createPeriodicWave(re,im,{disableNormalization:true});
+  G.waves.set(key,wave);return wave;
+}
+function sing(G,dst,e,t,dur,id) {
+  const a=VOICE[id], end=t+dur, stop=end+6*a.rel, f=mtof(e.m);
+  const v=Math.min(1.2,e.v), connected=e.linked&&e.gl!=null;
+  const att=Math.min(dur*.32,a.att*(connected?.48:1)*(.87+G.rnd()*.26));
+  const lp=flt(G,'lowpass',1000,-2), gain=gn(G,0), oscs=[];
+  const bowed=id==='violin'||id==='kemenche', breathy=id==='ney'||id==='duduk';
+  const open=Math.min(9400,(breathy?2000:bowed?5100:5800)*(.36+.77*v)+f*1.25);
+  lp.frequency.setValueAtTime(open*(connected?.83:.44),t);
+  lp.frequency.exponentialRampToValueAtTime(open,t+att*1.25);
+  lp.frequency.setTargetAtTime(open*(.51+.29*v),t+att*1.3,.14);
+  const variation=G.rnd(), scoop=e.gl==null ? -(bowed||breathy?17:6)*variation : Math.max(-370,Math.min(370,(e.gl-e.m)*100));
+  const settle=Math.min(dur*.57,e.glT||att*1.5);
+  for(const [i,[mul,cents,mix]] of (a.ranks||[[1,0,1]]).entries()){
+    const o=G.ctx.createOscillator(), g=gn(G,mix);
+    o.setPeriodicWave(reedWave(G,id,e.m+12*Math.log2(mul),i));
+    o.frequency.value=f*mul;
+    const det=o.detune;
+    det.setValueAtTime(cents+scoop,t);
+    det.linearRampToValueAtTime(cents+scoop*.23,t+settle*.54);
+    det.linearRampToValueAtTime(cents,t+settle);
+    if(dur>.23){
+      det.linearRampToValueAtTime(cents+(variation-.45)*12,t+dur*.72);
+      det.linearRampToValueAtTime(cents-(e.solo?15:6),end+.012);
+    }
+    chain(o,g,lp);o.start(t+i*.0018);o.stop(stop);done(o,g);oscs.push(o);
+  }
+  const [speed,depth,delay]=a.vib;
+  if(dur>delay)vibrato(G,oscs,t,end,speed,depth*(e.solo?1.18:.93),delay);
+  const level=v*a.level*(dur<.077?.81:1);
+  gain.gain.setValueAtTime(0,t);
+  gain.gain.linearRampToValueAtTime(level*(bowed?.84:1),t+att);
+  gain.gain.linearRampToValueAtTime(level*(bowed?1:.86),t+Math.min(.136,dur*.58));
+  if(dur>.32)gain.gain.linearRampToValueAtTime(level*(.92+variation*.08),t+dur*.71);
+  gain.gain.linearRampToValueAtTime(level*(dur>.36?.67:.82),end);
+  gain.gain.setTargetAtTime(0,end,a.rel*(connected?.69:1));
+  chain(lp,gain,dst);
+  const air=a.air*v*(connected?.56:1);
+  breath(G,dst,t,end,breathy?Math.max(800,f*2.2):bowed?3550:2350,1.14,air,att);
+  if(!connected)noiseHit(G,dst,t,Math.min(.085,dur),air*.86+.012,'bandpass',bowed?4200:1550,1.35);
+}
+const LEADS=Object.fromEntries(Object.keys(VOICE).map(id=>[id,(G,dst,e,t,dur)=>sing(G,dst,e,t,dur,id)]));
 
 function playEvent(G, e, t, sd) {
   const P = G.song.patches;
-  if (e.tr !== 'fx' && MUTE[e.tr]) return;
+  // Schedule held notes while muted so unmuting can reveal the rest of the phrase.
   if (e.o) t += e.o * sd;
-  if (e.tr === 'drums' || e.tr === 'perc') t += (Math.random() - .5) * .005;
+  if(e.tr!=='fx'){
+    const feel={drums:e.i==='kick'?0:.001,perc:.011,bass:.003,rhythm:.006,strings:.008,pluck:.003,lead:.005};
+    t+=feel[e.tr]+(G.rnd()-.5)*(e.tr==='perc'?.012:.004);
+  }
   t = Math.max(G.ctx.currentTime, t);
   if (e.tr !== 'fx') {
     const ch = G.ch[e.tr], tg = trimOf(e.tr, P);
     if (ch.trim !== tg) { ch.trim = tg; ch.in.gain.setValueAtTime(tg, t); }
   }
-  const dur = Math.max(.05, (e.d || 1) * sd);
+  const dur = Math.max(.024, (e.d || 1) * sd);
   switch (e.tr) {
     case 'drums': drumHit(G, e.i, t, e.v); break;
     case 'perc': percHit(G, e.i, t, e.v); break;
@@ -2186,7 +4072,9 @@ const baseSd = s => 60 / s.bpm / 4;
 const stepSd = (s, gs) => baseSd(s) / s.tm[Math.min(gs, s.totalSteps - 1)];
 function stepAt(s, gs) {
   const sd = stepSd(s, gs), inBar = gs % s.spb;
-  const sw = (inBar % 2 ? s.swing : 0) + (inBar % 4 === 2 ? (s.I.lilt || 0) : 0);
+  const sec = s.sections[s.secOfBar[Math.floor(gs / s.spb)]];
+  const I = IQA[sec.iqa];
+  const sw = sec.type === 'taqsim' ? 0 : (inBar % 2 ? s.swing : 0) + (inBar % (I.spb===12 ? 6 : 4) === 2 ? I.lilt || 0 : 0);
   return s.cum[gs] * baseSd(s) + sw * sd;
 }
 const songSecs = (s, from, n) => (s.cum[Math.min(s.totalSteps, from + n)] - s.cum[from]) * baseSd(s);
@@ -2225,7 +4113,9 @@ function clearPending() {
 function commitPending() {
   if (!PENDING) return;
   const p = PENDING; clearPending();
+  const livePatches = SONG.patches;
   SONG = p.song; EVENTS = p.events;
+  SONG.patches = livePatches;
   if (LIVE) LIVE.song = SONG;
   $('code').value = codeOf(SONG);
   flash(p.kind === 'hook' ? 'New melodies & hooks live!' : 'New darbuka & groove live!');
@@ -2295,7 +4185,7 @@ function auditionPatch(tr) {
     if (SONG.patches.lead === 'kemenche') P({ tr: 'lead', m: realizeDeg(d - 3, SONG.maq, a), d: l * .95, v: .7 }, s);
     return s + l;
   }, 0);
-  setTimeout(() => { try { G.master.disconnect(); } catch (e) {} }, 3500);
+  setTimeout(() => { try { G.dispose(); } catch (e) {} }, 3500);
 }
 
 function currentStep() {
@@ -2322,7 +4212,7 @@ function stopPlay(silent) {
     try {
       const now = ACTX.currentTime;
       LIVE.fxGain.gain.cancelScheduledValues(now); LIVE.fxGain.gain.setTargetAtTime(0, now, .025);
-      const old = LIVE; setTimeout(() => { try { old.master.disconnect(); } catch (e) {} }, 160);
+      const old = LIVE; setTimeout(() => { try { old.dispose(); } catch (e) {} }, 160);
     } catch (e) {}
     LIVE = null;
   }
@@ -2334,7 +4224,7 @@ function triggerLiveFill() {
   const gs = currentStep(), bar = Math.floor(gs / SONG.spb), inBar = gs % SONG.spb;
   const targetBar = inBar > SONG.spb - 5 ? bar + 1 : bar, gs0 = targetBar * SONG.spb;
   if (gs0 >= SONG.totalSteps) return;
-  const from = gs0 + Math.max(inBar + 1, SONG.spb - 6), to = gs0 + SONG.spb;
+  const from = Math.max(nextStep,gs0 + Math.max(targetBar===bar ? inBar+1 : 0, SONG.spb - 6)), to = gs0 + SONG.spb;
   const sec = SONG.sections[SONG.secOfBar[targetBar] || 0], anchor = anchorOf(sec.tonic);
   const kind = ['roll', 'run', 'orchBreak'][Math.floor(Math.random() * 3)];
   const map = new Map();
@@ -2432,20 +4322,24 @@ function renderSongUI() {
       <div class="meter"><i id="m-${tr}"></i></div>`;
     div.querySelector('.mute').onclick = e => {
       MUTE[tr] = !MUTE[tr]; e.target.classList.toggle('on', MUTE[tr]);
-      if (LIVE) LIVE.ch[tr].vol.gain.setTargetAtTime(MUTE[tr] ? 0 : VOL[tr], ACTX.currentTime, .02);
+      moveFader(tr);
     };
     if (hasPatches) {
       div.querySelector('.patch').onclick = e => {
         const keys = Object.keys(PATCHES[tr]), pk = PATCH_KEY[tr];
         const nx = keys[(keys.indexOf(s.patches[pk]) + 1) % keys.length];
         s.patches[pk] = nx; e.target.textContent = PATCHES[tr][nx];
-        if (tr === 'lead') EVENTS = compose(SONG);
+        if(PENDING){
+          PENDING.song.patches[pk]=nx;
+          PENDING.events=compose(PENDING.song);
+        }
+        if (['lead','pluck','rhythm','drums'].includes(tr)) EVENTS = compose(SONG);
         auditionPatch(tr);
       };
     }
     div.querySelector('input').oninput = e => {
       VOL[tr] = +e.target.value;
-      if (LIVE && !MUTE[tr]) LIVE.ch[tr].vol.gain.setTargetAtTime(VOL[tr], ACTX.currentTime, .02);
+      moveFader(tr);
     };
     mixEl.appendChild(div);
   });
@@ -2553,16 +4447,42 @@ function flash(msg) { $('status').textContent = msg; clearTimeout(statusT); stat
    EXPORTS: WAV, MP3, MIDI (with quarter-tone bends), COMPACT 720p MP4
    ===================================================================== */
 async function renderOffline() {
-  const sr = 44100, dur = songSecs(SONG, 0, SONG.totalSteps) + 2.2;
-  const off = new OfflineAudioContext(2, Math.ceil(sr * dur), sr);
-  const oldCache = KS_CACHE; KS_CACHE = {};
-  const G = buildGraph(off, SONG);
-  for (let s = 0; s < SONG.totalSteps; s++) {
-    const t = .05 + stepAt(SONG, s), sd = stepSd(SONG, s);
-    for (const e of EVENTS[s]) playEvent(G, e, t, sd);
+  // Queue a few seconds at a time so long arrangements don't need the
+  // entire song's oscillators and filters active on the first audio frame.
+  const song={...SONG,patches:{...SONG.patches}}, events=EVENTS;
+  const sr=44100, dur=songSecs(song,0,song.totalSteps)+2.2;
+  const off=new OfflineAudioContext(2,Math.ceil(sr*dur),sr);
+  const G=buildGraph(off,song);
+  let s=0;
+  function schedule(until){
+    while(s<song.totalSteps) {
+      const t=.05+stepAt(song,s);
+      if(t>=until)break;
+      for(const e of events[s])playEvent(G,e,t,stepSd(song,s));
+      s++;
+    }
   }
-  const buf = await off.startRendering(); KS_CACHE = oldCache; return buf;
+  try {
+    if(typeof off.suspend!=='function' || typeof off.resume!=='function'){
+      schedule(Infinity);
+      return await off.startRendering();
+    }
+    const block=5;
+    schedule(block+.3);
+    let at=block;
+    let pause=s<song.totalSteps?off.suspend(at):null;
+    const rendered=off.startRendering();
+    while(pause){
+      await pause;
+      at+=block;
+      schedule(at+.3);
+      pause=s<song.totalSteps?off.suspend(at):null;
+      await off.resume();
+    }
+    return await rendered;
+  } finally { G.dispose(); }
 }
+
 function downloadBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
 async function exportWAV() {
   $('status').textContent = 'Rendering WAV...';
@@ -2605,17 +4525,28 @@ function exportMIDI() {
     out.push(0, 0xFF, 0x2F, 0); const len = out.length;
     return [0x4D, 0x54, 0x72, 0x6B, (len >> 24) & 255, (len >> 16) & 255, (len >> 8) & 255, len & 255, ...out];
   };
-  const tracks = [], uspb = Math.round(60000000 / SONG.bpm);
-  tracks.push(trackBytes([{ t: 0, ord: 0, b: [0xFF, 0x51, 3, (uspb >> 16) & 255, (uspb >> 8) & 255, uspb & 255] }]));
+  const tracks = [], conductor=[];
+  const [beats,power]=({10:[5,3],12:[6,3],14:[7,3],18:[9,3],20:[10,3]})[SONG.spb]||[4,2];
+  conductor.push({t:0,ord:0,b:[0xff,0x58,4,beats,power,24,8]});
+  for(let s=0;s<SONG.totalSteps;s++){
+    if(s && SONG.tm[s]===SONG.tm[s-1])continue;
+    const us=Math.round(60000000/(SONG.bpm*SONG.tm[s]));
+    conductor.push({t:s*sTicks,ord:1,b:[0xff,0x51,3,(us>>16)&255,(us>>8)&255,us&255]});
+  }
+  for(const sec of SONG.sections){
+    const data=Array.from(new TextEncoder().encode(sec.name));
+    conductor.push({t:sec.start*SONG.spb*sTicks,ord:2,b:[0xff,6,...vlq(data.length),...data]});
+  }
+  tracks.push(trackBytes(conductor));
   const chMap = { lead: [0, 81], strings: [1, 48], pluck: [2, 105], rhythm: [3, 62], bass: [4, 38], drums: [9, 0] };
   for (const [tr, [ch, pgm]] of Object.entries(chMap)) {
     const evs = []; if (ch !== 9) evs.push({ t: 0, ord: 0, b: [0xC0 | ch, pgm] });
     for (let s = 0; s < SONG.totalSteps; s++) {
       for (const e of EVENTS[s]) {
-        if (e.tr !== tr) continue;
+        if (e.tr !== tr && !(tr==='drums' && e.tr==='perc')) continue;
         const t0 = Math.round((s + (e.o || 0)) * sTicks), vel = Math.max(1, Math.min(127, Math.round((e.v || .8) * 115)));
         if (tr === 'drums') {
-          const note = e.i === 'doum' || e.i === 'kick' ? 36 : e.i === 'tek' ? 38 : e.i === 'slap' ? 39 : e.i === 'hat' ? 42 : 44;
+          const note=({doum:41,kick:36,tek:38,ka:37,slap:40,snare:38,hat:42,clap:39,jing:54,zill:80})[e.i]??44;
           evs.push({ t: t0, ord: 2, b: [0x99, note, vel] }, { t: t0 + 60, ord: 1, b: [0x89, note, 0] });
         } else {
           const ms = e.ms || (e.m != null ? [e.m] : []), dur = Math.max(30, Math.round((e.d || 1) * sTicks));
